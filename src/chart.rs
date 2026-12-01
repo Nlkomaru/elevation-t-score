@@ -1,8 +1,9 @@
 use std::{fmt, fmt::Write as _};
 
+use ab_glyph::{point, Font, FontRef, PxScale, ScaleFont};
 use font8x8::{UnicodeFonts, BASIC_FONTS};
 
-use crate::model::RankedUniversity;
+use crate::{model::RankedUniversity, Language};
 
 type Color = [u8; 3];
 const INK: Color = [22, 35, 55];
@@ -23,6 +24,30 @@ const ROW_TEXT: usize = 5;
 const SCORE_WIDTH: usize = 9 * GLYPH;
 const ELEV_WIDTH: usize = 8 * GLYPH;
 
+const JAPANESE_FONT: &[u8] = include_bytes!("../assets/NotoSansJP-subset.ttf");
+const JAPANESE_NAME_SIZE: f32 = 14.0;
+const JAPANESE_ROW_BASELINE: usize = 13;
+const JAPANESE_TITLE: &str = "大学の標高ランキング";
+const JAPANESE_SUBTITLE: &str = "標高の偏差値（平均50、標準偏差10）";
+const JAPANESE_RANK: &str = "順位";
+const JAPANESE_NAME: &str = "大学";
+const JAPANESE_SCALE: &str = "偏差値の目盛り";
+const JAPANESE_SCORE: &str = "偏差値";
+const JAPANESE_ELEVATION: &str = "標高 (m)";
+const JAPANESE_EMPTY: &str = "該当する大学なし";
+
+fn japanese_font() -> Result<FontRef<'static>, png::EncodingError> {
+    FontRef::try_from_slice(JAPANESE_FONT).map_err(|err| std::io::Error::other(err).into())
+}
+
+fn japanese_width(font: &FontRef<'_>, text: &str) -> usize {
+    let scaled = font.as_scaled(JAPANESE_NAME_SIZE);
+    text.chars()
+        .map(|c| scaled.h_advance(scaled.glyph_id(c)))
+        .sum::<f32>()
+        .ceil() as usize
+}
+
 fn name_column_width(rows: &[RankedUniversity]) -> usize {
     rows.iter()
         .map(|row| row.name.en.chars().count())
@@ -32,8 +57,23 @@ fn name_column_width(rows: &[RankedUniversity]) -> usize {
         * GLYPH
 }
 
-pub(crate) fn render(rows: &[RankedUniversity]) -> Result<Vec<u8>, png::EncodingError> {
-    let name_width = name_column_width(rows);
+pub(crate) fn render(
+    rows: &[RankedUniversity],
+    language: Language,
+) -> Result<Vec<u8>, png::EncodingError> {
+    let japanese = match language {
+        Language::English => None,
+        Language::Japanese => Some(japanese_font()?),
+    };
+    let name_width = if let Some(font) = &japanese {
+        rows.iter()
+            .map(|row| japanese_width(font, &row.name.ja))
+            .max()
+            .unwrap_or_else(|| japanese_width(font, JAPANESE_EMPTY))
+            .max(japanese_width(font, JAPANESE_NAME))
+    } else {
+        name_column_width(rows)
+    };
     let plot_x = NAME_X + name_width + PAD;
     let score_x = plot_x + PLOT_WIDTH + PAD;
     let elev_x = score_x + SCORE_WIDTH + PAD;
@@ -42,23 +82,48 @@ pub(crate) fn render(rows: &[RankedUniversity]) -> Result<Vec<u8>, png::Encoding
     let scale = Scale::new(rows.iter().map(|row| row.t_score));
     let zero = plot_x + scale.offset(0.0);
 
-    image.text(PAD, 15, 2, INK, "University elevation rankings");
-    image.text(
-        PAD,
-        40,
-        1,
-        MUTED,
-        "Elevation T-score (unitless) | Mean 50, SD 10",
-    );
-    image.text(PAD, 76, 1, MUTED, "RANK");
-    image.text(NAME_X, 76, 1, MUTED, "UNIVERSITY");
-    image.text(plot_x, 76, 1, MUTED, "T-SCORE SCALE");
-    image.text(score_x, 76, 1, MUTED, "T-SCORE");
-    image.text(elev_x, 76, 1, MUTED, "ELEV (M)");
+    if let Some(font) = &japanese {
+        image.japanese_text(font, PAD, 33, 24.0, INK, JAPANESE_TITLE)?;
+        image.japanese_text(font, PAD, 50, 14.0, MUTED, JAPANESE_SUBTITLE)?;
+        for (x, label) in [
+            (PAD, JAPANESE_RANK),
+            (NAME_X, JAPANESE_NAME),
+            (plot_x, JAPANESE_SCALE),
+            (score_x, JAPANESE_SCORE),
+            (elev_x, JAPANESE_ELEVATION),
+        ] {
+            image.japanese_text(font, x, 85, JAPANESE_NAME_SIZE, MUTED, label)?;
+        }
+    } else {
+        image.text(PAD, 15, 2, INK, "University elevation rankings");
+        image.text(
+            PAD,
+            40,
+            1,
+            MUTED,
+            "Elevation T-score (unitless) | Mean 50, SD 10",
+        );
+        image.text(PAD, 76, 1, MUTED, "RANK");
+        image.text(NAME_X, 76, 1, MUTED, "UNIVERSITY");
+        image.text(plot_x, 76, 1, MUTED, "T-SCORE SCALE");
+        image.text(score_x, 76, 1, MUTED, "T-SCORE");
+        image.text(elev_x, 76, 1, MUTED, "ELEV (M)");
+    }
     image.rect(PAD, ROW_TOP - 2, image.width - 2 * PAD, 1, RULE);
 
     if rows.is_empty() {
-        image.text(NAME_X, ROW_TOP + ROW_TEXT, 1, INK, "No universities");
+        if let Some(font) = &japanese {
+            image.japanese_text(
+                font,
+                NAME_X,
+                ROW_TOP + JAPANESE_ROW_BASELINE,
+                JAPANESE_NAME_SIZE,
+                INK,
+                JAPANESE_EMPTY,
+            )?;
+        } else {
+            image.text(NAME_X, ROW_TOP + ROW_TEXT, 1, INK, "No universities");
+        }
     }
     for (i, row) in rows.iter().enumerate() {
         let y = ROW_TOP + i * ROW_HEIGHT;
@@ -76,7 +141,18 @@ pub(crate) fn render(rows: &[RankedUniversity]) -> Result<Vec<u8>, png::Encoding
             image.rect(end.min(zero), y + 4, end.abs_diff(zero), 10, color);
         }
         let _ = write!(image.pen(PAD, y + ROW_TEXT, 1, INK), "{}", row.rank);
-        image.text(NAME_X, y + ROW_TEXT, 1, INK, &row.name.en);
+        if let Some(font) = &japanese {
+            image.japanese_text(
+                font,
+                NAME_X,
+                y + JAPANESE_ROW_BASELINE,
+                JAPANESE_NAME_SIZE,
+                INK,
+                &row.name.ja,
+            )?;
+        } else {
+            image.text(NAME_X, y + ROW_TEXT, 1, INK, &row.name.en);
+        }
         let _ = write!(
             image.pen(score_x, y + ROW_TEXT, 1, INK),
             "{:.2}",
@@ -181,6 +257,49 @@ impl Image {
     fn text(&mut self, x: usize, y: usize, size: usize, color: Color, text: &str) {
         let _ = self.pen(x, y, size, color).write_str(text);
     }
+
+    fn japanese_text(
+        &mut self,
+        font: &FontRef<'_>,
+        x: usize,
+        baseline: usize,
+        size: f32,
+        color: Color,
+        text: &str,
+    ) -> Result<(), png::EncodingError> {
+        let scale = PxScale::from(size);
+        let scaled = font.as_scaled(scale);
+        let mut x = x as f32;
+        for c in text.chars() {
+            let id = scaled.glyph_id(c);
+            let glyph = id.with_scale_and_position(scale, point(x, baseline as f32));
+            let outline = font.outline_glyph(glyph);
+            if id.0 == 0 || (outline.is_none() && !c.is_whitespace()) {
+                return Err(std::io::Error::other(format!(
+                    "missing glyph {c:?} in Japanese chart font"
+                ))
+                .into());
+            }
+            if let Some(outline) = outline {
+                let bounds = outline.px_bounds();
+                outline.draw(|dx, dy, coverage| {
+                    let px = bounds.min.x as i32 + dx as i32;
+                    let py = bounds.min.y as i32 + dy as i32;
+                    if px < 0 || py < 0 || px as usize >= self.width || py as usize >= self.height {
+                        return;
+                    }
+                    let start = (py as usize * self.width + px as usize) * 3;
+                    for (channel, ink) in self.pixels[start..start + 3].iter_mut().zip(color) {
+                        let background = f32::from(*channel);
+                        *channel =
+                            (background + (f32::from(ink) - background) * coverage).round() as u8;
+                    }
+                });
+            }
+            x += scaled.h_advance(id);
+        }
+        Ok(())
+    }
 }
 
 struct Pen<'a> {
@@ -236,7 +355,11 @@ mod tests {
     use crate::model::{Coordinates, Dataset, Location, Name};
 
     fn decode(rows: &[RankedUniversity]) -> Image {
-        let encoded = render(rows).unwrap();
+        decode_language(rows, Language::English)
+    }
+
+    fn decode_language(rows: &[RankedUniversity], language: Language) -> Image {
+        let encoded = render(rows, language).unwrap();
         let mut reader = png::Decoder::new(Cursor::new(encoded)).read_info().unwrap();
         let mut pixels = vec![0; reader.output_buffer_size().unwrap()];
         let info = reader.next_frame(&mut pixels).unwrap();
@@ -358,6 +481,73 @@ mod tests {
                 ROW_TOP + (rows.len() - 1) * ROW_HEIGHT + ROW_TEXT
             )
         );
+    }
+
+    #[test]
+    fn japanese_png_draws_the_official_name_and_original_rank_for_one_university() {
+        let dataset = Dataset::from_json(include_str!("../national-universities.json")).unwrap();
+        let row = dataset
+            .ranking(None)
+            .iter()
+            .find(|row| row.university_id == "institute-of-science-tokyo")
+            .unwrap();
+        assert_eq!(row.name.ja, "東京科学大学");
+        let image = decode_language(std::slice::from_ref(row), Language::Japanese);
+        assert_eq!(image.height, ROW_TOP + ROW_HEIGHT + 30);
+
+        let ink = |x, y, width, height, background| {
+            (y..y + height)
+                .flat_map(|py| {
+                    let image = &image;
+                    (x..x + width).map(move |px| pixel(image, px, py) != background)
+                })
+                .collect::<Vec<_>>()
+        };
+        assert!(ink(PAD, 12, 100, 24, WHITE).into_iter().any(|drawn| drawn));
+        assert!(ink(PAD, 72, 30, 18, WHITE).into_iter().any(|drawn| drawn));
+        let font = japanese_font().unwrap();
+        let cell = japanese_width(&font, "東");
+        let first = ink(NAME_X, ROW_TOP, cell, ROW_HEIGHT, STRIPE);
+        let second = ink(NAME_X + cell, ROW_TOP, cell, ROW_HEIGHT, STRIPE);
+        assert!(first.iter().filter(|&&drawn| drawn).count() > 15);
+        assert!(second.iter().filter(|&&drawn| drawn).count() > 15);
+        assert_ne!(first, second);
+        assert_label(
+            &image,
+            PAD,
+            ROW_TOP + ROW_TEXT,
+            &row.rank.to_string(),
+            STRIPE,
+        );
+        let elev_x = image.width - ELEV_WIDTH - PAD;
+        let score_x = elev_x - PAD - SCORE_WIDTH;
+        assert_label(
+            &image,
+            score_x,
+            ROW_TOP + ROW_TEXT,
+            &format!("{:.2}", row.t_score),
+            STRIPE,
+        );
+        assert_label(
+            &image,
+            elev_x,
+            ROW_TOP + ROW_TEXT,
+            &format!("{:.1}", row.elevation_m),
+            STRIPE,
+        );
+    }
+
+    #[test]
+    fn japanese_font_has_outlines_for_every_official_name() {
+        let dataset = Dataset::from_json(include_str!("../national-universities.json")).unwrap();
+        let font = japanese_font().unwrap();
+        for row in dataset.ranking(None) {
+            for c in row.name.ja.chars().filter(|c| !c.is_whitespace()) {
+                let id = font.glyph_id(c);
+                assert_ne!(id.0, 0, "missing {c:?} for {}", row.university_id);
+                assert!(font.outline(id).is_some(), "no outline for {c:?}");
+            }
+        }
     }
 
     #[test]

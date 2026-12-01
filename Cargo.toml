@@ -8,6 +8,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+ab_glyph = "0.2"
 font8x8 = "0.3"
 png = "0.18"
 serde = { version = "1", features = ["derive"] }

@@ -20,8 +20,10 @@ return either JSON or PNG.
 | `GET /raw_data.json` | `application/json` | The bundled dataset, unchanged |
 | `GET /t-score` | `application/json` | Headquarters-campus elevation ranking |
 | `GET /t-score?top=N` | `application/json` | First `N` entries of the ranking |
+| `GET /t-score?university=ID` | `application/json` | One university's nationwide ranking record, in a one-element array |
 | `GET /image/t-score` | `image/png` | Bar chart of the full ranking |
 | `GET /image/t-score?top=N` | `image/png` | Bar chart of the first `N` entries |
+| `GET /image/t-score?university=ID` | `image/png` | Bar chart showing one university's nationwide ranking record |
 | `GET /stats` | `application/json` | Dataset counts and elevation statistics |
 
 The intended public base URL is:
@@ -112,17 +114,37 @@ The example values above are from the bundled snapshot. Ranking rules:
   `university_id` order; there are no duplicate ranks.
 - `t_score` is not clamped and is not restricted to `0..100`.
 
-Without `top`, the response contains every university. With `?top=N`, it
-contains the first `N` entries. If `N` is greater than the number of
-universities, the full ranking is returned.
+Without `top` or `university`, the response contains every university. Both
+ranking endpoints accept the same [query parameters](#query-parameters-and-errors).
+An explicit `language` adds a string `display_name` to each record: `name.ja`
+for Japanese or `name.en` for English. The bilingual `name` and all other
+fields are preserved. Without `language`, `display_name` is omitted.
 
 ### `GET /image/t-score`
 
 Returns the same ranking as `/t-score` as a PNG bar chart
-(`Content-Type: image/png`). Each row shows rank, English university name,
-T-score, and headquarters elevation in metres. The bars represent T-scores.
-The route accepts the same optional `top` query parameter as `/t-score`;
-without it, all universities are drawn.
+(`Content-Type: image/png`). Each row shows rank, university name, T-score,
+and headquarters elevation in metres. The bars represent T-scores. English
+is the default; `language=ja_JP` selects Japanese. The response sets
+`Content-Language: en` or `Content-Language: ja` accordingly.
+
+#### Example: Institute of Science Tokyo
+
+[Science Tokyo](https://www.isct.ac.jp/en) is the public-facing name of
+**Institute of Science Tokyo** (東京科学大学). It was founded on October 1, 2024,
+by the [merger of Tokyo Institute of Technology and Tokyo Medical and Dental
+University](https://www.isct.ac.jp/en/news/6ztjq6t6ge63). It is distinct from
+Tokyo University of Science.
+
+The API keeps the stable ID `institute-of-science-tokyo` and uses the brand
+name `Science Tokyo` for `name.en` and English `display_name`. Japanese
+`display_name` is `東京科学大学`.
+
+- [Science Tokyo ranking record (JSON)](https://nat.univ.nikomaru.dev/t-score?university=institute-of-science-tokyo)
+- [Science Tokyo ranking record with Japanese `display_name` (JSON)](https://nat.univ.nikomaru.dev/t-score?university=institute-of-science-tokyo&language=ja_JP)
+- [Science Tokyo chart in English (PNG)](https://nat.univ.nikomaru.dev/image/t-score?university=institute-of-science-tokyo)
+- [Science Tokyo chart in Japanese (PNG)](https://nat.univ.nikomaru.dev/image/t-score?university=institute-of-science-tokyo&language=ja_JP)
+- [Top five universities in Japanese (PNG)](https://nat.univ.nikomaru.dev/image/t-score?top=5&language=ja_JP)
 
 ### `GET /stats`
 
@@ -170,28 +192,20 @@ This is a conventional T-score: a score of 50 is the mean, and a difference of
 10 points is one standard deviation. No other factor — campus area, number of
 campuses, student population, or building height — enters the calculation.
 
-## Query parameter and errors
+## Query parameters and errors
 
-`top` is optional and applies only to `/t-score` and `/image/t-score`. It is
-ignored by `/raw_data.json` and `/stats`.
+The following optional parameters apply only to `/t-score` and
+`/image/t-score`. `/raw_data.json` and `/stats` ignore them. Unrecognized
+query parameters are ignored.
 
-Valid:
+| Parameter | Accepted values and behavior |
+| --- | --- |
+| `top` | A positive integer written with ASCII digits. Leading zeros are accepted (`top=002` means `2`). Returns the first `N` records, or the full ranking if `N` is larger than the ranking. Empty values, zero, signs, fractions, whitespace, and non-ASCII digits return `400`. |
+| `university` | An exact, case-sensitive `university_id` (the `id` in `/raw_data.json`), not a name or a campus ID. Keeps the university's nationwide rank and T-score; neither is recalculated for the single record. An unmatched or empty ID returns `404`. |
+| `language` | Japanese: `ja_JP`, `ja-JP`, or `ja`. English: `en_US`, `en-US`, or `en`. Values are case-sensitive. Empty or unsupported values return `400`. |
 
-- `?top=5`
-- `?top=002` — leading zeros are accepted and mean `2`.
-- Other query parameters are ignored, for example `?foo=bar`.
-- `top` larger than the ranking length returns the whole ranking.
-
-Invalid:
-
-- Missing value: `?top=`
-- Zero: `?top=0`
-- Sign or fraction: `?top=-1`, `?top=+1`, `?top=1.5`
-- Whitespace or non-ASCII digits: `?top=%201`, `?top=１`
-- Repeated parameter: `?top=2&top=3`
-
-An invalid `top` returns `400 Bad Request`. Unknown paths return `404`. A
-non-`GET` request to a known endpoint returns `405` with `Allow: GET`.
+Each parameter can appear at most once. Repeating one or combining `top` with
+`university` returns `400`. `language` can be combined with either filter.
 
 Error bodies are JSON:
 
@@ -202,6 +216,10 @@ Error bodies are JSON:
 | Status | Body |
 | --- | --- |
 | `400` | `{"error":"top must be a single positive integer"}` |
+| `400` | `{"error":"university must be supplied at most once"}` |
+| `400` | `{"error":"top and university cannot be combined"}` |
+| `400` | `{"error":"language must be a single supported locale (ja_JP or en_US)"}` |
+| `404` | `{"error":"University not found"}` |
 | `404` | `{"error":"Not found"}` |
 | `405` | `{"error":"Method not allowed"}` (with `Allow: GET`) |
 | `500` | `{"error":"Internal server error"}` |
@@ -282,6 +300,12 @@ sources. No open-source license is granted for the source code unless a
 `LICENSE` file is present in the repository; the data licenses above are not a
 code license. Likewise, a code license does not override the upstream data
 terms.
+
+### Chart font
+
+The Japanese chart embeds a [subset](assets/NotoSansJP-subset.ttf) of
+[Noto Sans JP from Google Fonts](https://github.com/google/fonts/tree/295d98a7a0c17c68f1341eaeea354e7960ea70d3/ofl/notosansjp),
+distributed under the [SIL Open Font License 1.1](assets/OFL.txt).
 
 ## Local development
 

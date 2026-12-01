@@ -4,33 +4,132 @@ mod chart;
 mod model;
 
 #[cfg(any(test, target_arch = "wasm32"))]
-fn parse_top(
-    query: impl IntoIterator<Item = (impl AsRef<str>, impl AsRef<str>)>,
-) -> Result<Option<usize>, ()> {
-    let mut top = None;
-    for (key, value) in query {
-        if key.as_ref() != "top" {
-            continue;
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum Language {
+    English,
+    Japanese,
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+#[derive(Debug, Eq, PartialEq)]
+struct RankingQuery<T> {
+    selection: RankingSelection<T>,
+    language: Option<Language>,
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+#[derive(Debug, Eq, PartialEq)]
+enum RankingSelection<T> {
+    Top(Option<usize>),
+    University(T),
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+impl<T: AsRef<str>> RankingSelection<T> {
+    fn rows<'a>(&self, dataset: &'a model::Dataset) -> Option<&'a [model::RankedUniversity]> {
+        match self {
+            Self::Top(top) => Some(dataset.ranking(*top)),
+            Self::University(id) => {
+                let id = id.as_ref();
+                dataset
+                    .ranking(None)
+                    .iter()
+                    .find(|row| row.university_id == id)
+                    .map(std::slice::from_ref)
+            }
         }
-        if top.is_some() {
-            return Err(());
+    }
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+fn parse_ranking_query<T: AsRef<str>>(
+    query: impl IntoIterator<Item = (impl AsRef<str>, T)>,
+) -> Result<RankingQuery<T>, &'static str> {
+    const INVALID_TOP: &str = "top must be a single positive integer";
+    const INVALID_LANGUAGE: &str = "language must be a single supported locale (ja_JP or en_US)";
+
+    let mut top = None;
+    let mut university = None;
+    let mut language = None;
+    for (key, value) in query {
+        match key.as_ref() {
+            "top" => {
+                if top.is_some() {
+                    return Err(INVALID_TOP);
+                }
+                top = Some(parse_top(value.as_ref()).ok_or(INVALID_TOP)?);
+            }
+            "university" => {
+                if university.is_some() {
+                    return Err("university must be supplied at most once");
+                }
+                university = Some(value);
+            }
+            "language" => {
+                if language.is_some() {
+                    return Err(INVALID_LANGUAGE);
+                }
+                language = Some(match value.as_ref() {
+                    "en_US" | "en-US" | "en" => Language::English,
+                    "ja_JP" | "ja-JP" | "ja" => Language::Japanese,
+                    _ => return Err(INVALID_LANGUAGE),
+                });
+            }
+            _ => {}
+        }
+    }
+
+    let selection = match (top, university) {
+        (Some(_), Some(_)) => return Err("top and university cannot be combined"),
+        (None, Some(id)) => RankingSelection::University(id),
+        (top, None) => RankingSelection::Top(top),
+    };
+    Ok(RankingQuery {
+        selection,
+        language,
+    })
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+fn parse_top(value: &str) -> Option<usize> {
+    // Any value larger than usize::MAX is already larger than the dataset.
+    let count = value.bytes().try_fold(0usize, |count, digit| {
+        if !digit.is_ascii_digit() {
+            return None;
+        }
+        Some(
+            count
+                .saturating_mul(10)
+                .saturating_add(usize::from(digit - b'0')),
+        )
+    })?;
+    (count > 0).then_some(count)
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+struct LocalizedRanking<'a> {
+    rows: &'a [model::RankedUniversity],
+    language: Language,
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+impl serde::Serialize for LocalizedRanking<'_> {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        #[derive(serde::Serialize)]
+        struct LocalizedRow<'a> {
+            #[serde(flatten)]
+            row: &'a model::RankedUniversity,
+            display_name: &'a str,
         }
 
-        // Any value larger than usize::MAX is already larger than the dataset.
-        let count = value.as_ref().bytes().try_fold(0usize, |count, digit| {
-            if !digit.is_ascii_digit() {
-                return Err(());
-            }
-            Ok(count
-                .saturating_mul(10)
-                .saturating_add(usize::from(digit - b'0')))
-        })?;
-        if count == 0 {
-            return Err(());
-        }
-        top = Some(count);
+        serializer.collect_seq(self.rows.iter().map(|row| LocalizedRow {
+            row,
+            display_name: match self.language {
+                Language::English => &row.name.en,
+                Language::Japanese => &row.name.ja,
+            },
+        }))
     }
-    Ok(top)
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -39,7 +138,7 @@ mod cloudflare {
 
     use worker::{event, Context, Env, Error, Method, Request, Response, Result};
 
-    use super::{chart, model::Dataset, parse_top};
+    use super::{chart, model::Dataset, parse_ranking_query, Language, LocalizedRanking};
 
     const RAW_DATA: &str = include_str!("../national-universities.json");
     static DATASET: LazyLock<std::result::Result<Dataset, serde_json::Error>> =
@@ -64,17 +163,32 @@ mod cloudflare {
                 .fixed(RAW_DATA.as_bytes().to_vec())),
             ("/stats", Method::Get) => Response::from_json(dataset()?.stats()),
             (path @ ("/t-score" | "/image/t-score"), Method::Get) => {
-                let Ok(top) = parse_top(url.query_pairs()) else {
-                    return error_response(400, "top must be a single positive integer");
+                let query = match parse_ranking_query(url.query_pairs()) {
+                    Ok(query) => query,
+                    Err(message) => return error_response(400, message),
                 };
-                let ranking = dataset()?.ranking(top);
+                let Some(ranking) = query.selection.rows(dataset()?) else {
+                    return error_response(404, "University not found");
+                };
                 if path == "/t-score" {
-                    Response::from_json(&ranking)
+                    match query.language {
+                        Some(language) => Response::from_json(&LocalizedRanking {
+                            rows: ranking,
+                            language,
+                        }),
+                        None => Response::from_json(&ranking),
+                    }
                 } else {
-                    let png = chart::render(ranking)
+                    let language = query.language.unwrap_or(Language::English);
+                    let content_language = match language {
+                        Language::English => "en",
+                        Language::Japanese => "ja",
+                    };
+                    let png = chart::render(ranking, language)
                         .map_err(|error| Error::RustError(error.to_string()))?;
                     Ok(Response::builder()
                         .with_header("Content-Type", "image/png")?
+                        .with_header("Content-Language", content_language)?
                         .fixed(png))
                 }
             }
@@ -107,26 +221,102 @@ mod cloudflare {
 
 #[cfg(test)]
 mod tests {
-    use super::parse_top;
+    use super::{
+        model::Dataset, parse_ranking_query, Language, LocalizedRanking, RankingSelection,
+    };
+
+    const SCIENCE_TOKYO: &str = "institute-of-science-tokyo";
+    const RAW_DATA: &str = include_str!("../national-universities.json");
 
     #[test]
     fn top_is_optional_and_ignores_other_parameters() {
-        assert_eq!(parse_top([("other", "1"), ("other", "2")]), Ok(None));
-        assert_eq!(parse_top([("other", "bad"), ("top", "002")]), Ok(Some(2)));
+        let default_query = parse_ranking_query([("other", "1"), ("other", "2")]).unwrap();
+        assert_eq!(default_query.selection, RankingSelection::Top(None));
+        assert_eq!(default_query.language, None);
+        let limited = parse_ranking_query([("other", "bad"), ("top", "002")]).unwrap();
+        assert_eq!(limited.selection, RankingSelection::Top(Some(2)));
+        assert_eq!(limited.language, None);
     }
 
     #[test]
     fn top_rejects_duplicates_and_invalid_values() {
-        assert_eq!(parse_top([("top", "2"), ("top", "2")]), Err(()));
+        assert!(parse_ranking_query([("top", "2"), ("top", "2")]).is_err());
         for value in ["", "0", "00", "+1", "-1", "1.2", " 1", "1 ", "１"] {
-            assert_eq!(parse_top([("top", value)]), Err(()), "top={value:?}");
+            assert!(
+                parse_ranking_query([("top", value)]).is_err(),
+                "top={value:?}"
+            );
         }
     }
 
     #[test]
     fn top_caps_large_integers_without_accepting_invalid_suffixes() {
         let large = "9999999999999999999999999999999999999999";
-        assert_eq!(parse_top([("top", large)]), Ok(Some(usize::MAX)));
-        assert_eq!(parse_top([("top", format!("{large}x"))]), Err(()));
+        let query = parse_ranking_query([("top", large)]).unwrap();
+        assert_eq!(query.selection, RankingSelection::Top(Some(usize::MAX)));
+        assert!(parse_ranking_query([("top", format!("{large}x"))]).is_err());
+    }
+
+    #[test]
+    fn language_accepts_supported_spellings_and_rejects_invalid_or_duplicate_values() {
+        for alias in ["en_US", "en-US", "en"] {
+            let query = parse_ranking_query([("language", alias)]).unwrap();
+            assert_eq!(query.language, Some(Language::English));
+        }
+        for alias in ["ja_JP", "ja-JP", "ja"] {
+            let query = parse_ranking_query([("language", alias)]).unwrap();
+            assert_eq!(query.language, Some(Language::Japanese));
+        }
+        for value in ["", "JA", "fr_FR", "ja_JP "] {
+            assert!(parse_ranking_query([("language", value)]).is_err());
+        }
+        assert!(parse_ranking_query([("language", "ja"), ("language", "ja")]).is_err());
+    }
+
+    #[test]
+    fn university_is_exclusive_with_top_and_cannot_be_repeated() {
+        assert!(parse_ranking_query([("university", SCIENCE_TOKYO), ("top", "1")]).is_err());
+        assert!(parse_ranking_query([("top", "1"), ("university", SCIENCE_TOKYO)]).is_err());
+        let duplicate =
+            parse_ranking_query([("university", SCIENCE_TOKYO), ("university", SCIENCE_TOKYO)]);
+        assert!(duplicate.is_err());
+    }
+
+    #[test]
+    fn university_selection_borrows_the_original_nationwide_record() {
+        let dataset = Dataset::from_json(RAW_DATA).unwrap();
+        let query = parse_ranking_query([("university", SCIENCE_TOKYO)]).unwrap();
+        let selected = query.selection.rows(&dataset).unwrap();
+        assert_eq!(selected.len(), 1);
+        let row = &selected[0];
+        assert_eq!(row.university_id, SCIENCE_TOKYO);
+        assert!(row.rank > 1);
+        assert!(std::ptr::eq(row, &dataset.ranking(None)[row.rank - 1]));
+
+        for id in ["", "science-tokyo", "Institute-of-science-tokyo"] {
+            let query = parse_ranking_query([("university", id)]).unwrap();
+            assert!(query.selection.rows(&dataset).is_none());
+        }
+    }
+
+    #[test]
+    fn localized_ranking_adds_only_the_selected_display_name() {
+        let dataset = Dataset::from_json(RAW_DATA).unwrap();
+        let selection = RankingSelection::University(SCIENCE_TOKYO);
+        let rows = selection.rows(&dataset).unwrap();
+        let default = serde_json::to_value(rows).unwrap();
+        for (language, name) in [
+            (Language::English, "Science Tokyo"),
+            (Language::Japanese, "東京科学大学"),
+        ] {
+            let mut localized = serde_json::to_value(LocalizedRanking { rows, language }).unwrap();
+            let display_name = localized[0]
+                .as_object_mut()
+                .unwrap()
+                .remove("display_name")
+                .unwrap();
+            assert_eq!(display_name, name);
+            assert_eq!(localized, default);
+        }
     }
 }
