@@ -1,0 +1,5620 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "title": "令和7年度全国大学一覧（文部科学省）",
+    "url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+    "workbook_url": "https://www.mext.go.jp/content/20260620-mxt_daigakuc01-000050331_01.xlsx",
+    "campus_scope": "学校基本情報の本部所在地と、文部科学省の学部・研究科所在地、国土数値情報および大学の公開資料で確認した国内キャンパス。キャンパス内の地区・学部棟は原則統合し、単独の附属学校・宿舎・連携機関は含めない。大学独自のキャンパス名が確認できない場合は名称を null とする。英語名には英訳を含む。",
+    "coordinate_method": "mapped_site は施設の参照点、address_match は住所検索の代表点、partial_address は番地等が一部一致しない街区等の代表点。標高は当該緯度経度での地表面標高（m）であり、敷地の平均値ではない。",
+    "coordinate_attribution": [
+      {
+        "title": "国土交通省「国土数値情報（学校データ）」2023年度版を加工",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+        "license": "CC BY 4.0"
+      },
+      {
+        "title": "© OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright"
+      }
+    ],
+    "elevation_url": "https://maps.gsi.go.jp/development/elevation_s.html"
+  },
+  "universities": [
+    {
+      "id": "hokkaido-university",
+      "name": {
+        "ja": "北海道大学",
+        "en": "Hokkaido University"
+      },
+      "headquarters_campus_id": "sapporo",
+      "campuses": [
+        {
+          "id": "sapporo",
+          "name": {
+            "ja": "札幌キャンパス",
+            "en": "Sapporo Campus"
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "札幌市",
+            "address": "北海道札幌市北区北8条西5丁目"
+          },
+          "coordinates": {
+            "latitude": 43.0707271,
+            "longitude": 141.3469984
+          },
+          "elevation_m": 15.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "hakodate",
+          "name": {
+            "ja": "函館キャンパス",
+            "en": "Hakodate Campus"
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "函館市",
+            "address": "北海道函館市港町3-1-1"
+          },
+          "coordinates": {
+            "latitude": 41.8092709,
+            "longitude": 140.7183661
+          },
+          "elevation_m": 2.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hokkaido-university-of-education",
+      "name": {
+        "ja": "北海道教育大学",
+        "en": "Hokkaido University of Education"
+      },
+      "headquarters_campus_id": "sapporo",
+      "campuses": [
+        {
+          "id": "sapporo",
+          "name": {
+            "ja": "札幌校",
+            "en": "Sapporo Campus"
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "札幌市",
+            "address": "北海道札幌市北区あいの里5条3-1-3"
+          },
+          "coordinates": {
+            "latitude": 43.1681701,
+            "longitude": 141.3967121
+          },
+          "elevation_m": 4.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "asahikawa",
+          "name": {
+            "ja": "旭川校",
+            "en": "Asahikawa Campus"
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "旭川市",
+            "address": "北海道旭川市北門町9丁目"
+          },
+          "coordinates": {
+            "latitude": 43.7871924,
+            "longitude": 142.3467735
+          },
+          "elevation_m": 106.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://www.openstreetmap.org/way/267356679",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "kushiro",
+          "name": {
+            "ja": "釧路校",
+            "en": "Kushiro Campus"
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "釧路市",
+            "address": "北海道釧路市城山1-15-55"
+          },
+          "coordinates": {
+            "latitude": 42.9819315,
+            "longitude": 144.3993644
+          },
+          "elevation_m": 3.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://www.openstreetmap.org/way/386389502",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "hakodate",
+          "name": {
+            "ja": "函館校",
+            "en": "Hakodate Campus"
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "函館市",
+            "address": "北海道函館市八幡町1-2"
+          },
+          "coordinates": {
+            "latitude": 41.7927669,
+            "longitude": 140.7409726
+          },
+          "elevation_m": 4.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://www.openstreetmap.org/way/386389503",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "iwamizawa",
+          "name": {
+            "ja": "岩見沢校",
+            "en": "Iwamizawa Campus"
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "岩見沢市",
+            "address": "北海道岩見沢市緑が丘2-34-1"
+          },
+          "coordinates": {
+            "latitude": 43.1868887,
+            "longitude": 141.7775917
+          },
+          "elevation_m": 38.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://www.openstreetmap.org/way/386389501",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "muroran-institute-of-technology",
+      "name": {
+        "ja": "室蘭工業大学",
+        "en": "Muroran Institute of Technology"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "室蘭市",
+            "address": "北海道室蘭市水元町27-1"
+          },
+          "coordinates": {
+            "latitude": 42.3773045,
+            "longitude": 141.0328793
+          },
+          "elevation_m": 50.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "otaru-university-of-commerce",
+      "name": {
+        "ja": "小樽商科大学",
+        "en": "Otaru University of Commerce"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "小樽市",
+            "address": "北海道小樽市緑3-5-21"
+          },
+          "coordinates": {
+            "latitude": 43.190503,
+            "longitude": 140.979559
+          },
+          "elevation_m": 131.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "obihiro-university-of-agriculture-and-veterinary-medicine",
+      "name": {
+        "ja": "帯広畜産大学",
+        "en": "Obihiro University of Agriculture And Veterinary Medicine"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "帯広市",
+            "address": "北海道帯広市稲田町西2線11"
+          },
+          "coordinates": {
+            "latitude": 42.8753792,
+            "longitude": 143.1752966
+          },
+          "elevation_m": 75.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asahikawa-medical-university",
+      "name": {
+        "ja": "旭川医科大学",
+        "en": "Asahikawa Medical University"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "旭川市",
+            "address": "北海道旭川市緑が丘東2条1-1-1"
+          },
+          "coordinates": {
+            "latitude": 43.728414,
+            "longitude": 142.3854316
+          },
+          "elevation_m": 146.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（写真測量）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kitami-institute-of-technology",
+      "name": {
+        "ja": "北見工業大学",
+        "en": "Kitami Institute of Technology"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "北海道",
+            "city": "北見市",
+            "address": "北海道北見市公園町165"
+          },
+          "coordinates": {
+            "latitude": 43.8223075,
+            "longitude": 143.9053836
+          },
+          "elevation_m": 85.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hirosaki-university",
+      "name": {
+        "ja": "弘前大学",
+        "en": "Hirosaki University"
+      },
+      "headquarters_campus_id": "bunkyo-cho",
+      "campuses": [
+        {
+          "id": "bunkyo-cho",
+          "name": {
+            "ja": "文京町キャンパス",
+            "en": "Bunkyo-cho Campus"
+          },
+          "location": {
+            "prefecture": "青森県",
+            "city": "弘前市",
+            "address": "青森県弘前市文京町1"
+          },
+          "coordinates": {
+            "latitude": 40.5891703,
+            "longitude": 140.471276
+          },
+          "elevation_m": 48.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "honcho",
+          "name": {
+            "ja": "本町キャンパス",
+            "en": "Honcho Campus"
+          },
+          "location": {
+            "prefecture": "青森県",
+            "city": "弘前市",
+            "address": "青森県弘前市在府町5"
+          },
+          "coordinates": {
+            "latitude": 40.600144,
+            "longitude": 140.4671047
+          },
+          "elevation_m": 44.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iwate-university",
+      "name": {
+        "ja": "岩手大学",
+        "en": "Iwate University"
+      },
+      "headquarters_campus_id": "ueda",
+      "campuses": [
+        {
+          "id": "ueda",
+          "name": {
+            "ja": "上田キャンパス",
+            "en": "Ueda Campus"
+          },
+          "location": {
+            "prefecture": "岩手県",
+            "city": "盛岡市",
+            "address": "岩手県盛岡市上田3-18-8"
+          },
+          "coordinates": {
+            "latitude": 39.7155568,
+            "longitude": 141.135295
+          },
+          "elevation_m": 134,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "kamaishi",
+          "name": {
+            "ja": "釜石キャンパス",
+            "en": "Kamaishi Campus"
+          },
+          "location": {
+            "prefecture": "岩手県",
+            "city": "釜石市",
+            "address": "岩手県釜石市平田3-75-1"
+          },
+          "coordinates": {
+            "latitude": 39.2512875,
+            "longitude": 141.8962035
+          },
+          "elevation_m": 3.7,
+          "sources": {
+            "location_url": "https://www.iwate-u.ac.jp/access.html#map2",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tohoku-university",
+      "name": {
+        "ja": "東北大学",
+        "en": "Tohoku University"
+      },
+      "headquarters_campus_id": "katahira",
+      "campuses": [
+        {
+          "id": "katahira",
+          "name": {
+            "ja": "片平キャンパス",
+            "en": "Katahira Campus"
+          },
+          "location": {
+            "prefecture": "宮城県",
+            "city": "仙台市",
+            "address": "宮城県仙台市青葉区片平2-1-1"
+          },
+          "coordinates": {
+            "latitude": 38.2543124,
+            "longitude": 140.8730077
+          },
+          "elevation_m": 34.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "kawauchi",
+          "name": {
+            "ja": "川内キャンパス",
+            "en": "Kawauchi Campus"
+          },
+          "location": {
+            "prefecture": "宮城県",
+            "city": "仙台市",
+            "address": "宮城県仙台市青葉区川内27-1"
+          },
+          "coordinates": {
+            "latitude": 38.2573645,
+            "longitude": 140.8526988
+          },
+          "elevation_m": 62.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "aobayama",
+          "name": {
+            "ja": "青葉山キャンパス",
+            "en": "Aobayama Campus"
+          },
+          "location": {
+            "prefecture": "宮城県",
+            "city": "仙台市",
+            "address": "宮城県仙台市青葉区荒巻字青葉6-6"
+          },
+          "coordinates": {
+            "latitude": 38.2550948,
+            "longitude": 140.8383833
+          },
+          "elevation_m": 159.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "seiryo",
+          "name": {
+            "ja": "星陵キャンパス",
+            "en": "Seiryo Campus"
+          },
+          "location": {
+            "prefecture": "宮城県",
+            "city": "仙台市",
+            "address": "宮城県仙台市青葉区星陵町1-1"
+          },
+          "coordinates": {
+            "latitude": 38.272213,
+            "longitude": 140.860947
+          },
+          "elevation_m": 51.2,
+          "sources": {
+            "location_url": "https://www.tohoku.ac.jp/japanese/profile/other/01/other0102/#address",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "宮城県仙台市青葉区星陵町1番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "miyagi-university-of-education",
+      "name": {
+        "ja": "宮城教育大学",
+        "en": "Miyagi University of Education"
+      },
+      "headquarters_campus_id": "aobayama",
+      "campuses": [
+        {
+          "id": "aobayama",
+          "name": {
+            "ja": "青葉山キャンパス",
+            "en": "Aobayama Campus"
+          },
+          "location": {
+            "prefecture": "宮城県",
+            "city": "仙台市",
+            "address": "宮城県仙台市青葉区荒巻字青葉149"
+          },
+          "coordinates": {
+            "latitude": 38.2591292,
+            "longitude": 140.8310608
+          },
+          "elevation_m": 161.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "akita-university",
+      "name": {
+        "ja": "秋田大学",
+        "en": "Akita University"
+      },
+      "headquarters_campus_id": "tegata",
+      "campuses": [
+        {
+          "id": "tegata",
+          "name": {
+            "ja": "手形キャンパス",
+            "en": "Tegata Campus"
+          },
+          "location": {
+            "prefecture": "秋田県",
+            "city": "秋田市",
+            "address": "秋田県秋田市手形学園町1-1"
+          },
+          "coordinates": {
+            "latitude": 39.727212,
+            "longitude": 140.1343955
+          },
+          "elevation_m": 9.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "hondo",
+          "name": {
+            "ja": "本道キャンパス",
+            "en": "Hondo Campus"
+          },
+          "location": {
+            "prefecture": "秋田県",
+            "city": "秋田市",
+            "address": "秋田県秋田市本道1-1-1"
+          },
+          "coordinates": {
+            "latitude": 39.7313438,
+            "longitude": 140.1509802
+          },
+          "elevation_m": 10.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "hodono",
+          "name": {
+            "ja": "保戸野キャンパス",
+            "en": "Hodono Campus"
+          },
+          "location": {
+            "prefecture": "秋田県",
+            "city": "秋田市",
+            "address": "秋田県秋田市保戸野原の町7-75"
+          },
+          "coordinates": {
+            "latitude": 39.726261,
+            "longitude": 140.115662
+          },
+          "elevation_m": 8.1,
+          "sources": {
+            "location_url": "https://www.akita-u.ac.jp/honbu/zyouhouteikyo/kankyou/2023_houkokusyo.pdf",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "5m（レーザ）",
+            "geocoded_address": "秋田県秋田市保戸野原の町7番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yamagata-university",
+      "name": {
+        "ja": "山形大学",
+        "en": "Yamagata University"
+      },
+      "headquarters_campus_id": "kojirakawa",
+      "campuses": [
+        {
+          "id": "kojirakawa",
+          "name": {
+            "ja": "小白川キャンパス",
+            "en": "Kojirakawa Campus"
+          },
+          "location": {
+            "prefecture": "山形県",
+            "city": "山形市",
+            "address": "山形県山形市小白川町1-4-12"
+          },
+          "coordinates": {
+            "latitude": 38.2469356,
+            "longitude": 140.3492356
+          },
+          "elevation_m": 167.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "iida",
+          "name": {
+            "ja": "飯田キャンパス",
+            "en": "Iida Campus"
+          },
+          "location": {
+            "prefecture": "山形県",
+            "city": "山形市",
+            "address": "山形県山形市飯田西2-2-2"
+          },
+          "coordinates": {
+            "latitude": 38.215262,
+            "longitude": 140.3178675
+          },
+          "elevation_m": 125.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "yonezawa",
+          "name": {
+            "ja": "米沢キャンパス",
+            "en": "Yonezawa Campus"
+          },
+          "location": {
+            "prefecture": "山形県",
+            "city": "米沢市",
+            "address": "山形県米沢市城南4-3-16"
+          },
+          "coordinates": {
+            "latitude": 37.8998548,
+            "longitude": 140.1042471
+          },
+          "elevation_m": 255.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "tsuruoka",
+          "name": {
+            "ja": "鶴岡キャンパス",
+            "en": "Tsuruoka Campus"
+          },
+          "location": {
+            "prefecture": "山形県",
+            "city": "鶴岡市",
+            "address": "山形県鶴岡市若葉町1-23"
+          },
+          "coordinates": {
+            "latitude": 38.7350207,
+            "longitude": 139.8277629
+          },
+          "elevation_m": 15.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fukushima-university",
+      "name": {
+        "ja": "福島大学",
+        "en": "Fukushima University"
+      },
+      "headquarters_campus_id": "kanayagawa",
+      "campuses": [
+        {
+          "id": "kanayagawa",
+          "name": {
+            "ja": "金谷川キャンパス",
+            "en": "Kanayagawa Campus"
+          },
+          "location": {
+            "prefecture": "福島県",
+            "city": "福島市",
+            "address": "福島県福島市金谷川1"
+          },
+          "coordinates": {
+            "latitude": 37.6829784,
+            "longitude": 140.4549699
+          },
+          "elevation_m": 181.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ibaraki-university",
+      "name": {
+        "ja": "茨城大学",
+        "en": "Ibaraki University"
+      },
+      "headquarters_campus_id": "mito",
+      "campuses": [
+        {
+          "id": "mito",
+          "name": {
+            "ja": "水戸キャンパス",
+            "en": "Mito Campus"
+          },
+          "location": {
+            "prefecture": "茨城県",
+            "city": "水戸市",
+            "address": "茨城県水戸市文京2-1-1"
+          },
+          "coordinates": {
+            "latitude": 36.4011469,
+            "longitude": 140.4426726
+          },
+          "elevation_m": 32.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "hitachi",
+          "name": {
+            "ja": "日立キャンパス",
+            "en": "Hitachi Campus"
+          },
+          "location": {
+            "prefecture": "茨城県",
+            "city": "日立市",
+            "address": "茨城県日立市中成沢町4-12-1"
+          },
+          "coordinates": {
+            "latitude": 36.572906,
+            "longitude": 140.64267
+          },
+          "elevation_m": 30.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "5m（レーザ）",
+            "geocoded_address": "茨城県日立市中成沢町四丁目12番"
+          }
+        },
+        {
+          "id": "ami",
+          "name": {
+            "ja": "阿見キャンパス",
+            "en": "Ami Campus"
+          },
+          "location": {
+            "prefecture": "茨城県",
+            "city": "阿見町",
+            "address": "茨城県稲敷郡阿見町中央3-21-1"
+          },
+          "coordinates": {
+            "latitude": 36.0343956,
+            "longitude": 140.2137645
+          },
+          "elevation_m": 22.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "tokai-satellite",
+          "name": {
+            "ja": "東海サテライトキャンパス",
+            "en": "Tokai Satellite Campus"
+          },
+          "location": {
+            "prefecture": "茨城県",
+            "city": "東海村",
+            "address": "茨城県那珂郡東海村白方162-1 いばらき量子ビーム研究センター内"
+          },
+          "coordinates": {
+            "latitude": 36.4623455,
+            "longitude": 140.5967225
+          },
+          "elevation_m": 22,
+          "sources": {
+            "location_url": "https://www.ibaraki.ac.jp/m/campus/etc/index.html",
+            "coordinates_url": "https://mapfan.com/spots/S5AW5,J,E9EZD0",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "university-of-tsukuba",
+      "name": {
+        "ja": "筑波大学",
+        "en": "University of Tsukuba"
+      },
+      "headquarters_campus_id": "tsukuba",
+      "campuses": [
+        {
+          "id": "tsukuba",
+          "name": {
+            "ja": "筑波キャンパス",
+            "en": "Tsukuba Campus"
+          },
+          "location": {
+            "prefecture": "茨城県",
+            "city": "つくば市",
+            "address": "茨城県つくば市天王台1-1-1"
+          },
+          "coordinates": {
+            "latitude": 36.1114444,
+            "longitude": 140.1039999
+          },
+          "elevation_m": 25.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "tokyo",
+          "name": {
+            "ja": "東京キャンパス",
+            "en": "Tokyo Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "文京区",
+            "address": "東京都文京区大塚3-29-1"
+          },
+          "coordinates": {
+            "latitude": 35.718861,
+            "longitude": 139.737045
+          },
+          "elevation_m": 25.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "address_match",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都文京区大塚三丁目29番1号"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tsukuba-university-of-technology",
+      "name": {
+        "ja": "筑波技術大学",
+        "en": "Tsukuba University of Technology"
+      },
+      "headquarters_campus_id": "amakubo",
+      "campuses": [
+        {
+          "id": "amakubo",
+          "name": {
+            "ja": "天久保キャンパス",
+            "en": "Amakubo Campus"
+          },
+          "location": {
+            "prefecture": "茨城県",
+            "city": "つくば市",
+            "address": "茨城県つくば市天久保4-3-15"
+          },
+          "coordinates": {
+            "latitude": 36.1041769,
+            "longitude": 140.1105166
+          },
+          "elevation_m": 25.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "kasuga",
+          "name": {
+            "ja": "春日キャンパス",
+            "en": "Kasuga Campus"
+          },
+          "location": {
+            "prefecture": "茨城県",
+            "city": "つくば市",
+            "address": "茨城県つくば市春日4-12-7"
+          },
+          "coordinates": {
+            "latitude": 36.096081,
+            "longitude": 140.099716
+          },
+          "elevation_m": 25.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "5m（レーザ）",
+            "geocoded_address": "茨城県つくば市春日四丁目12番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "utsunomiya-university",
+      "name": {
+        "ja": "宇都宮大学",
+        "en": "Utsunomiya University"
+      },
+      "headquarters_campus_id": "mine",
+      "campuses": [
+        {
+          "id": "mine",
+          "name": {
+            "ja": "峰キャンパス",
+            "en": "Mine Campus"
+          },
+          "location": {
+            "prefecture": "栃木県",
+            "city": "宇都宮市",
+            "address": "栃木県宇都宮市峰町350"
+          },
+          "coordinates": {
+            "latitude": 36.5480135,
+            "longitude": 139.9131002
+          },
+          "elevation_m": 110.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "yoto",
+          "name": {
+            "ja": "陽東キャンパス",
+            "en": "Yoto Campus"
+          },
+          "location": {
+            "prefecture": "栃木県",
+            "city": "宇都宮市",
+            "address": "栃木県宇都宮市陽東7-1-2"
+          },
+          "coordinates": {
+            "latitude": 36.5498651,
+            "longitude": 139.9291055
+          },
+          "elevation_m": 113.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gunma-university",
+      "name": {
+        "ja": "群馬大学",
+        "en": "Gunma University"
+      },
+      "headquarters_campus_id": "aramaki",
+      "campuses": [
+        {
+          "id": "aramaki",
+          "name": {
+            "ja": "荒牧キャンパス",
+            "en": "Aramaki Campus"
+          },
+          "location": {
+            "prefecture": "群馬県",
+            "city": "前橋市",
+            "address": "群馬県前橋市荒牧町4-2"
+          },
+          "coordinates": {
+            "latitude": 36.4307401,
+            "longitude": 139.0452585
+          },
+          "elevation_m": 124.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "showa",
+          "name": {
+            "ja": "昭和キャンパス",
+            "en": "Showa Campus"
+          },
+          "location": {
+            "prefecture": "群馬県",
+            "city": "前橋市",
+            "address": "群馬県前橋市昭和町3-39-22"
+          },
+          "coordinates": {
+            "latitude": 36.4074327,
+            "longitude": 139.0617349
+          },
+          "elevation_m": 113.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "kiryu",
+          "name": {
+            "ja": "桐生キャンパス",
+            "en": "Kiryu Campus"
+          },
+          "location": {
+            "prefecture": "群馬県",
+            "city": "桐生市",
+            "address": "群馬県桐生市天神町1-5-1"
+          },
+          "coordinates": {
+            "latitude": 36.4235276,
+            "longitude": 139.3481605
+          },
+          "elevation_m": 120.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "ota",
+          "name": {
+            "ja": "太田キャンパス",
+            "en": "Ota Campus"
+          },
+          "location": {
+            "prefecture": "群馬県",
+            "city": "太田市",
+            "address": "群馬県太田市本町29-1"
+          },
+          "coordinates": {
+            "latitude": 36.2976829,
+            "longitude": 139.3752795
+          },
+          "elevation_m": 43,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "saitama-university",
+      "name": {
+        "ja": "埼玉大学",
+        "en": "Saitama University"
+      },
+      "headquarters_campus_id": "okubo",
+      "campuses": [
+        {
+          "id": "okubo",
+          "name": {
+            "ja": "大久保キャンパス",
+            "en": "Okubo Campus"
+          },
+          "location": {
+            "prefecture": "埼玉県",
+            "city": "さいたま市",
+            "address": "埼玉県さいたま市桜区下大久保255"
+          },
+          "coordinates": {
+            "latitude": 35.8623965,
+            "longitude": 139.6076155
+          },
+          "elevation_m": 5.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chiba-university",
+      "name": {
+        "ja": "千葉大学",
+        "en": "Chiba University"
+      },
+      "headquarters_campus_id": "nishi-chiba",
+      "campuses": [
+        {
+          "id": "nishi-chiba",
+          "name": {
+            "ja": "西千葉キャンパス",
+            "en": "Nishi-Chiba Campus"
+          },
+          "location": {
+            "prefecture": "千葉県",
+            "city": "千葉市",
+            "address": "千葉県千葉市稲毛区弥生町1-33"
+          },
+          "coordinates": {
+            "latitude": 35.6287468,
+            "longitude": 140.1029012
+          },
+          "elevation_m": 17.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "inohana",
+          "name": {
+            "ja": "亥鼻キャンパス",
+            "en": "Inohana Campus"
+          },
+          "location": {
+            "prefecture": "千葉県",
+            "city": "千葉市",
+            "address": "千葉県千葉市中央区亥鼻1-8-1"
+          },
+          "coordinates": {
+            "latitude": 35.6040356,
+            "longitude": 140.1316663
+          },
+          "elevation_m": 21.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（写真測量）"
+          }
+        },
+        {
+          "id": "matsudo",
+          "name": {
+            "ja": "松戸キャンパス",
+            "en": "Matsudo Campus"
+          },
+          "location": {
+            "prefecture": "千葉県",
+            "city": "松戸市",
+            "address": "千葉県松戸市松戸648"
+          },
+          "coordinates": {
+            "latitude": 35.776,
+            "longitude": 139.901
+          },
+          "elevation_m": 27.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "kashiwanoha",
+          "name": {
+            "ja": "柏の葉キャンパス",
+            "en": "Kashiwanoha Campus"
+          },
+          "location": {
+            "prefecture": "千葉県",
+            "city": "柏市",
+            "address": "千葉県柏市柏の葉6-2-1"
+          },
+          "coordinates": {
+            "latitude": 35.8936352,
+            "longitude": 139.9481758
+          },
+          "elevation_m": 18.2,
+          "sources": {
+            "location_url": "https://www.chiba-u.jp/campus/campus_map.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "sumida-satellite",
+          "name": {
+            "ja": "墨田サテライトキャンパス",
+            "en": "Sumida Satellite Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "墨田区",
+            "address": "東京都墨田区文花1-19-1"
+          },
+          "coordinates": {
+            "latitude": 35.710789,
+            "longitude": 139.824051
+          },
+          "elevation_m": -1.3,
+          "sources": {
+            "location_url": "https://www.chiba-u.jp/campus/campus_map.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "address_match",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都墨田区文花一丁目19番1号"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-university-of-tokyo",
+      "name": {
+        "ja": "東京大学",
+        "en": "The University of Tokyo"
+      },
+      "headquarters_campus_id": "hongo",
+      "campuses": [
+        {
+          "id": "hongo",
+          "name": {
+            "ja": "本郷キャンパス",
+            "en": "Hongo Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "文京区",
+            "address": "東京都文京区本郷7-3-1"
+          },
+          "coordinates": {
+            "latitude": 35.7137357,
+            "longitude": 139.7629762
+          },
+          "elevation_m": 16.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "komaba-i",
+          "name": {
+            "ja": "駒場Iキャンパス",
+            "en": "Komaba I Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "目黒区",
+            "address": "東京都目黒区駒場3-8-1"
+          },
+          "coordinates": {
+            "latitude": 35.6598095,
+            "longitude": 139.6848496
+          },
+          "elevation_m": 37.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "kashiwa",
+          "name": {
+            "ja": "柏キャンパス",
+            "en": "Kashiwa Campus"
+          },
+          "location": {
+            "prefecture": "千葉県",
+            "city": "柏市",
+            "address": "千葉県柏市柏の葉5-1-5"
+          },
+          "coordinates": {
+            "latitude": 35.9018272,
+            "longitude": 139.9364988
+          },
+          "elevation_m": 20.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "yayoi",
+          "name": {
+            "ja": "弥生キャンパス",
+            "en": "Yayoi Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "文京区",
+            "address": "東京都文京区弥生1-1-1"
+          },
+          "coordinates": {
+            "latitude": 35.7164943,
+            "longitude": 139.7606006
+          },
+          "elevation_m": 19.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "asano",
+          "name": {
+            "ja": "浅野キャンパス",
+            "en": "Asano Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "文京区",
+            "address": "東京都文京区弥生2-11-16"
+          },
+          "coordinates": {
+            "latitude": 35.715252,
+            "longitude": 139.764236
+          },
+          "elevation_m": 10.4,
+          "sources": {
+            "location_url": "https://www.u-tokyo.ac.jp/ja/about/campus-guide/list.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "address_match",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都文京区弥生二丁目11番16号"
+          }
+        },
+        {
+          "id": "komaba-ii",
+          "name": {
+            "ja": "駒場IIキャンパス",
+            "en": "Komaba II Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "目黒区",
+            "address": "東京都目黒区駒場4-6-1"
+          },
+          "coordinates": {
+            "latitude": 35.66407,
+            "longitude": 139.677353
+          },
+          "elevation_m": 40.4,
+          "sources": {
+            "location_url": "https://www.u-tokyo.ac.jp/ja/about/campus-guide/list.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "address_match",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都目黒区駒場四丁目6番1号"
+          }
+        },
+        {
+          "id": "shirokanedai",
+          "name": {
+            "ja": "白金台キャンパス",
+            "en": "Shirokanedai Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "港区",
+            "address": "東京都港区白金台4-6-1"
+          },
+          "coordinates": {
+            "latitude": 35.6404,
+            "longitude": 139.723465
+          },
+          "elevation_m": 27.2,
+          "sources": {
+            "location_url": "https://www.u-tokyo.ac.jp/ja/about/campus-guide/list.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都港区白金台四丁目6番"
+          }
+        },
+        {
+          "id": "kashiwa-ii",
+          "name": {
+            "ja": "柏IIキャンパス",
+            "en": "Kashiwa II Campus"
+          },
+          "location": {
+            "prefecture": "千葉県",
+            "city": "柏市",
+            "address": "千葉県柏市柏の葉6-2-3"
+          },
+          "coordinates": {
+            "latitude": 35.894341,
+            "longitude": 139.944412
+          },
+          "elevation_m": 19.7,
+          "sources": {
+            "location_url": "https://www.u-tokyo.ac.jp/ja/about/campus-guide/list.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "千葉県柏市柏の葉六丁目2番"
+          }
+        },
+        {
+          "id": "kashiwanoha-station",
+          "name": {
+            "ja": "柏の葉駅前キャンパス",
+            "en": "Kashiwanoha Station Campus"
+          },
+          "location": {
+            "prefecture": "千葉県",
+            "city": "柏市",
+            "address": "千葉県柏市若柴178-4-4"
+          },
+          "coordinates": {
+            "latitude": 35.895351,
+            "longitude": 139.951508
+          },
+          "elevation_m": 17.9,
+          "sources": {
+            "location_url": "https://www.u-tokyo.ac.jp/ja/about/campus-guide/list.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "千葉県柏市若柴178番地"
+          }
+        },
+        {
+          "id": "kemigawa",
+          "name": {
+            "ja": "検見川キャンパス",
+            "en": "Kemigawa Campus"
+          },
+          "location": {
+            "prefecture": "千葉県",
+            "city": "千葉市",
+            "address": "千葉県千葉市花見川区花園町1035"
+          },
+          "coordinates": {
+            "latitude": 35.658428,
+            "longitude": 140.072739
+          },
+          "elevation_m": 21.7,
+          "sources": {
+            "location_url": "https://www.u-tokyo.ac.jp/ja/about/campus-guide/list.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "address_match",
+            "elevation_dataset": "5m（レーザ）",
+            "geocoded_address": "千葉県千葉市花見川区花園町1035番地"
+          }
+        }
+      ]
+    },
+    {
+      "id": "institute-of-science-tokyo",
+      "name": {
+        "ja": "東京科学大学",
+        "en": "Institute of Science Tokyo"
+      },
+      "headquarters_campus_id": "ookayama",
+      "campuses": [
+        {
+          "id": "ookayama",
+          "name": {
+            "ja": "大岡山キャンパス",
+            "en": "Ookayama Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "目黒区",
+            "address": "東京都目黒区大岡山2-12-1"
+          },
+          "coordinates": {
+            "latitude": 35.6044053,
+            "longitude": 139.6838563
+          },
+          "elevation_m": 29.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "yokohama",
+          "name": {
+            "ja": "横浜キャンパス",
+            "en": "Yokohama Campus"
+          },
+          "location": {
+            "prefecture": "神奈川県",
+            "city": "横浜市",
+            "address": "神奈川県横浜市緑区長津田町4259"
+          },
+          "coordinates": {
+            "latitude": 35.5142083,
+            "longitude": 139.4832104
+          },
+          "elevation_m": 65.2,
+          "sources": {
+            "location_url": "https://www.isct.ac.jp/ja/001/about/campuses-and-offices/yokohama",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "tamachi",
+          "name": {
+            "ja": "田町キャンパス",
+            "en": "Tamachi Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "港区",
+            "address": "東京都港区芝浦3-3-6"
+          },
+          "coordinates": {
+            "latitude": 35.6440614,
+            "longitude": 139.7473148
+          },
+          "elevation_m": 3.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "yushima",
+          "name": {
+            "ja": "湯島キャンパス",
+            "en": "Yushima Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "文京区",
+            "address": "東京都文京区湯島1-5-45"
+          },
+          "coordinates": {
+            "latitude": 35.701753,
+            "longitude": 139.7641898
+          },
+          "elevation_m": 15.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "surugadai",
+          "name": {
+            "ja": "駿河台キャンパス",
+            "en": "Surugadai Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "千代田区",
+            "address": "東京都千代田区神田駿河台2-3-10"
+          },
+          "coordinates": {
+            "latitude": 35.700954,
+            "longitude": 139.761108
+          },
+          "elevation_m": 22.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都千代田区神田駿河台二丁目3番"
+          }
+        },
+        {
+          "id": "konodai",
+          "name": {
+            "ja": "国府台キャンパス",
+            "en": "Konodai Campus"
+          },
+          "location": {
+            "prefecture": "千葉県",
+            "city": "市川市",
+            "address": "千葉県市川市国府台2-8-30"
+          },
+          "coordinates": {
+            "latitude": 35.7460679,
+            "longitude": 139.9041986
+          },
+          "elevation_m": 22.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokyo-university-of-foreign-studies",
+      "name": {
+        "ja": "東京外国語大学",
+        "en": "Tokyo University of Foreign Studies"
+      },
+      "headquarters_campus_id": "fuchu",
+      "campuses": [
+        {
+          "id": "fuchu",
+          "name": {
+            "ja": "府中キャンパス",
+            "en": "Fuchu Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "府中市",
+            "address": "東京都府中市朝日町3-11-1"
+          },
+          "coordinates": {
+            "latitude": 35.6751504,
+            "longitude": 139.5192687
+          },
+          "elevation_m": 45.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokyo-gakugei-university",
+      "name": {
+        "ja": "東京学芸大学",
+        "en": "Tokyo Gakugei University"
+      },
+      "headquarters_campus_id": "koganei",
+      "campuses": [
+        {
+          "id": "koganei",
+          "name": {
+            "ja": "小金井キャンパス",
+            "en": "Koganei Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "小金井市",
+            "address": "東京都小金井市貫井北町4-1-1"
+          },
+          "coordinates": {
+            "latitude": 35.7053059,
+            "longitude": 139.4903093
+          },
+          "elevation_m": 73.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokyo-university-of-agriculture-and-technology",
+      "name": {
+        "ja": "東京農工大学",
+        "en": "Tokyo University of Agriculture And Technology"
+      },
+      "headquarters_campus_id": "fuchu",
+      "campuses": [
+        {
+          "id": "fuchu",
+          "name": {
+            "ja": "府中キャンパス",
+            "en": "Fuchu Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "府中市",
+            "address": "東京都府中市晴見町3-8-1"
+          },
+          "coordinates": {
+            "latitude": 35.6839718,
+            "longitude": 139.4786715
+          },
+          "elevation_m": 61,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "koganei",
+          "name": {
+            "ja": "小金井キャンパス",
+            "en": "Koganei Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "小金井市",
+            "address": "東京都小金井市中町2-24-16"
+          },
+          "coordinates": {
+            "latitude": 35.6999111,
+            "longitude": 139.5192428
+          },
+          "elevation_m": 65.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokyo-university-of-the-arts",
+      "name": {
+        "ja": "東京芸術大学",
+        "en": "Tokyo University of The Arts"
+      },
+      "headquarters_campus_id": "ueno",
+      "campuses": [
+        {
+          "id": "ueno",
+          "name": {
+            "ja": "上野校地",
+            "en": "Ueno Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "台東区",
+            "address": "東京都台東区上野公園12-8"
+          },
+          "coordinates": {
+            "latitude": 35.7201975,
+            "longitude": 139.7719395
+          },
+          "elevation_m": 17,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "toride",
+          "name": {
+            "ja": "取手校地",
+            "en": "Toride Campus"
+          },
+          "location": {
+            "prefecture": "茨城県",
+            "city": "取手市",
+            "address": "茨城県取手市小文間5000番地"
+          },
+          "coordinates": {
+            "latitude": 35.8796169,
+            "longitude": 140.1166284
+          },
+          "elevation_m": 21.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "yokohama",
+          "name": {
+            "ja": "横浜校地",
+            "en": "Yokohama Campus"
+          },
+          "location": {
+            "prefecture": "神奈川県",
+            "city": "横浜市",
+            "address": "神奈川県横浜市中区本町4-44"
+          },
+          "coordinates": {
+            "latitude": 35.4493312,
+            "longitude": 139.637229
+          },
+          "elevation_m": 2.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "senju",
+          "name": {
+            "ja": "千住校地",
+            "en": "Senju Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "足立区",
+            "address": "東京都足立区千住1-25-1"
+          },
+          "coordinates": {
+            "latitude": 35.747105,
+            "longitude": 139.80217
+          },
+          "elevation_m": 1.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都足立区千住一丁目25番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokyo-university-of-marine-science-and-technology",
+      "name": {
+        "ja": "東京海洋大学",
+        "en": "Tokyo University of Marine Science And Technology"
+      },
+      "headquarters_campus_id": "shinagawa",
+      "campuses": [
+        {
+          "id": "shinagawa",
+          "name": {
+            "ja": "品川キャンパス",
+            "en": "Shinagawa Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "港区",
+            "address": "東京都港区港南4-5-7"
+          },
+          "coordinates": {
+            "latitude": 35.6278533,
+            "longitude": 139.7472235
+          },
+          "elevation_m": 3.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "etchujima",
+          "name": {
+            "ja": "越中島キャンパス",
+            "en": "Etchujima Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "江東区",
+            "address": "東京都江東区越中島2-1-6"
+          },
+          "coordinates": {
+            "latitude": 35.6671163,
+            "longitude": 139.7920383
+          },
+          "elevation_m": 2.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ochanomizu-university",
+      "name": {
+        "ja": "お茶の水女子大学",
+        "en": "Ochanomizu University"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "文京区",
+            "address": "東京都文京区大塚2-1-1"
+          },
+          "coordinates": {
+            "latitude": 35.7187283,
+            "longitude": 139.7324628
+          },
+          "elevation_m": 23.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-university-of-electro-communications",
+      "name": {
+        "ja": "電気通信大学",
+        "en": "The University of Electro - Communications"
+      },
+      "headquarters_campus_id": "chofu",
+      "campuses": [
+        {
+          "id": "chofu",
+          "name": {
+            "ja": "調布キャンパス",
+            "en": "Chofu Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "調布市",
+            "address": "東京都調布市調布ヶ丘1-5-1"
+          },
+          "coordinates": {
+            "latitude": 35.6577309,
+            "longitude": 139.5436273
+          },
+          "elevation_m": 37.3,
+          "sources": {
+            "location_url": "https://www.uec.ac.jp/about/policy/pdf/campus_masterplan_2022.pdf",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hitotsubashi-university",
+      "name": {
+        "ja": "一橋大学",
+        "en": "Hitotsubashi University"
+      },
+      "headquarters_campus_id": "kunitachi",
+      "campuses": [
+        {
+          "id": "kunitachi",
+          "name": {
+            "ja": "国立キャンパス",
+            "en": "Kunitachi Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "国立市",
+            "address": "東京都国立市中2-1"
+          },
+          "coordinates": {
+            "latitude": 35.6937987,
+            "longitude": 139.4433856
+          },
+          "elevation_m": 74.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "chiyoda",
+          "name": {
+            "ja": "千代田キャンパス",
+            "en": "Chiyoda Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "千代田区",
+            "address": "東京都千代田区一ツ橋2-1-2"
+          },
+          "coordinates": {
+            "latitude": 35.692333,
+            "longitude": 139.758148
+          },
+          "elevation_m": 3.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都千代田区一ツ橋二丁目1番"
+          }
+        },
+        {
+          "id": "kodaira-international",
+          "name": {
+            "ja": "小平国際キャンパス",
+            "en": "Kodaira International Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "小平市",
+            "address": "東京都小平市学園西町1-29-1"
+          },
+          "coordinates": {
+            "latitude": 35.720978,
+            "longitude": 139.473862
+          },
+          "elevation_m": 80.9,
+          "sources": {
+            "location_url": "https://www.hit-u.ac.jp/guide/campus/kodaira.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都小平市学園西町一丁目29番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yokohama-national-university",
+      "name": {
+        "ja": "横浜国立大学",
+        "en": "Yokohama National University"
+      },
+      "headquarters_campus_id": "tokiwadai",
+      "campuses": [
+        {
+          "id": "tokiwadai",
+          "name": {
+            "ja": "常盤台キャンパス",
+            "en": "Tokiwadai Campus"
+          },
+          "location": {
+            "prefecture": "神奈川県",
+            "city": "横浜市",
+            "address": "神奈川県横浜市保土ケ谷区常盤台79-1"
+          },
+          "coordinates": {
+            "latitude": 35.4730071,
+            "longitude": 139.5919647
+          },
+          "elevation_m": 54.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "shin-shonan-co-creation",
+          "name": {
+            "ja": "新湘南共創キャンパス",
+            "en": "Shin-Shonan Co-Creation Campus"
+          },
+          "location": {
+            "prefecture": "神奈川県",
+            "city": "藤沢市",
+            "address": "神奈川県藤沢市村岡東2-26-1 湘南ヘルスイノベーションパーク内"
+          },
+          "coordinates": {
+            "latitude": 35.343163,
+            "longitude": 139.511505
+          },
+          "elevation_m": 10.1,
+          "sources": {
+            "location_url": "https://coi-next.ynu.ac.jp/topics/666",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "神奈川県藤沢市村岡東二丁目26番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "niigata-university",
+      "name": {
+        "ja": "新潟大学",
+        "en": "Niigata University"
+      },
+      "headquarters_campus_id": "ikarashi",
+      "campuses": [
+        {
+          "id": "ikarashi",
+          "name": {
+            "ja": "五十嵐キャンパス",
+            "en": "Ikarashi Campus"
+          },
+          "location": {
+            "prefecture": "新潟県",
+            "city": "新潟市",
+            "address": "新潟県新潟市西区五十嵐二の町8050"
+          },
+          "coordinates": {
+            "latitude": 37.8685212,
+            "longitude": 138.9416441
+          },
+          "elevation_m": 18.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "asahimachi",
+          "name": {
+            "ja": "旭町キャンパス",
+            "en": "Asahimachi Campus"
+          },
+          "location": {
+            "prefecture": "新潟県",
+            "city": "新潟市",
+            "address": "新潟県新潟市中央区旭町通一番町757"
+          },
+          "coordinates": {
+            "latitude": 37.9202359,
+            "longitude": 139.0352526
+          },
+          "elevation_m": 11,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "ekinan-campus-tokimate",
+          "name": {
+            "ja": "駅南キャンパスときめいと",
+            "en": "Ekinan Campus Tokimate"
+          },
+          "location": {
+            "prefecture": "新潟県",
+            "city": "新潟市",
+            "address": "新潟県新潟市中央区笹口1丁目1番地 プラーカ1 2階"
+          },
+          "coordinates": {
+            "latitude": 37.910976,
+            "longitude": 139.063766
+          },
+          "elevation_m": 0.1,
+          "sources": {
+            "location_url": "https://www.niigata-u.ac.jp/university/facility/tokimate/apply",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "5m（レーザ）",
+            "geocoded_address": "新潟県新潟市中央区笹口一丁目1番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nagaoka-university-of-technology",
+      "name": {
+        "ja": "長岡技術科学大学",
+        "en": "Nagaoka University of Technology"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "新潟県",
+            "city": "長岡市",
+            "address": "新潟県長岡市上富岡町1603-1"
+          },
+          "coordinates": {
+            "latitude": 37.4245641,
+            "longitude": 138.7781267
+          },
+          "elevation_m": 54.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joetsu-university-of-education",
+      "name": {
+        "ja": "上越教育大学",
+        "en": "Joetsu University of Education"
+      },
+      "headquarters_campus_id": "yamayashiki",
+      "campuses": [
+        {
+          "id": "yamayashiki",
+          "name": {
+            "ja": "山屋敷キャンパス",
+            "en": "Yamayashiki Campus"
+          },
+          "location": {
+            "prefecture": "新潟県",
+            "city": "上越市",
+            "address": "新潟県上越市山屋敷町1番地"
+          },
+          "coordinates": {
+            "latitude": 37.1362791,
+            "longitude": 138.2252814
+          },
+          "elevation_m": 18.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "university-of-toyama",
+      "name": {
+        "ja": "富山大学",
+        "en": "University of Toyama"
+      },
+      "headquarters_campus_id": "gofuku",
+      "campuses": [
+        {
+          "id": "gofuku",
+          "name": {
+            "ja": "五福キャンパス",
+            "en": "Gofuku Campus"
+          },
+          "location": {
+            "prefecture": "富山県",
+            "city": "富山市",
+            "address": "富山県富山市五福3190"
+          },
+          "coordinates": {
+            "latitude": 36.6988998,
+            "longitude": 137.1873557
+          },
+          "elevation_m": 10.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "sugitani",
+          "name": {
+            "ja": "杉谷キャンパス",
+            "en": "Sugitani Campus"
+          },
+          "location": {
+            "prefecture": "富山県",
+            "city": "富山市",
+            "address": "富山県富山市杉谷2630"
+          },
+          "coordinates": {
+            "latitude": 36.68,
+            "longitude": 137.141
+          },
+          "elevation_m": 55.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "takaoka",
+          "name": {
+            "ja": "高岡キャンパス",
+            "en": "Takaoka Campus"
+          },
+          "location": {
+            "prefecture": "富山県",
+            "city": "高岡市",
+            "address": "富山県高岡市二上町180"
+          },
+          "coordinates": {
+            "latitude": 36.7740065,
+            "longitude": 137.0218565
+          },
+          "elevation_m": 4.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kanazawa-university",
+      "name": {
+        "ja": "金沢大学",
+        "en": "Kanazawa University"
+      },
+      "headquarters_campus_id": "kakuma",
+      "campuses": [
+        {
+          "id": "kakuma",
+          "name": {
+            "ja": "角間キャンパス",
+            "en": "Kakuma Campus"
+          },
+          "location": {
+            "prefecture": "石川県",
+            "city": "金沢市",
+            "address": "石川県金沢市角間町"
+          },
+          "coordinates": {
+            "latitude": 36.5505147,
+            "longitude": 136.7111258
+          },
+          "elevation_m": 114.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "takaramachi-tsuruma",
+          "name": {
+            "ja": "宝町・鶴間キャンパス",
+            "en": "Takaramachi-Tsuruma Campus"
+          },
+          "location": {
+            "prefecture": "石川県",
+            "city": "金沢市",
+            "address": "石川県金沢市宝町13-1"
+          },
+          "coordinates": {
+            "latitude": 36.5564959,
+            "longitude": 136.6751319
+          },
+          "elevation_m": 59.8,
+          "sources": {
+            "location_url": "https://www.kanazawa-u.ac.jp/students/livelihood/shuttle_bus",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "university-of-fukui",
+      "name": {
+        "ja": "福井大学",
+        "en": "University of Fukui"
+      },
+      "headquarters_campus_id": "bunkyo",
+      "campuses": [
+        {
+          "id": "bunkyo",
+          "name": {
+            "ja": "文京キャンパス",
+            "en": "Bunkyo Campus"
+          },
+          "location": {
+            "prefecture": "福井県",
+            "city": "福井市",
+            "address": "福井県福井市文京3丁目9番1号"
+          },
+          "coordinates": {
+            "latitude": 36.0762198,
+            "longitude": 136.213124
+          },
+          "elevation_m": 6.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "matsuoka",
+          "name": {
+            "ja": "松岡キャンパス",
+            "en": "Matsuoka Campus"
+          },
+          "location": {
+            "prefecture": "福井県",
+            "city": "永平寺町",
+            "address": "福井県吉田郡永平寺町松岡下合月23号3番地"
+          },
+          "coordinates": {
+            "latitude": 36.1086515,
+            "longitude": 136.2956894
+          },
+          "elevation_m": 24.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "tsuruga",
+          "name": {
+            "ja": "敦賀キャンパス",
+            "en": "Tsuruga Campus"
+          },
+          "location": {
+            "prefecture": "福井県",
+            "city": "敦賀市",
+            "address": "福井県敦賀市鉄輪町1丁目3番33号"
+          },
+          "coordinates": {
+            "latitude": 35.643436,
+            "longitude": 136.073334
+          },
+          "elevation_m": 5,
+          "sources": {
+            "location_url": "https://www.u-fukui.ac.jp/cont_about/data/access/",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "address_match",
+            "elevation_dataset": "5m（レーザ）",
+            "geocoded_address": "福井県敦賀市鉄輪町一丁目3番33号"
+          }
+        }
+      ]
+    },
+    {
+      "id": "university-of-yamanashi",
+      "name": {
+        "ja": "山梨大学",
+        "en": "University of Yamanashi"
+      },
+      "headquarters_campus_id": "kofu",
+      "campuses": [
+        {
+          "id": "kofu",
+          "name": {
+            "ja": "甲府キャンパス",
+            "en": "Kofu Campus"
+          },
+          "location": {
+            "prefecture": "山梨県",
+            "city": "甲府市",
+            "address": "山梨県甲府市武田4-4-37"
+          },
+          "coordinates": {
+            "latitude": 35.6784636,
+            "longitude": 138.5728885
+          },
+          "elevation_m": 305.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "faculty-of-medicine",
+          "name": {
+            "ja": "医学部キャンパス",
+            "en": "Faculty of Medicine Campus"
+          },
+          "location": {
+            "prefecture": "山梨県",
+            "city": "中央市",
+            "address": "山梨県中央市下河東1110"
+          },
+          "coordinates": {
+            "latitude": 35.6093634,
+            "longitude": 138.5374751
+          },
+          "elevation_m": 254,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shinshu-university",
+      "name": {
+        "ja": "信州大学",
+        "en": "Shinshu University"
+      },
+      "headquarters_campus_id": "matsumoto",
+      "campuses": [
+        {
+          "id": "matsumoto",
+          "name": {
+            "ja": "松本キャンパス",
+            "en": "Matsumoto Campus"
+          },
+          "location": {
+            "prefecture": "長野県",
+            "city": "松本市",
+            "address": "長野県松本市旭3-1-1"
+          },
+          "coordinates": {
+            "latitude": 36.2501438,
+            "longitude": 137.9789936
+          },
+          "elevation_m": 619.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "nagano-education",
+          "name": {
+            "ja": "長野（教育）キャンパス",
+            "en": "Nagano Education Campus"
+          },
+          "location": {
+            "prefecture": "長野県",
+            "city": "長野市",
+            "address": "長野県長野市大字西長野6のロ"
+          },
+          "coordinates": {
+            "latitude": 36.656958,
+            "longitude": 138.1829155
+          },
+          "elevation_m": 393.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "nagano-engineering",
+          "name": {
+            "ja": "長野（工学）キャンパス",
+            "en": "Nagano Engineering Campus"
+          },
+          "location": {
+            "prefecture": "長野県",
+            "city": "長野市",
+            "address": "長野県長野市若里4-17-1"
+          },
+          "coordinates": {
+            "latitude": 36.6309063,
+            "longitude": 138.189943
+          },
+          "elevation_m": 354.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "ina",
+          "name": {
+            "ja": "伊那キャンパス",
+            "en": "Ina Campus"
+          },
+          "location": {
+            "prefecture": "長野県",
+            "city": "南箕輪村",
+            "address": "長野県上伊那郡南箕輪村8304"
+          },
+          "coordinates": {
+            "latitude": 35.865084,
+            "longitude": 137.9343492
+          },
+          "elevation_m": 771.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "ueda",
+          "name": {
+            "ja": "上田キャンパス",
+            "en": "Ueda Campus"
+          },
+          "location": {
+            "prefecture": "長野県",
+            "city": "上田市",
+            "address": "長野県上田市常田3-15-1"
+          },
+          "coordinates": {
+            "latitude": 36.3919289,
+            "longitude": 138.2626965
+          },
+          "elevation_m": 470.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gifu-university",
+      "name": {
+        "ja": "岐阜大学",
+        "en": "Gifu University"
+      },
+      "headquarters_campus_id": "yanagido",
+      "campuses": [
+        {
+          "id": "yanagido",
+          "name": {
+            "ja": "柳戸キャンパス",
+            "en": "Yanagido Campus"
+          },
+          "location": {
+            "prefecture": "岐阜県",
+            "city": "岐阜市",
+            "address": "岐阜県岐阜市柳戸1-1"
+          },
+          "coordinates": {
+            "latitude": 35.4651813,
+            "longitude": 136.7375744
+          },
+          "elevation_m": 13,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "gifu-university-satellite",
+          "name": {
+            "ja": "岐阜大学サテライトキャンパス",
+            "en": "Gifu University Satellite Campus"
+          },
+          "location": {
+            "prefecture": "岐阜県",
+            "city": "岐阜市",
+            "address": "岐阜県岐阜市吉野町6丁目31番地 岐阜スカイウィング37東棟4階"
+          },
+          "coordinates": {
+            "latitude": 35.41119,
+            "longitude": 136.75499
+          },
+          "elevation_m": 10.1,
+          "sources": {
+            "location_url": "https://www.ccsc.gifu-u.ac.jp/ccsc/index/event/3914",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "岐阜県岐阜市吉野町六丁目31番地"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shizuoka-university",
+      "name": {
+        "ja": "静岡大学",
+        "en": "Shizuoka University"
+      },
+      "headquarters_campus_id": "shizuoka",
+      "campuses": [
+        {
+          "id": "shizuoka",
+          "name": {
+            "ja": "静岡キャンパス",
+            "en": "Shizuoka Campus"
+          },
+          "location": {
+            "prefecture": "静岡県",
+            "city": "静岡市",
+            "address": "静岡県静岡市駿河区大谷836"
+          },
+          "coordinates": {
+            "latitude": 34.9655988,
+            "longitude": 138.4328807
+          },
+          "elevation_m": 73.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "hamamatsu",
+          "name": {
+            "ja": "浜松キャンパス",
+            "en": "Hamamatsu Campus"
+          },
+          "location": {
+            "prefecture": "静岡県",
+            "city": "浜松市",
+            "address": "静岡県浜松市中央区城北3-5-1"
+          },
+          "coordinates": {
+            "latitude": 34.7251939,
+            "longitude": 137.7160045
+          },
+          "elevation_m": 35.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hamamatsu-university-school-of-medicine",
+      "name": {
+        "ja": "浜松医科大学",
+        "en": "Hamamatsu University School of Medicine"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "静岡県",
+            "city": "浜松市",
+            "address": "静岡県浜松市中央区半田山1-20-1"
+          },
+          "coordinates": {
+            "latitude": 34.76965,
+            "longitude": 137.74408
+          },
+          "elevation_m": 21.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "静岡県浜松市中央区半田山一丁目20番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nagoya-university",
+      "name": {
+        "ja": "名古屋大学",
+        "en": "Nagoya University"
+      },
+      "headquarters_campus_id": "higashiyama",
+      "campuses": [
+        {
+          "id": "higashiyama",
+          "name": {
+            "ja": "東山キャンパス",
+            "en": "Higashiyama Campus"
+          },
+          "location": {
+            "prefecture": "愛知県",
+            "city": "名古屋市",
+            "address": "愛知県名古屋市千種区不老町"
+          },
+          "coordinates": {
+            "latitude": 35.1550748,
+            "longitude": 136.9637635
+          },
+          "elevation_m": 38.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "tsurumai",
+          "name": {
+            "ja": "鶴舞キャンパス",
+            "en": "Tsurumai Campus"
+          },
+          "location": {
+            "prefecture": "愛知県",
+            "city": "名古屋市",
+            "address": "愛知県名古屋市昭和区鶴舞町65"
+          },
+          "coordinates": {
+            "latitude": 35.1581228,
+            "longitude": 136.9216638
+          },
+          "elevation_m": 6.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "daiko",
+          "name": {
+            "ja": "大幸キャンパス",
+            "en": "Daiko Campus"
+          },
+          "location": {
+            "prefecture": "愛知県",
+            "city": "名古屋市",
+            "address": "愛知県名古屋市東区大幸南1-1-20"
+          },
+          "coordinates": {
+            "latitude": 35.188614,
+            "longitude": 136.9497307
+          },
+          "elevation_m": 13,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aichi-university-of-education",
+      "name": {
+        "ja": "愛知教育大学",
+        "en": "Aichi University of Education"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "愛知県",
+            "city": "刈谷市",
+            "address": "愛知県刈谷市井ケ谷町広沢1"
+          },
+          "coordinates": {
+            "latitude": 35.052639,
+            "longitude": 137.0498675
+          },
+          "elevation_m": 30.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nagoya-institute-of-technology",
+      "name": {
+        "ja": "名古屋工業大学",
+        "en": "Nagoya Institute of Technology"
+      },
+      "headquarters_campus_id": "gokiso",
+      "campuses": [
+        {
+          "id": "gokiso",
+          "name": {
+            "ja": "御器所キャンパス",
+            "en": "Gokiso Campus"
+          },
+          "location": {
+            "prefecture": "愛知県",
+            "city": "名古屋市",
+            "address": "愛知県名古屋市昭和区御器所町"
+          },
+          "coordinates": {
+            "latitude": 35.157112,
+            "longitude": 136.9250204
+          },
+          "elevation_m": 13.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toyohashi-university-of-technology",
+      "name": {
+        "ja": "豊橋技術科学大学",
+        "en": "Toyohashi University of Technology"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "愛知県",
+            "city": "豊橋市",
+            "address": "愛知県豊橋市天伯町雲雀ケ丘1-1"
+          },
+          "coordinates": {
+            "latitude": 34.7009178,
+            "longitude": 137.4101428
+          },
+          "elevation_m": 41.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mie-university",
+      "name": {
+        "ja": "三重大学",
+        "en": "Mie University"
+      },
+      "headquarters_campus_id": "kamihama",
+      "campuses": [
+        {
+          "id": "kamihama",
+          "name": {
+            "ja": "上浜キャンパス",
+            "en": "Kamihama Campus"
+          },
+          "location": {
+            "prefecture": "三重県",
+            "city": "津市",
+            "address": "三重県津市栗真町屋町1577"
+          },
+          "coordinates": {
+            "latitude": 34.7456398,
+            "longitude": 136.5230964
+          },
+          "elevation_m": 2.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shiga-university",
+      "name": {
+        "ja": "滋賀大学",
+        "en": "Shiga University"
+      },
+      "headquarters_campus_id": "hikone",
+      "campuses": [
+        {
+          "id": "hikone",
+          "name": {
+            "ja": "彦根キャンパス",
+            "en": "Hikone Campus"
+          },
+          "location": {
+            "prefecture": "滋賀県",
+            "city": "彦根市",
+            "address": "滋賀県彦根市馬場1-1-1"
+          },
+          "coordinates": {
+            "latitude": 35.2781545,
+            "longitude": 136.2471848
+          },
+          "elevation_m": 86.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "otsu",
+          "name": {
+            "ja": "大津キャンパス",
+            "en": "Otsu Campus"
+          },
+          "location": {
+            "prefecture": "滋賀県",
+            "city": "大津市",
+            "address": "滋賀県大津市平津2-5-1"
+          },
+          "coordinates": {
+            "latitude": 34.949245,
+            "longitude": 135.901978
+          },
+          "elevation_m": 113.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "滋賀県大津市平津二丁目5番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shiga-university-of-medical-science",
+      "name": {
+        "ja": "滋賀医科大学",
+        "en": "Shiga University of Medical Science"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "滋賀県",
+            "city": "大津市",
+            "address": "滋賀県大津市瀬田月輪町"
+          },
+          "coordinates": {
+            "latitude": 34.9738539,
+            "longitude": 135.9499285
+          },
+          "elevation_m": 157.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kyoto-university",
+      "name": {
+        "ja": "京都大学",
+        "en": "Kyoto University"
+      },
+      "headquarters_campus_id": "yoshida",
+      "campuses": [
+        {
+          "id": "yoshida",
+          "name": {
+            "ja": "吉田キャンパス",
+            "en": "Yoshida Campus"
+          },
+          "location": {
+            "prefecture": "京都府",
+            "city": "京都市",
+            "address": "京都府京都市左京区吉田本町"
+          },
+          "coordinates": {
+            "latitude": 35.0263195,
+            "longitude": 135.7808365
+          },
+          "elevation_m": 54.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "katsura",
+          "name": {
+            "ja": "桂キャンパス",
+            "en": "Katsura Campus"
+          },
+          "location": {
+            "prefecture": "京都府",
+            "city": "京都市",
+            "address": "京都府京都市西京区京都大学桂"
+          },
+          "coordinates": {
+            "latitude": 34.983017,
+            "longitude": 135.678391
+          },
+          "elevation_m": 135.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "address_match",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "京都府京都市西京区京都大学桂"
+          }
+        },
+        {
+          "id": "uji",
+          "name": {
+            "ja": "宇治キャンパス",
+            "en": "Uji Campus"
+          },
+          "location": {
+            "prefecture": "京都府",
+            "city": "宇治市",
+            "address": "京都府宇治市五ケ庄"
+          },
+          "coordinates": {
+            "latitude": 34.9101976,
+            "longitude": 135.8002714
+          },
+          "elevation_m": 20.1,
+          "sources": {
+            "location_url": "https://www.kyoto-u.ac.jp/ja/access/campus",
+            "coordinates_url": "https://map.yahoo.co.jp/v3/place/s3l6pPImD2U",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kyoto-university-of-education",
+      "name": {
+        "ja": "京都教育大学",
+        "en": "Kyoto University of Education"
+      },
+      "headquarters_campus_id": "fujinomori",
+      "campuses": [
+        {
+          "id": "fujinomori",
+          "name": {
+            "ja": "藤森キャンパス",
+            "en": "Fujinomori Campus"
+          },
+          "location": {
+            "prefecture": "京都府",
+            "city": "京都市",
+            "address": "京都府京都市伏見区深草藤森町1"
+          },
+          "coordinates": {
+            "latitude": 34.9495632,
+            "longitude": 135.7731306
+          },
+          "elevation_m": 39.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kyoto-institute-of-technology",
+      "name": {
+        "ja": "京都工芸繊維大学",
+        "en": "Kyoto Institute of Technology"
+      },
+      "headquarters_campus_id": "matsugasaki",
+      "campuses": [
+        {
+          "id": "matsugasaki",
+          "name": {
+            "ja": "松ヶ崎キャンパス",
+            "en": "Matsugasaki Campus"
+          },
+          "location": {
+            "prefecture": "京都府",
+            "city": "京都市",
+            "address": "京都府京都市左京区松ケ崎橋上町"
+          },
+          "coordinates": {
+            "latitude": 35.0493889,
+            "longitude": 135.7816908
+          },
+          "elevation_m": 72.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "saga",
+          "name": {
+            "ja": "嵯峨キャンパス",
+            "en": "Saga Campus"
+          },
+          "location": {
+            "prefecture": "京都府",
+            "city": "京都市",
+            "address": "京都府京都市右京区嵯峨一本木町"
+          },
+          "coordinates": {
+            "latitude": 35.024303,
+            "longitude": 135.68457
+          },
+          "elevation_m": 43.9,
+          "sources": {
+            "location_url": "https://www.kit.ac.jp/uni_index/access/#saga",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "address_match",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "京都府京都市右京区嵯峨一本木町"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osaka-university",
+      "name": {
+        "ja": "大阪大学",
+        "en": "The University of Osaka"
+      },
+      "headquarters_campus_id": "suita",
+      "campuses": [
+        {
+          "id": "suita",
+          "name": {
+            "ja": "吹田キャンパス",
+            "en": "Suita Campus"
+          },
+          "location": {
+            "prefecture": "大阪府",
+            "city": "吹田市",
+            "address": "大阪府吹田市山田丘1-1"
+          },
+          "coordinates": {
+            "latitude": 34.8187613,
+            "longitude": 135.5238082
+          },
+          "elevation_m": 59.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "toyonaka",
+          "name": {
+            "ja": "豊中キャンパス",
+            "en": "Toyonaka Campus"
+          },
+          "location": {
+            "prefecture": "大阪府",
+            "city": "豊中市",
+            "address": "大阪府豊中市待兼山町1-5"
+          },
+          "coordinates": {
+            "latitude": 34.8049548,
+            "longitude": 135.4543848
+          },
+          "elevation_m": 57.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "minoh",
+          "name": {
+            "ja": "箕面キャンパス",
+            "en": "Minoh Campus"
+          },
+          "location": {
+            "prefecture": "大阪府",
+            "city": "箕面市",
+            "address": "大阪府箕面市船場東3-5-10"
+          },
+          "coordinates": {
+            "latitude": 34.8230743,
+            "longitude": 135.4913598
+          },
+          "elevation_m": 98.9,
+          "sources": {
+            "location_url": "https://www.osaka-u.ac.jp/ja/access/top#8um6f",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ],
+      "name_source_url": "https://www.osaka-u.ac.jp/en/news/topics/2025/04/01001"
+    },
+    {
+      "id": "osaka-kyoiku-university",
+      "name": {
+        "ja": "大阪教育大学",
+        "en": "Osaka Kyoiku University"
+      },
+      "headquarters_campus_id": "kashiwara",
+      "campuses": [
+        {
+          "id": "kashiwara",
+          "name": {
+            "ja": "柏原キャンパス",
+            "en": "Kashiwara Campus"
+          },
+          "location": {
+            "prefecture": "大阪府",
+            "city": "柏原市",
+            "address": "大阪府柏原市旭ケ丘4-698-1"
+          },
+          "coordinates": {
+            "latitude": 34.5512772,
+            "longitude": 135.6506131
+          },
+          "elevation_m": 128.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "tennoji",
+          "name": {
+            "ja": "天王寺キャンパス",
+            "en": "Tennoji Campus"
+          },
+          "location": {
+            "prefecture": "大阪府",
+            "city": "大阪市",
+            "address": "大阪府大阪市天王寺区南河堀町4-88"
+          },
+          "coordinates": {
+            "latitude": 34.6475864,
+            "longitude": 135.5188643
+          },
+          "elevation_m": 10.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hyogo-university-of-teacher-education",
+      "name": {
+        "ja": "兵庫教育大学",
+        "en": "Hyogo University of Teacher Education"
+      },
+      "headquarters_campus_id": "kato",
+      "campuses": [
+        {
+          "id": "kato",
+          "name": {
+            "ja": "加東キャンパス",
+            "en": "Kato Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "加東市",
+            "address": "兵庫県加東市下久米942-1"
+          },
+          "coordinates": {
+            "latitude": 34.912336,
+            "longitude": 135.0157113
+          },
+          "elevation_m": 123.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "kobe",
+          "name": {
+            "ja": "神戸キャンパス",
+            "en": "Kobe Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "神戸市",
+            "address": "兵庫県神戸市長田区腕塚町5-2-1 新長田キャンパスプラザ6~8階"
+          },
+          "coordinates": {
+            "latitude": 34.654499,
+            "longitude": 135.146912
+          },
+          "elevation_m": 4.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "5m（レーザ）",
+            "geocoded_address": "兵庫県神戸市長田区腕塚町五丁目2番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kobe-university",
+      "name": {
+        "ja": "神戸大学",
+        "en": "Kobe University"
+      },
+      "headquarters_campus_id": "rokkodai-2nd",
+      "campuses": [
+        {
+          "id": "rokkodai-2nd",
+          "name": {
+            "ja": "六甲台第2キャンパス",
+            "en": "Rokkodai 2nd Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "神戸市",
+            "address": "兵庫県神戸市灘区六甲台町1-1"
+          },
+          "coordinates": {
+            "latitude": 34.7253952,
+            "longitude": 135.2351634
+          },
+          "elevation_m": 130.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "rokkodai-1st",
+          "name": {
+            "ja": "六甲台第1キャンパス",
+            "en": "Rokkodai 1st Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "神戸市",
+            "address": "兵庫県神戸市灘区六甲台町2-1"
+          },
+          "coordinates": {
+            "latitude": 34.7282359,
+            "longitude": 135.23477
+          },
+          "elevation_m": 171.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "tsurukabuto-1st",
+          "name": {
+            "ja": "鶴甲第1キャンパス",
+            "en": "Tsurukabuto 1st Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "神戸市",
+            "address": "兵庫県神戸市灘区鶴甲1-2-1"
+          },
+          "coordinates": {
+            "latitude": 34.7308046,
+            "longitude": 135.2369312
+          },
+          "elevation_m": 135.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "tsurukabuto-2nd",
+          "name": {
+            "ja": "鶴甲第2キャンパス",
+            "en": "Tsurukabuto 2nd Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "神戸市",
+            "address": "兵庫県神戸市灘区鶴甲3-11"
+          },
+          "coordinates": {
+            "latitude": 34.734441,
+            "longitude": 135.2343332
+          },
+          "elevation_m": 217.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "kusunoki",
+          "name": {
+            "ja": "楠キャンパス",
+            "en": "Kusunoki Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "神戸市",
+            "address": "兵庫県神戸市中央区楠町7-5-1"
+          },
+          "coordinates": {
+            "latitude": 34.6857352,
+            "longitude": 135.1703335
+          },
+          "elevation_m": 27.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "myodani",
+          "name": {
+            "ja": "名谷キャンパス",
+            "en": "Myodani Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "神戸市",
+            "address": "兵庫県神戸市須磨区友が丘7-10-2"
+          },
+          "coordinates": {
+            "latitude": 34.6719014,
+            "longitude": 135.0989322
+          },
+          "elevation_m": 136.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "fukae",
+          "name": {
+            "ja": "深江キャンパス",
+            "en": "Fukae Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "神戸市",
+            "address": "兵庫県神戸市東灘区深江南町5-1-1"
+          },
+          "coordinates": {
+            "latitude": 34.7189774,
+            "longitude": 135.290559
+          },
+          "elevation_m": 3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "port-island",
+          "name": {
+            "ja": "ポートアイランドキャンパス",
+            "en": "Port Island Campus"
+          },
+          "location": {
+            "prefecture": "兵庫県",
+            "city": "神戸市",
+            "address": "兵庫県神戸市中央区港島南町7丁目1-48"
+          },
+          "coordinates": {
+            "latitude": 34.6521,
+            "longitude": 135.220535
+          },
+          "elevation_m": 6.6,
+          "sources": {
+            "location_url": "https://www.egbrc.kobe-u.ac.jp/contact-access/",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "5m（レーザ）",
+            "geocoded_address": "兵庫県神戸市中央区港島南町七丁目1番地"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nara-university-of-education",
+      "name": {
+        "ja": "奈良教育大学",
+        "en": "Nara University of Education"
+      },
+      "headquarters_campus_id": "takahata",
+      "campuses": [
+        {
+          "id": "takahata",
+          "name": {
+            "ja": "高畑キャンパス",
+            "en": "Takahata Campus"
+          },
+          "location": {
+            "prefecture": "奈良県",
+            "city": "奈良市",
+            "address": "奈良県奈良市高畑町"
+          },
+          "coordinates": {
+            "latitude": 34.6748007,
+            "longitude": 135.8424397
+          },
+          "elevation_m": 113.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nara-womens-university",
+      "name": {
+        "ja": "奈良女子大学",
+        "en": "Nara Women’s University"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "奈良県",
+            "city": "奈良市",
+            "address": "奈良県奈良市北魚屋東町"
+          },
+          "coordinates": {
+            "latitude": 34.688253,
+            "longitude": 135.8288436
+          },
+          "elevation_m": 80.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wakayama-university",
+      "name": {
+        "ja": "和歌山大学",
+        "en": "Wakayama University"
+      },
+      "headquarters_campus_id": "sakaedani",
+      "campuses": [
+        {
+          "id": "sakaedani",
+          "name": {
+            "ja": "栄谷キャンパス",
+            "en": "Sakaedani Campus"
+          },
+          "location": {
+            "prefecture": "和歌山県",
+            "city": "和歌山市",
+            "address": "和歌山県和歌山市栄谷930"
+          },
+          "coordinates": {
+            "latitude": 34.2665934,
+            "longitude": 135.1520593
+          },
+          "elevation_m": 84.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tottori-university",
+      "name": {
+        "ja": "鳥取大学",
+        "en": "Tottori University"
+      },
+      "headquarters_campus_id": "tottori",
+      "campuses": [
+        {
+          "id": "tottori",
+          "name": {
+            "ja": "鳥取キャンパス",
+            "en": "Tottori Campus"
+          },
+          "location": {
+            "prefecture": "鳥取県",
+            "city": "鳥取市",
+            "address": "鳥取県鳥取市湖山町南4-101"
+          },
+          "coordinates": {
+            "latitude": 35.5166877,
+            "longitude": 134.1724708
+          },
+          "elevation_m": 13.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "yonago",
+          "name": {
+            "ja": "米子キャンパス",
+            "en": "Yonago Campus"
+          },
+          "location": {
+            "prefecture": "鳥取県",
+            "city": "米子市",
+            "address": "鳥取県米子市西町86"
+          },
+          "coordinates": {
+            "latitude": 35.4306187,
+            "longitude": 133.3260029
+          },
+          "elevation_m": 1.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shimane-university",
+      "name": {
+        "ja": "島根大学",
+        "en": "Shimane University"
+      },
+      "headquarters_campus_id": "matsue",
+      "campuses": [
+        {
+          "id": "matsue",
+          "name": {
+            "ja": "松江キャンパス",
+            "en": "Matsue Campus"
+          },
+          "location": {
+            "prefecture": "島根県",
+            "city": "松江市",
+            "address": "島根県松江市西川津町1060"
+          },
+          "coordinates": {
+            "latitude": 35.4848674,
+            "longitude": 133.0671781
+          },
+          "elevation_m": 3.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "izumo",
+          "name": {
+            "ja": "出雲キャンパス",
+            "en": "Izumo Campus"
+          },
+          "location": {
+            "prefecture": "島根県",
+            "city": "出雲市",
+            "address": "島根県出雲市塩冶町89-1"
+          },
+          "coordinates": {
+            "latitude": 35.3474361,
+            "longitude": 132.7545079
+          },
+          "elevation_m": 9.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "okayama-university",
+      "name": {
+        "ja": "岡山大学",
+        "en": "Okayama University"
+      },
+      "headquarters_campus_id": "tsushima",
+      "campuses": [
+        {
+          "id": "tsushima",
+          "name": {
+            "ja": "津島キャンパス",
+            "en": "Tsushima Campus"
+          },
+          "location": {
+            "prefecture": "岡山県",
+            "city": "岡山市",
+            "address": "岡山県岡山市北区津島中1-1-1"
+          },
+          "coordinates": {
+            "latitude": 34.6899319,
+            "longitude": 133.9215094
+          },
+          "elevation_m": 4.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "shikata",
+          "name": {
+            "ja": "鹿田キャンパス",
+            "en": "Shikata Campus"
+          },
+          "location": {
+            "prefecture": "岡山県",
+            "city": "岡山市",
+            "address": "岡山県岡山市北区鹿田町2-5-1"
+          },
+          "coordinates": {
+            "latitude": 34.6508804,
+            "longitude": 133.9195026
+          },
+          "elevation_m": 2.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "maniwa-satellite",
+          "name": {
+            "ja": "真庭サテライトキャンパス",
+            "en": "Maniwa Satellite Campus"
+          },
+          "location": {
+            "prefecture": "岡山県",
+            "city": "真庭市",
+            "address": "岡山県真庭市中島143"
+          },
+          "coordinates": {
+            "latitude": 35.071568,
+            "longitude": 133.751755
+          },
+          "elevation_m": 142.1,
+          "sources": {
+            "location_url": "https://www.gic.okayama-u.ac.jp/maniwa/",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "address_match",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "岡山県真庭市中島143番地"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hiroshima-university",
+      "name": {
+        "ja": "広島大学",
+        "en": "Hiroshima University"
+      },
+      "headquarters_campus_id": "higashi-hiroshima",
+      "campuses": [
+        {
+          "id": "higashi-hiroshima",
+          "name": {
+            "ja": "東広島キャンパス",
+            "en": "Higashi-Hiroshima Campus"
+          },
+          "location": {
+            "prefecture": "広島県",
+            "city": "東広島市",
+            "address": "広島県東広島市鏡山1-3-2"
+          },
+          "coordinates": {
+            "latitude": 34.403078,
+            "longitude": 132.714914
+          },
+          "elevation_m": 222.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "kasumi",
+          "name": {
+            "ja": "霞キャンパス",
+            "en": "Kasumi Campus"
+          },
+          "location": {
+            "prefecture": "広島県",
+            "city": "広島市",
+            "address": "広島県広島市南区霞1-2-3"
+          },
+          "coordinates": {
+            "latitude": 34.3799791,
+            "longitude": 132.4792222
+          },
+          "elevation_m": 1.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "higashi-senda",
+          "name": {
+            "ja": "東千田キャンパス",
+            "en": "Higashi-Senda Campus"
+          },
+          "location": {
+            "prefecture": "広島県",
+            "city": "広島市",
+            "address": "広島県広島市中区東千田町1-1-89"
+          },
+          "coordinates": {
+            "latitude": 34.3802246,
+            "longitude": 132.4578083
+          },
+          "elevation_m": 1.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yamaguchi-university",
+      "name": {
+        "ja": "山口大学",
+        "en": "Yamaguchi University"
+      },
+      "headquarters_campus_id": "yoshida",
+      "campuses": [
+        {
+          "id": "yoshida",
+          "name": {
+            "ja": "吉田キャンパス",
+            "en": "Yoshida Campus"
+          },
+          "location": {
+            "prefecture": "山口県",
+            "city": "山口市",
+            "address": "山口県山口市吉田1677-1"
+          },
+          "coordinates": {
+            "latitude": 34.1486619,
+            "longitude": 131.4679056
+          },
+          "elevation_m": 20.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "tokiwa",
+          "name": {
+            "ja": "常盤キャンパス",
+            "en": "Tokiwa Campus"
+          },
+          "location": {
+            "prefecture": "山口県",
+            "city": "宇部市",
+            "address": "山口県宇部市常盤台2-16-1"
+          },
+          "coordinates": {
+            "latitude": 33.9565073,
+            "longitude": 131.2724515
+          },
+          "elevation_m": 31.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "kogushi",
+          "name": {
+            "ja": "小串キャンパス",
+            "en": "Kogushi Campus"
+          },
+          "location": {
+            "prefecture": "山口県",
+            "city": "宇部市",
+            "address": "山口県宇部市南小串1-1-1"
+          },
+          "coordinates": {
+            "latitude": 33.9588528,
+            "longitude": 131.2485144
+          },
+          "elevation_m": 2.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokushima-university",
+      "name": {
+        "ja": "徳島大学",
+        "en": "Tokushima University"
+      },
+      "headquarters_campus_id": "shinkura",
+      "campuses": [
+        {
+          "id": "shinkura",
+          "name": {
+            "ja": "新蔵キャンパス",
+            "en": "Shinkura Campus"
+          },
+          "location": {
+            "prefecture": "徳島県",
+            "city": "徳島市",
+            "address": "徳島県徳島市新蔵町2-24"
+          },
+          "coordinates": {
+            "latitude": 34.07007,
+            "longitude": 134.559881
+          },
+          "elevation_m": 1.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "josanjima",
+          "name": {
+            "ja": "常三島キャンパス",
+            "en": "Josanjima Campus"
+          },
+          "location": {
+            "prefecture": "徳島県",
+            "city": "徳島市",
+            "address": "徳島県徳島市南常三島町1-1"
+          },
+          "coordinates": {
+            "latitude": 34.077483,
+            "longitude": 134.5609221
+          },
+          "elevation_m": 2.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "kuramoto",
+          "name": {
+            "ja": "蔵本キャンパス",
+            "en": "Kuramoto Campus"
+          },
+          "location": {
+            "prefecture": "徳島県",
+            "city": "徳島市",
+            "address": "徳島県徳島市蔵本町3-18-15"
+          },
+          "coordinates": {
+            "latitude": 34.0766721,
+            "longitude": 134.5166756
+          },
+          "elevation_m": 3.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "naruto-university-of-education",
+      "name": {
+        "ja": "鳴門教育大学",
+        "en": "Naruto University of Education"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "徳島県",
+            "city": "鳴門市",
+            "address": "徳島県鳴門市鳴門町高島字中島748"
+          },
+          "coordinates": {
+            "latitude": 34.2025531,
+            "longitude": 134.6048783
+          },
+          "elevation_m": 3.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kagawa-university",
+      "name": {
+        "ja": "香川大学",
+        "en": "Kagawa University"
+      },
+      "headquarters_campus_id": "saiwai-cho",
+      "campuses": [
+        {
+          "id": "saiwai-cho",
+          "name": {
+            "ja": "幸町キャンパス",
+            "en": "Saiwai-cho Campus"
+          },
+          "location": {
+            "prefecture": "香川県",
+            "city": "高松市",
+            "address": "香川県高松市幸町1-1"
+          },
+          "coordinates": {
+            "latitude": 34.3428092,
+            "longitude": 134.0376281
+          },
+          "elevation_m": 2.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "miki-cho-faculty-of-medicine",
+          "name": {
+            "ja": "三木町医学部キャンパス",
+            "en": "Miki-cho Faculty of Medicine Campus"
+          },
+          "location": {
+            "prefecture": "香川県",
+            "city": "三木町",
+            "address": "香川県木田郡三木町大字池戸1750-1"
+          },
+          "coordinates": {
+            "latitude": 34.2943381,
+            "longitude": 134.123645
+          },
+          "elevation_m": 41.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "hayashi-cho",
+          "name": {
+            "ja": "林町キャンパス",
+            "en": "Hayashi-cho Campus"
+          },
+          "location": {
+            "prefecture": "香川県",
+            "city": "高松市",
+            "address": "香川県高松市林町2217-20"
+          },
+          "coordinates": {
+            "latitude": 34.2929192,
+            "longitude": 134.0636913
+          },
+          "elevation_m": 22.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "miki-cho-faculty-of-agriculture",
+          "name": {
+            "ja": "三木町農学部キャンパス",
+            "en": "Miki-cho Faculty of Agriculture Campus"
+          },
+          "location": {
+            "prefecture": "香川県",
+            "city": "三木町",
+            "address": "香川県木田郡三木町大字池戸2393"
+          },
+          "coordinates": {
+            "latitude": 34.2756556,
+            "longitude": 134.1250536
+          },
+          "elevation_m": 20.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ehime-university",
+      "name": {
+        "ja": "愛媛大学",
+        "en": "Ehime University"
+      },
+      "headquarters_campus_id": "johoku",
+      "campuses": [
+        {
+          "id": "johoku",
+          "name": {
+            "ja": "城北キャンパス",
+            "en": "Johoku Campus"
+          },
+          "location": {
+            "prefecture": "愛媛県",
+            "city": "松山市",
+            "address": "愛媛県松山市道後樋又10-13"
+          },
+          "coordinates": {
+            "latitude": 33.8510905,
+            "longitude": 132.7720088
+          },
+          "elevation_m": 28.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "shigenobu",
+          "name": {
+            "ja": "重信キャンパス",
+            "en": "Shigenobu Campus"
+          },
+          "location": {
+            "prefecture": "愛媛県",
+            "city": "東温市",
+            "address": "愛媛県東温市志津川454"
+          },
+          "coordinates": {
+            "latitude": 33.8025638,
+            "longitude": 132.8786808
+          },
+          "elevation_m": 120.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "tarumi",
+          "name": {
+            "ja": "樽味キャンパス",
+            "en": "Tarumi Campus"
+          },
+          "location": {
+            "prefecture": "愛媛県",
+            "city": "松山市",
+            "address": "愛媛県松山市樽味3-5-7"
+          },
+          "coordinates": {
+            "latitude": 33.8389126,
+            "longitude": 132.7920888
+          },
+          "elevation_m": 42.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kochi-university",
+      "name": {
+        "ja": "高知大学",
+        "en": "Kochi University"
+      },
+      "headquarters_campus_id": "asakura",
+      "campuses": [
+        {
+          "id": "asakura",
+          "name": {
+            "ja": "朝倉キャンパス",
+            "en": "Asakura Campus"
+          },
+          "location": {
+            "prefecture": "高知県",
+            "city": "高知市",
+            "address": "高知県高知市曙町2-5-1"
+          },
+          "coordinates": {
+            "latitude": 33.5500522,
+            "longitude": 133.4872479
+          },
+          "elevation_m": 10.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "monobe",
+          "name": {
+            "ja": "物部キャンパス",
+            "en": "Monobe Campus"
+          },
+          "location": {
+            "prefecture": "高知県",
+            "city": "南国市",
+            "address": "高知県南国市物部乙200"
+          },
+          "coordinates": {
+            "latitude": 33.5528288,
+            "longitude": 133.6778117
+          },
+          "elevation_m": 7.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "oko",
+          "name": {
+            "ja": "岡豊キャンパス",
+            "en": "Oko Campus"
+          },
+          "location": {
+            "prefecture": "高知県",
+            "city": "南国市",
+            "address": "高知県南国市岡豊町小蓮185-1"
+          },
+          "coordinates": {
+            "latitude": 33.594589,
+            "longitude": 133.614716
+          },
+          "elevation_m": 8.7,
+          "sources": {
+            "location_url": "https://www.kochi-u.ac.jp/campus/index.html",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "高知県南国市岡豊町小蓮185番地"
+          }
+        }
+      ]
+    },
+    {
+      "id": "university-of-teacher-education-fukuoka",
+      "name": {
+        "ja": "福岡教育大学",
+        "en": "University of Teacher Education Fukuoka"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "福岡県",
+            "city": "宗像市",
+            "address": "福岡県宗像市赤間文教町1-1"
+          },
+          "coordinates": {
+            "latitude": 33.8120759,
+            "longitude": 130.5946585
+          },
+          "elevation_m": 58.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kyushu-university",
+      "name": {
+        "ja": "九州大学",
+        "en": "Kyushu University"
+      },
+      "headquarters_campus_id": "ito",
+      "campuses": [
+        {
+          "id": "ito",
+          "name": {
+            "ja": "伊都キャンパス",
+            "en": "Ito Campus"
+          },
+          "location": {
+            "prefecture": "福岡県",
+            "city": "福岡市",
+            "address": "福岡県福岡市西区元岡744"
+          },
+          "coordinates": {
+            "latitude": 33.5974942,
+            "longitude": 130.2234682
+          },
+          "elevation_m": 21.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "hospital",
+          "name": {
+            "ja": "病院キャンパス",
+            "en": "Hospital Campus"
+          },
+          "location": {
+            "prefecture": "福岡県",
+            "city": "福岡市",
+            "address": "福岡県福岡市東区馬出3-1-1"
+          },
+          "coordinates": {
+            "latitude": 33.6104897,
+            "longitude": 130.4156953
+          },
+          "elevation_m": 3.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "ohashi",
+          "name": {
+            "ja": "大橋キャンパス",
+            "en": "Ohashi Campus"
+          },
+          "location": {
+            "prefecture": "福岡県",
+            "city": "福岡市",
+            "address": "福岡県福岡市南区塩原4-9-1"
+          },
+          "coordinates": {
+            "latitude": 33.5611066,
+            "longitude": 130.4302209
+          },
+          "elevation_m": 9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "chikushi",
+          "name": {
+            "ja": "筑紫キャンパス",
+            "en": "Chikushi Campus"
+          },
+          "location": {
+            "prefecture": "福岡県",
+            "city": "春日市",
+            "address": "福岡県春日市春日公園6-1"
+          },
+          "coordinates": {
+            "latitude": 33.5216428,
+            "longitude": 130.4767385
+          },
+          "elevation_m": 34.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "beppu",
+          "name": {
+            "ja": "別府キャンパス",
+            "en": "Beppu Campus"
+          },
+          "location": {
+            "prefecture": "大分県",
+            "city": "別府市",
+            "address": "大分県別府市大字鶴見字鶴見原4546番地"
+          },
+          "coordinates": {
+            "latitude": 33.2935508,
+            "longitude": 131.4801514
+          },
+          "elevation_m": 120.6,
+          "sources": {
+            "location_url": "https://www.kyushu-u.ac.jp/ja/campus/beppu/",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kyushu-institute-of-technology",
+      "name": {
+        "ja": "九州工業大学",
+        "en": "Kyushu Institute of Technology"
+      },
+      "headquarters_campus_id": "tobata",
+      "campuses": [
+        {
+          "id": "tobata",
+          "name": {
+            "ja": "戸畑キャンパス",
+            "en": "Tobata Campus"
+          },
+          "location": {
+            "prefecture": "福岡県",
+            "city": "北九州市",
+            "address": "福岡県北九州市戸畑区仙水町1-1"
+          },
+          "coordinates": {
+            "latitude": 33.8941636,
+            "longitude": 130.8393219
+          },
+          "elevation_m": 15.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "iizuka",
+          "name": {
+            "ja": "飯塚キャンパス",
+            "en": "Iizuka Campus"
+          },
+          "location": {
+            "prefecture": "福岡県",
+            "city": "飯塚市",
+            "address": "福岡県飯塚市川津680-4"
+          },
+          "coordinates": {
+            "latitude": 33.6534814,
+            "longitude": 130.6725232
+          },
+          "elevation_m": 39.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "wakamatsu",
+          "name": {
+            "ja": "若松キャンパス",
+            "en": "Wakamatsu Campus"
+          },
+          "location": {
+            "prefecture": "福岡県",
+            "city": "北九州市",
+            "address": "福岡県北九州市若松区ひびきの2-4"
+          },
+          "coordinates": {
+            "latitude": 33.889,
+            "longitude": 130.71
+          },
+          "elevation_m": 31.4,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "saga-university",
+      "name": {
+        "ja": "佐賀大学",
+        "en": "Saga University"
+      },
+      "headquarters_campus_id": "honjo",
+      "campuses": [
+        {
+          "id": "honjo",
+          "name": {
+            "ja": "本庄キャンパス",
+            "en": "Honjo Campus"
+          },
+          "location": {
+            "prefecture": "佐賀県",
+            "city": "佐賀市",
+            "address": "佐賀県佐賀市本庄町1"
+          },
+          "coordinates": {
+            "latitude": 33.242201,
+            "longitude": 130.2913819
+          },
+          "elevation_m": 3.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "nabeshima",
+          "name": {
+            "ja": "鍋島キャンパス",
+            "en": "Nabeshima Campus"
+          },
+          "location": {
+            "prefecture": "佐賀県",
+            "city": "佐賀市",
+            "address": "佐賀県佐賀市鍋島5-1ー1"
+          },
+          "coordinates": {
+            "latitude": 33.2845767,
+            "longitude": 130.2657083
+          },
+          "elevation_m": 7.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "arita",
+          "name": {
+            "ja": "有田キャンパス",
+            "en": "Arita Campus"
+          },
+          "location": {
+            "prefecture": "佐賀県",
+            "city": "有田町",
+            "address": "佐賀県西松浦郡有田町大野乙2441-1"
+          },
+          "coordinates": {
+            "latitude": 33.177084,
+            "longitude": 129.8872261
+          },
+          "elevation_m": 65.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nagasaki-university",
+      "name": {
+        "ja": "長崎大学",
+        "en": "Nagasaki University"
+      },
+      "headquarters_campus_id": "bunkyo",
+      "campuses": [
+        {
+          "id": "bunkyo",
+          "name": {
+            "ja": "文教キャンパス",
+            "en": "Bunkyo Campus"
+          },
+          "location": {
+            "prefecture": "長崎県",
+            "city": "長崎市",
+            "address": "長崎県長崎市文教町1-14"
+          },
+          "coordinates": {
+            "latitude": 32.7860691,
+            "longitude": 129.8652787
+          },
+          "elevation_m": 15.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "katafuchi",
+          "name": {
+            "ja": "片淵キャンパス",
+            "en": "Katafuchi Campus"
+          },
+          "location": {
+            "prefecture": "長崎県",
+            "city": "長崎市",
+            "address": "長崎県長崎市片淵4丁目2-1"
+          },
+          "coordinates": {
+            "latitude": 32.7591534,
+            "longitude": 129.8881435
+          },
+          "elevation_m": 31.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "sakamoto-campus-1",
+          "name": {
+            "ja": "坂本キャンパス1",
+            "en": "Sakamoto Campus 1"
+          },
+          "location": {
+            "prefecture": "長崎県",
+            "city": "長崎市",
+            "address": "長崎県長崎市坂本1丁目12-4"
+          },
+          "coordinates": {
+            "latitude": 32.7730065,
+            "longitude": 129.8682654
+          },
+          "elevation_m": 27.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "sakamoto-campus-2",
+          "name": {
+            "ja": "坂本キャンパス2",
+            "en": "Sakamoto Campus 2"
+          },
+          "location": {
+            "prefecture": "長崎県",
+            "city": "長崎市",
+            "address": "長崎県長崎市坂本1丁目7-1"
+          },
+          "coordinates": {
+            "latitude": 32.7692036,
+            "longitude": 129.8689587
+          },
+          "elevation_m": 17.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "jihs-satellite-campus-tokyo",
+          "name": {
+            "ja": "JIHSサテライトキャンパス（東京）",
+            "en": "JIHS Satellite Campus (Tokyo)"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "新宿区",
+            "address": "東京都新宿区戸山1丁目21番1号"
+          },
+          "coordinates": {
+            "latitude": 35.703987,
+            "longitude": 139.716217
+          },
+          "elevation_m": 29,
+          "sources": {
+            "location_url": "https://www.tmgh.nagasaki-u.ac.jp/location",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都新宿区戸山一丁目21番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kumamoto-university",
+      "name": {
+        "ja": "熊本大学",
+        "en": "Kumamoto University"
+      },
+      "headquarters_campus_id": "kurokami",
+      "campuses": [
+        {
+          "id": "kurokami",
+          "name": {
+            "ja": "黒髪キャンパス",
+            "en": "Kurokami Campus"
+          },
+          "location": {
+            "prefecture": "熊本県",
+            "city": "熊本市",
+            "address": "熊本県熊本市中央区黒髪2-39-1"
+          },
+          "coordinates": {
+            "latitude": 32.817584,
+            "longitude": 130.7277806
+          },
+          "elevation_m": 22.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "honjo-campus-north",
+          "name": {
+            "ja": "本荘キャンパス（北地区）",
+            "en": "Honjo Campus North"
+          },
+          "location": {
+            "prefecture": "熊本県",
+            "city": "熊本市",
+            "address": "熊本県熊本市中央区本荘1-1-1"
+          },
+          "coordinates": {
+            "latitude": 32.7972779,
+            "longitude": 130.7116599
+          },
+          "elevation_m": 14.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "honjo-campus-south",
+          "name": {
+            "ja": "本荘キャンパス（南地区）",
+            "en": "Honjo Campus South"
+          },
+          "location": {
+            "prefecture": "熊本県",
+            "city": "熊本市",
+            "address": "熊本県熊本市中央区九品寺4-24-1"
+          },
+          "coordinates": {
+            "latitude": 32.7927156,
+            "longitude": 130.7145485
+          },
+          "elevation_m": 12.6,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "oe",
+          "name": {
+            "ja": "大江キャンパス",
+            "en": "Oe Campus"
+          },
+          "location": {
+            "prefecture": "熊本県",
+            "city": "熊本市",
+            "address": "熊本県熊本市中央区大江本町5-1"
+          },
+          "coordinates": {
+            "latitude": 32.795,
+            "longitude": 130.721
+          },
+          "elevation_m": 12.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oita-university",
+      "name": {
+        "ja": "大分大学",
+        "en": "Oita University"
+      },
+      "headquarters_campus_id": "dannoharu",
+      "campuses": [
+        {
+          "id": "dannoharu",
+          "name": {
+            "ja": "旦野原キャンパス",
+            "en": "Dannoharu Campus"
+          },
+          "location": {
+            "prefecture": "大分県",
+            "city": "大分市",
+            "address": "大分県大分市大字旦野原700"
+          },
+          "coordinates": {
+            "latitude": 33.1757363,
+            "longitude": 131.6131732
+          },
+          "elevation_m": 54.8,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "hasama",
+          "name": {
+            "ja": "挾間キャンパス",
+            "en": "Hasama Campus"
+          },
+          "location": {
+            "prefecture": "大分県",
+            "city": "由布市",
+            "address": "大分県由布市挾間町医大ヶ丘1-1"
+          },
+          "coordinates": {
+            "latitude": 33.2101939,
+            "longitude": 131.5358749
+          },
+          "elevation_m": 103.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "oji",
+          "name": {
+            "ja": "王子キャンパス",
+            "en": "Oji Campus"
+          },
+          "location": {
+            "prefecture": "大分県",
+            "city": "大分市",
+            "address": "大分県大分市王子新町1-1"
+          },
+          "coordinates": {
+            "latitude": 33.2385026,
+            "longitude": 131.590956
+          },
+          "elevation_m": 6,
+          "sources": {
+            "location_url": "https://www.oita-u.ac.jp/category/oji_map.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "university-of-miyazaki",
+      "name": {
+        "ja": "宮崎大学",
+        "en": "University of Miyazaki"
+      },
+      "headquarters_campus_id": "kibana",
+      "campuses": [
+        {
+          "id": "kibana",
+          "name": {
+            "ja": "木花キャンパス",
+            "en": "Kibana Campus"
+          },
+          "location": {
+            "prefecture": "宮崎県",
+            "city": "宮崎市",
+            "address": "宮崎県宮崎市学園木花台西1-1"
+          },
+          "coordinates": {
+            "latitude": 31.8308061,
+            "longitude": 131.4138782
+          },
+          "elevation_m": 30,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "kiyotake",
+          "name": {
+            "ja": "清武キャンパス",
+            "en": "Kiyotake Campus"
+          },
+          "location": {
+            "prefecture": "宮崎県",
+            "city": "宮崎市",
+            "address": "宮崎県宮崎市清武町木原5200"
+          },
+          "coordinates": {
+            "latitude": 31.8407238,
+            "longitude": 131.3995512
+          },
+          "elevation_m": 23.2,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（写真測量）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kagoshima-university",
+      "name": {
+        "ja": "鹿児島大学",
+        "en": "Kagoshima University"
+      },
+      "headquarters_campus_id": "korimoto",
+      "campuses": [
+        {
+          "id": "korimoto",
+          "name": {
+            "ja": "郡元キャンパス",
+            "en": "Korimoto Campus"
+          },
+          "location": {
+            "prefecture": "鹿児島県",
+            "city": "鹿児島市",
+            "address": "鹿児島県鹿児島市郡元1-21-24"
+          },
+          "coordinates": {
+            "latitude": 31.5700531,
+            "longitude": 130.5442031
+          },
+          "elevation_m": 6.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "sakuragaoka",
+          "name": {
+            "ja": "桜ヶ丘キャンパス",
+            "en": "Sakuragaoka Campus"
+          },
+          "location": {
+            "prefecture": "鹿児島県",
+            "city": "鹿児島市",
+            "address": "鹿児島県鹿児島市桜ヶ丘8-35-1"
+          },
+          "coordinates": {
+            "latitude": 31.5478029,
+            "longitude": 130.5261212
+          },
+          "elevation_m": 71.3,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        },
+        {
+          "id": "shimoarata",
+          "name": {
+            "ja": "下荒田キャンパス",
+            "en": "Shimoarata Campus"
+          },
+          "location": {
+            "prefecture": "鹿児島県",
+            "city": "鹿児島市",
+            "address": "鹿児島県鹿児島市下荒田4-50-20"
+          },
+          "coordinates": {
+            "latitude": 31.5677027,
+            "longitude": 130.5570649
+          },
+          "elevation_m": 2.5,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "national-institute-of-fitness-and-sports-in-kanoya",
+      "name": {
+        "ja": "鹿屋体育大学",
+        "en": "National Institute of Fitness And Sports In Kanoya"
+      },
+      "headquarters_campus_id": "shiromizu",
+      "campuses": [
+        {
+          "id": "shiromizu",
+          "name": {
+            "ja": "白水キャンパス",
+            "en": "Shiromizu Campus"
+          },
+          "location": {
+            "prefecture": "鹿児島県",
+            "city": "鹿屋市",
+            "address": "鹿児島県鹿屋市白水町1"
+          },
+          "coordinates": {
+            "latitude": 31.3950935,
+            "longitude": 130.7885388
+          },
+          "elevation_m": 148.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "5m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "university-of-the-ryukyus",
+      "name": {
+        "ja": "琉球大学",
+        "en": "University of The Ryukyus"
+      },
+      "headquarters_campus_id": "senbaru",
+      "campuses": [
+        {
+          "id": "senbaru",
+          "name": {
+            "ja": "千原キャンパス",
+            "en": "Senbaru Campus"
+          },
+          "location": {
+            "prefecture": "沖縄県",
+            "city": "西原町",
+            "address": "沖縄県中頭郡西原町字千原1"
+          },
+          "coordinates": {
+            "latitude": 26.2413519,
+            "longitude": 127.7587444
+          },
+          "elevation_m": 137.1,
+          "sources": {
+            "location_url": "https://www.u-ryukyu.ac.jp/access/",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "nishi-futenma",
+          "name": {
+            "ja": "西普天間キャンパス",
+            "en": "Nishi-Futenma Campus"
+          },
+          "location": {
+            "prefecture": "沖縄県",
+            "city": "宜野湾市",
+            "address": "沖縄県宜野湾市字喜友名1076番地"
+          },
+          "coordinates": {
+            "latitude": 26.2892443,
+            "longitude": 127.7673053
+          },
+          "elevation_m": 45.8,
+          "sources": {
+            "location_url": "https://www.u-ryukyu.ac.jp/access/",
+            "coordinates_url": "https://maps.app.goo.gl/WmR5hweWWcEZknZFA",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "national-graduate-institute-for-policy-studies",
+      "name": {
+        "ja": "政策研究大学院大学",
+        "en": "National Graduate Institute For Policy Studies"
+      },
+      "headquarters_campus_id": "roppongi",
+      "campuses": [
+        {
+          "id": "roppongi",
+          "name": {
+            "ja": "六本木キャンパス",
+            "en": "Roppongi Campus"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "港区",
+            "address": "東京都港区六本木7-22-1"
+          },
+          "coordinates": {
+            "latitude": 35.6638412,
+            "longitude": 139.7270577
+          },
+          "elevation_m": 22.1,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-graduate-university-for-advanced-studies-sokendai",
+      "name": {
+        "ja": "総合研究大学院大学",
+        "en": "The Graduate University for Advanced Studies, SOKENDAI"
+      },
+      "headquarters_campus_id": "hayama",
+      "campuses": [
+        {
+          "id": "hayama",
+          "name": {
+            "ja": "葉山キャンパス",
+            "en": "Hayama Campus"
+          },
+          "location": {
+            "prefecture": "神奈川県",
+            "city": "葉山町",
+            "address": "神奈川県三浦郡葉山町(湘南国際村)"
+          },
+          "coordinates": {
+            "latitude": 35.2611392,
+            "longitude": 139.6085428
+          },
+          "elevation_m": 163.9,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "japan-advanced-institute-of-science-and-technology",
+      "name": {
+        "ja": "北陸先端科学技術大学院大学",
+        "en": "Japan Advanced Institute of Science And Technology"
+      },
+      "headquarters_campus_id": "ishikawa",
+      "campuses": [
+        {
+          "id": "ishikawa",
+          "name": {
+            "ja": "石川キャンパス",
+            "en": "Ishikawa Campus"
+          },
+          "location": {
+            "prefecture": "石川県",
+            "city": "能美市",
+            "address": "石川県能美市旭台1-1"
+          },
+          "coordinates": {
+            "latitude": 36.4444784,
+            "longitude": 136.5926489
+          },
+          "elevation_m": 131,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        },
+        {
+          "id": "tokyo-satellite",
+          "name": {
+            "ja": "東京サテライト",
+            "en": "Tokyo Satellite"
+          },
+          "location": {
+            "prefecture": "東京都",
+            "city": "港区",
+            "address": "東京都港区港南2-15-1"
+          },
+          "coordinates": {
+            "latitude": 35.626335,
+            "longitude": 139.742004
+          },
+          "elevation_m": 3.3,
+          "sources": {
+            "location_url": "https://www.jaist.ac.jp/admissions/data/orientation_tokyo202504.pdf",
+            "coordinates_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+            "coordinate_method": "partial_address",
+            "elevation_dataset": "1m（レーザ）",
+            "geocoded_address": "東京都港区港南二丁目15番"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nara-institute-of-science-and-technology",
+      "name": {
+        "ja": "奈良先端科学技術大学院大学",
+        "en": "Nara Institute of Science And Technology"
+      },
+      "headquarters_campus_id": "headquarters",
+      "campuses": [
+        {
+          "id": "headquarters",
+          "name": {
+            "ja": null,
+            "en": null
+          },
+          "location": {
+            "prefecture": "奈良県",
+            "city": "生駒市",
+            "address": "奈良県生駒市高山町8916-5"
+          },
+          "coordinates": {
+            "latitude": 34.7319794,
+            "longitude": 135.7344809
+          },
+          "elevation_m": 119.7,
+          "sources": {
+            "location_url": "https://www.mext.go.jp/a_menu/koutou/ichiran/mext_00050.html",
+            "coordinates_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+            "coordinate_method": "mapped_site",
+            "elevation_dataset": "1m（レーザ）"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "national-universities",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HTTP API for Japanese national university locations and elevation-based values",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24.22.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "deploy:dry-run": "cf deploy --prebuilt --dry-run",
+    "deploy": "cf deploy --prebuilt"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.7"
+  }
+}

@@ -1,0 +1,93 @@
+name: Cloudflare Worker
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WORKER_BUILD_VERSION: '0.9.0'
+  RUSTUP_TOOLCHAIN: stable
+  CF_SEND_TELEMETRY: 'false'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      BUILD_CHECK: ${{ github.repository_owner != 'Nlkomaru' || github.ref != 'refs/heads/main' || github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt
+      - name: Check Rust formatting
+        run: cargo +stable fmt --all -- --check
+      - name: Run native tests
+        run: cargo +stable test --locked
+
+      # Production deployments build the Worker in the deploy job instead.
+      - name: Set up Node.js
+        if: env.BUILD_CHECK == 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install npm dependencies
+        if: env.BUILD_CHECK == 'true'
+        run: npm ci
+      - name: Install the Worker build tools
+        if: env.BUILD_CHECK == 'true'
+        run: |
+          rustup target add --toolchain stable wasm32-unknown-unknown
+          cargo +stable install worker-build --version "=$WORKER_BUILD_VERSION" --locked
+      - name: Build the Worker
+        if: env.BUILD_CHECK == 'true'
+        run: npm run build
+      - name: Validate the prebuilt Worker without credentials
+        if: env.BUILD_CHECK == 'true'
+        run: npm run deploy:dry-run
+
+  deploy:
+    needs: validate
+    if: github.repository_owner == 'Nlkomaru' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: cloudflare-national-universities-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Rust
+        run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install npm dependencies
+        run: npm ci
+      - name: Install the Worker build tools
+        run: cargo +stable install worker-build --version "=$WORKER_BUILD_VERSION" --locked
+      - name: Build the Worker
+        run: npm run build
+      - name: Validate the prebuilt Worker before authenticating
+        run: npm run deploy:dry-run
+      - name: Load Cloudflare credentials
+        uses: nlkomaru/secret-manager@v2
+        with:
+          env: production
+          keys: |
+            CLOUDFLARE_ACCOUNT_ID
+            CLOUDFLARE_API_TOKEN
+      - name: Deploy the prebuilt Worker
+        run: npm run deploy

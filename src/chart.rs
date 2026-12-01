@@ -1,0 +1,445 @@
+use std::{fmt, fmt::Write as _};
+
+use font8x8::{UnicodeFonts, BASIC_FONTS};
+
+use crate::model::RankedUniversity;
+
+type Color = [u8; 3];
+const INK: Color = [22, 35, 55];
+const MUTED: Color = [67, 82, 102];
+const WHITE: Color = [255, 255, 255];
+const STRIPE: Color = [239, 244, 250];
+const RULE: Color = [193, 205, 220];
+const POSITIVE: Color = [0, 108, 116];
+const NEGATIVE: Color = [159, 60, 35];
+
+const PAD: usize = 16;
+const GLYPH: usize = 8;
+const NAME_X: usize = PAD + 6 * GLYPH;
+const PLOT_WIDTH: usize = 320;
+const ROW_TOP: usize = 94;
+const ROW_HEIGHT: usize = 18;
+const ROW_TEXT: usize = 5;
+const SCORE_WIDTH: usize = 9 * GLYPH;
+const ELEV_WIDTH: usize = 8 * GLYPH;
+
+fn name_column_width(rows: &[RankedUniversity]) -> usize {
+    rows.iter()
+        .map(|row| row.name.en.chars().count())
+        .max()
+        .unwrap_or_default()
+        .max("UNIVERSITY".len())
+        * GLYPH
+}
+
+pub(crate) fn render(rows: &[RankedUniversity]) -> Result<Vec<u8>, png::EncodingError> {
+    let name_width = name_column_width(rows);
+    let plot_x = NAME_X + name_width + PAD;
+    let score_x = plot_x + PLOT_WIDTH + PAD;
+    let elev_x = score_x + SCORE_WIDTH + PAD;
+    let last_y = ROW_TOP + rows.len().max(1) * ROW_HEIGHT;
+    let mut image = Image::new(elev_x + ELEV_WIDTH + PAD, last_y + 30);
+    let scale = Scale::new(rows.iter().map(|row| row.t_score));
+    let zero = plot_x + scale.offset(0.0);
+
+    image.text(PAD, 15, 2, INK, "University elevation rankings");
+    image.text(
+        PAD,
+        40,
+        1,
+        MUTED,
+        "Elevation T-score (unitless) | Mean 50, SD 10",
+    );
+    image.text(PAD, 76, 1, MUTED, "RANK");
+    image.text(NAME_X, 76, 1, MUTED, "UNIVERSITY");
+    image.text(plot_x, 76, 1, MUTED, "T-SCORE SCALE");
+    image.text(score_x, 76, 1, MUTED, "T-SCORE");
+    image.text(elev_x, 76, 1, MUTED, "ELEV (M)");
+    image.rect(PAD, ROW_TOP - 2, image.width - 2 * PAD, 1, RULE);
+
+    if rows.is_empty() {
+        image.text(NAME_X, ROW_TOP + ROW_TEXT, 1, INK, "No universities");
+    }
+    for (i, row) in rows.iter().enumerate() {
+        let y = ROW_TOP + i * ROW_HEIGHT;
+        if i % 2 == 0 {
+            image.rect(PAD, y, image.width - 2 * PAD, ROW_HEIGHT, STRIPE);
+        }
+        image.rect(zero, y, 1, ROW_HEIGHT, RULE);
+        let end = plot_x + scale.offset(row.t_score);
+        if end != zero {
+            let color = if row.t_score < 0.0 {
+                NEGATIVE
+            } else {
+                POSITIVE
+            };
+            image.rect(end.min(zero), y + 4, end.abs_diff(zero), 10, color);
+        }
+        let _ = write!(image.pen(PAD, y + ROW_TEXT, 1, INK), "{}", row.rank);
+        image.text(NAME_X, y + ROW_TEXT, 1, INK, &row.name.en);
+        let _ = write!(
+            image.pen(score_x, y + ROW_TEXT, 1, INK),
+            "{:.2}",
+            row.t_score
+        );
+        let _ = write!(
+            image.pen(elev_x, y + ROW_TEXT, 1, INK),
+            "{:.1}",
+            row.elevation_m
+        );
+    }
+    image.rect(plot_x, last_y, PLOT_WIDTH + 1, 1, RULE);
+    image.rect(plot_x, last_y, 1, 4, MUTED);
+    image.rect(plot_x + PLOT_WIDTH, last_y, 1, 4, MUTED);
+    let _ = write!(image.pen(plot_x, last_y + 8, 1, MUTED), "{}", scale.min);
+    let _ = write!(
+        image.pen(plot_x + PLOT_WIDTH - 2 * GLYPH, last_y + 8, 1, MUTED),
+        "{}",
+        scale.max
+    );
+    if scale.min < 0.0 {
+        image.rect(zero, last_y, 1, 4, MUTED);
+        image.text(zero, last_y + 8, 1, MUTED, "0");
+    }
+
+    let mut png = Vec::new();
+    let mut encoder = png::Encoder::new(&mut png, image.width as u32, image.height as u32);
+    encoder.set_color(png::ColorType::Rgb);
+    encoder.set_depth(png::BitDepth::Eight);
+    let mut writer = encoder.write_header()?;
+    writer.write_image_data(&image.pixels)?;
+    writer.finish()?;
+    Ok(png)
+}
+
+struct Scale {
+    min: f64,
+    max: f64,
+}
+
+impl Scale {
+    fn new(scores: impl Iterator<Item = f64>) -> Self {
+        let (min, max) = scores.fold((0.0_f64, 50.0_f64), |(min, max), score| {
+            (min.min(score), max.max(score))
+        });
+        Self {
+            // Avoid displaying negative zero when all scores are nonnegative.
+            min: if min < 0.0 {
+                (min / 10.0).floor() * 10.0
+            } else {
+                0.0
+            },
+            max: (max / 10.0).ceil() * 10.0,
+        }
+    }
+
+    fn offset(&self, score: f64) -> usize {
+        ((score - self.min) / (self.max - self.min) * PLOT_WIDTH as f64).round() as usize
+    }
+}
+
+struct Image {
+    width: usize,
+    height: usize,
+    pixels: Vec<u8>,
+}
+
+impl Image {
+    fn new(width: usize, height: usize) -> Self {
+        Self {
+            width,
+            height,
+            pixels: vec![WHITE[0]; width * height * 3],
+        }
+    }
+
+    fn rect(&mut self, x: usize, y: usize, w: usize, h: usize, color: Color) {
+        let x_end = (x + w).min(self.width);
+        let y_end = (y + h).min(self.height);
+        if x >= x_end || y >= y_end {
+            return;
+        }
+        for y in y..y_end {
+            let start = (y * self.width + x) * 3;
+            let end = (y * self.width + x_end) * 3;
+            for pixel in self.pixels[start..end].chunks_exact_mut(3) {
+                pixel.copy_from_slice(&color);
+            }
+        }
+    }
+
+    fn pen(&mut self, x: usize, y: usize, size: usize, color: Color) -> Pen<'_> {
+        Pen {
+            image: self,
+            x,
+            y,
+            size,
+            color,
+        }
+    }
+
+    fn text(&mut self, x: usize, y: usize, size: usize, color: Color, text: &str) {
+        let _ = self.pen(x, y, size, color).write_str(text);
+    }
+}
+
+struct Pen<'a> {
+    image: &'a mut Image,
+    x: usize,
+    y: usize,
+    size: usize,
+    color: Color,
+}
+
+impl fmt::Write for Pen<'_> {
+    fn write_str(&mut self, text: &str) -> fmt::Result {
+        for c in text.chars() {
+            let c = ascii(c);
+            if let Some(glyph) = BASIC_FONTS.get(c) {
+                for (dy, bits) in glyph.into_iter().enumerate() {
+                    for dx in 0..GLYPH {
+                        if bits & (1 << dx) != 0 {
+                            self.image.rect(
+                                self.x + dx * self.size,
+                                self.y + dy * self.size,
+                                self.size,
+                                self.size,
+                                self.color,
+                            );
+                        }
+                    }
+                }
+            }
+            self.x += GLYPH * self.size;
+        }
+        Ok(())
+    }
+}
+
+fn ascii(c: char) -> char {
+    match c {
+        ' '..='~' => c,
+        '‘' | '’' | 'ʻ' | 'ʼ' => '\'',
+        '“' | '”' => '"',
+        '‐' | '‑' | '–' | '—' | '−' => '-',
+        '\u{ff01}'..='\u{ff5e}' => (c as u32 - 0xfee0) as u8 as char,
+        c if c.is_whitespace() => ' ',
+        _ => '?',
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::io::Cursor;
+
+    use super::*;
+    use crate::model::{Coordinates, Dataset, Location, Name};
+
+    fn decode(rows: &[RankedUniversity]) -> Image {
+        let encoded = render(rows).unwrap();
+        let mut reader = png::Decoder::new(Cursor::new(encoded)).read_info().unwrap();
+        let mut pixels = vec![0; reader.output_buffer_size().unwrap()];
+        let info = reader.next_frame(&mut pixels).unwrap();
+        assert_eq!(info.color_type, png::ColorType::Rgb);
+        assert_eq!(info.bit_depth, png::BitDepth::Eight);
+        assert_eq!(info.buffer_size(), pixels.len());
+        Image {
+            width: info.width as usize,
+            height: info.height as usize,
+            pixels,
+        }
+    }
+
+    fn pixel(image: &Image, x: usize, y: usize) -> Color {
+        assert!(x < image.width && y < image.height);
+        let start = (y * image.width + x) * 3;
+        [
+            image.pixels[start],
+            image.pixels[start + 1],
+            image.pixels[start + 2],
+        ]
+    }
+
+    fn assert_text(image: &Image, x: usize, y: usize, text: &str, color: Color, background: Color) {
+        for (i, c) in text.chars().enumerate() {
+            for (dy, bits) in BASIC_FONTS.get(ascii(c)).unwrap().into_iter().enumerate() {
+                for dx in 0..GLYPH {
+                    let expected = if bits & (1 << dx) != 0 {
+                        color
+                    } else {
+                        background
+                    };
+                    assert_eq!(pixel(image, x + i * GLYPH + dx, y + dy), expected);
+                }
+            }
+        }
+    }
+
+    fn assert_label(image: &Image, x: usize, y: usize, text: &str, background: Color) {
+        assert_text(image, x, y, text, INK, background);
+    }
+
+    fn ink_mask(image: &Image, x: usize, y: usize) -> Vec<bool> {
+        let mut mask = Vec::with_capacity(ELEV_WIDTH * 8);
+        for dx in 0..ELEV_WIDTH {
+            for dy in 0..8 {
+                mask.push(pixel(image, x + dx, y + dy) == INK);
+            }
+        }
+        mask
+    }
+
+    #[test]
+    fn png_contains_all_ranked_rows_in_a_compact_image() {
+        let dataset = Dataset::from_json(include_str!("../national-universities.json")).unwrap();
+        let rows = dataset.ranking(None);
+        let image = decode(rows);
+        let single = decode(dataset.ranking(Some(1)));
+        assert_eq!(rows.len(), 85);
+        assert_eq!(image.height - single.height, 84 * ROW_HEIGHT);
+        assert_eq!(
+            image.width,
+            NAME_X
+                + name_column_width(rows)
+                + PAD
+                + PLOT_WIDTH
+                + PAD
+                + SCORE_WIDTH
+                + PAD
+                + ELEV_WIDTH
+                + PAD
+        );
+        assert!(image.height < 1800);
+
+        let elev_x = image.width - ELEV_WIDTH - PAD;
+        let score_x = elev_x - PAD - SCORE_WIDTH;
+        let plot_x = score_x - PAD - PLOT_WIDTH;
+        assert_text(&image, elev_x, 76, "ELEV (M)", MUTED, WHITE);
+        let scale = Scale::new(rows.iter().map(|row| row.t_score));
+        for (i, row) in rows.iter().enumerate() {
+            let y = ROW_TOP + i * ROW_HEIGHT;
+            let background = if i % 2 == 0 { STRIPE } else { WHITE };
+            assert_eq!(pixel(&image, NAME_X, y), background);
+            assert_label(&image, PAD, y + ROW_TEXT, &row.rank.to_string(), background);
+            assert_label(&image, NAME_X, y + ROW_TEXT, &row.name.en, background);
+            assert_label(
+                &image,
+                score_x,
+                y + ROW_TEXT,
+                &format!("{:.2}", row.t_score),
+                background,
+            );
+            assert_label(
+                &image,
+                elev_x,
+                y + ROW_TEXT,
+                &format!("{:.1}", row.elevation_m),
+                background,
+            );
+            let zero = scale.offset(0.0);
+            let end = scale.offset(row.t_score);
+            if zero != end {
+                let color = if end < zero { NEGATIVE } else { POSITIVE };
+                assert_eq!(pixel(&image, plot_x + end.min(zero), y + 4), color);
+                assert_eq!(pixel(&image, plot_x + end.max(zero) - 1, y + 13), color);
+            }
+        }
+
+        let elevations = rows
+            .iter()
+            .map(|row| format!("{:.1}", row.elevation_m))
+            .collect::<std::collections::BTreeSet<_>>();
+        assert!(elevations.len() > 50);
+        assert_ne!(
+            ink_mask(&image, elev_x, ROW_TOP + ROW_TEXT),
+            ink_mask(
+                &image,
+                elev_x,
+                ROW_TOP + (rows.len() - 1) * ROW_HEIGHT + ROW_TEXT
+            )
+        );
+    }
+
+    #[test]
+    fn negative_t_scores_render_left_of_zero() {
+        fn fixture(rank: usize, name: &str, t_score: f64, elevation_m: f64) -> RankedUniversity {
+            RankedUniversity {
+                rank,
+                university_id: format!("id-{rank}"),
+                name: Name {
+                    ja: "大学".into(),
+                    en: name.into(),
+                },
+                headquarters_campus_id: "main".into(),
+                location: Location {
+                    prefecture: "Tokyo".into(),
+                    city: "Chiyoda".into(),
+                    address: "1-1".into(),
+                },
+                coordinates: Coordinates {
+                    latitude: 35.0,
+                    longitude: 139.0,
+                },
+                elevation_m,
+                t_score,
+            }
+        }
+
+        let rows = [
+            fixture(1, "Alpha", -15.0, -12.34),
+            fixture(2, "Beta", 60.0, 68.26),
+        ];
+        let image = decode(&rows);
+        let elev_x = image.width - ELEV_WIDTH - PAD;
+        let score_x = elev_x - PAD - SCORE_WIDTH;
+        let plot_x = score_x - PAD - PLOT_WIDTH;
+        let scale = Scale::new(rows.iter().map(|row| row.t_score));
+        let zero = scale.offset(0.0);
+        let end = scale.offset(-15.0);
+        assert_eq!((zero, end), (80, 20));
+        assert_eq!(pixel(&image, plot_x + end, ROW_TOP + 4), NEGATIVE);
+        assert_eq!(pixel(&image, plot_x + zero - 1, ROW_TOP + 13), NEGATIVE);
+        assert_eq!(pixel(&image, plot_x + zero, ROW_TOP), RULE);
+        assert_eq!(
+            pixel(&image, plot_x + zero, ROW_TOP + ROW_HEIGHT + 4),
+            POSITIVE
+        );
+        assert_eq!(
+            pixel(&image, plot_x + PLOT_WIDTH - 1, ROW_TOP + ROW_HEIGHT + 13),
+            POSITIVE
+        );
+        assert_label(&image, elev_x, ROW_TOP + ROW_TEXT, "-12.3", STRIPE);
+        assert_label(
+            &image,
+            elev_x,
+            ROW_TOP + ROW_HEIGHT + ROW_TEXT,
+            "68.3",
+            WHITE,
+        );
+        assert_ne!(
+            ink_mask(&image, elev_x, ROW_TOP + ROW_TEXT),
+            ink_mask(&image, elev_x, ROW_TOP + ROW_HEIGHT + ROW_TEXT)
+        );
+    }
+
+    #[test]
+    fn scale_supports_negative_zero_and_empty_rankings() {
+        let scale = Scale::new([-15.0, 0.0, 60.0].into_iter());
+        assert_eq!((scale.min, scale.max), (-20.0, 60.0));
+        assert_eq!(scale.offset(-15.0), 20);
+        assert_eq!(scale.offset(0.0), 80);
+        assert_eq!(scale.offset(60.0), PLOT_WIDTH);
+        assert_eq!(Scale::new([0.0].into_iter()).offset(0.0), 0);
+        let empty = decode(&[]);
+        assert_label(&empty, NAME_X, ROW_TOP + ROW_TEXT, "No universities", WHITE);
+    }
+
+    #[test]
+    fn punctuation_keeps_ascii_label_spacing() {
+        let normalized = "Women’s—University（Tokyo）\u{a0}‘A’"
+            .chars()
+            .map(ascii)
+            .collect::<String>();
+        assert_eq!(normalized, "Women's-University(Tokyo) 'A'");
+    }
+}
