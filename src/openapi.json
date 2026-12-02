@@ -89,6 +89,13 @@
       "UnknownUniversity": { "description": "大学IDが見つかりません", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
     },
     "schemas": {
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": { "type": "string" }
+        }
+      },
       "RawUniversity": {
         "type": "object",
         "required": ["id", "name", "headquarters_campus_id", "campuses"],
