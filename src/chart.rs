@@ -489,7 +489,7 @@ mod tests {
         let row = dataset
             .ranking(None)
             .iter()
-            .find(|row| row.university_id == "institute-of-science-tokyo")
+            .find(|row| row.university_id == "science-tokyo")
             .unwrap();
         assert_eq!(row.name.ja, "東京科学大学");
         let image = decode_language(std::slice::from_ref(row), Language::Japanese);
