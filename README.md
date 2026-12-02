@@ -10,8 +10,9 @@ Cloudflare custom domain. This README documents the API and deployment contract;
 it does not assert that a production deployment is currently live. Check the
 GitHub Actions run and the endpoint itself for current deployment status.
 
-All endpoints are read-only, require no authentication, accept `GET` only, and
-return either JSON or PNG.
+The API is read-only and requires no authentication. Its data endpoints return
+JSON or PNG. The root redirects to the [interactive Scalar reference](https://nat.univ.nikomaru.dev/scalar),
+which loads [the OpenAPI document](https://nat.univ.nikomaru.dev/openapi.json).
 
 ## Endpoints
 
