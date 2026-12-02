@@ -11,17 +11,20 @@
       "get": {
         "operationId": "getDataset",
         "summary": "大学・キャンパスの元データ",
-        "description": "大学名、拠点の住所・座標・標高、データの出典を収録します。headquarters_campus_id が本部を示します。",
+        "description": "全大学の元データを返します。university を指定すると、その大学オブジェクト（全キャンパスを含む）のみ返します。headquarters_campus_id が本部を示します。",
+        "parameters": [{ "$ref": "#/components/parameters/RawUniversity" }],
         "responses": {
-          "200": { "description": "収録データ", "content": { "application/json": { "schema": {
-            "type": "object",
-            "required": ["schema_version", "source", "universities"],
-            "properties": {
-              "schema_version": { "type": "string" },
-              "source": { "type": "object" },
-              "universities": { "type": "array", "items": { "type": "object" } }
-            }
-          } } } }
+          "200": { "description": "全件または指定大学の収録データ", "content": { "application/json": { "schema": {
+            "oneOf": [
+              { "type": "object", "required": ["schema_version", "source", "universities"], "properties": {
+                "schema_version": { "type": "string" }, "source": { "type": "object" },
+                "universities": { "type": "array", "items": { "$ref": "#/components/schemas/RawUniversity" } }
+              } },
+              { "$ref": "#/components/schemas/RawUniversity" }
+            ]
+          } } } },
+          "400": { "$ref": "#/components/responses/InvalidQuery" },
+          "404": { "$ref": "#/components/responses/UnknownUniversity" }
         }
       }
     },
@@ -42,10 +45,10 @@
       "get": {
         "operationId": "getRankingImage",
         "summary": "本部標高偏差値のグラフ (PNG)",
-        "description": "順位、大学名、偏差値、本部標高を表示します。日本語グラフは language=ja_JP を指定します。",
+        "description": "順位、大学名、偏差値、本部標高を表示します。既定は日本語で、language=en_US を指定すると英語で表示します。",
         "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
         "responses": {
-          "200": { "description": "棒グラフ", "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
+          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja", "en"] } } }, "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
           "400": { "$ref": "#/components/responses/InvalidQuery" },
           "404": { "$ref": "#/components/responses/UnknownUniversity" }
         }
@@ -76,16 +79,26 @@
   },
   "components": {
     "parameters": {
+      "RawUniversity": { "name": "university", "in": "query", "description": "指定すると大学IDに一致する大学オブジェクトのみ返します（全キャンパスを含む）。", "schema": { "type": "string" }, "example": "shinshu-university" },
       "Top": { "name": "top", "in": "query", "description": "上位N校。university と併用できません。", "schema": { "type": "integer", "minimum": 1 }, "example": 5 },
-      "University": { "name": "university", "in": "query", "description": "元データにある大学IDの完全一致。top と併用できません。", "schema": { "type": "string" }, "example": "institute-of-science-tokyo" },
-      "Language": { "name": "language", "in": "query", "description": "PNGの表示言語。JSONでは選択言語の display_name を追加します。省略時のPNGは英語です。", "schema": { "type": "string", "enum": ["ja_JP", "ja-JP", "ja", "en_US", "en-US", "en"] }, "example": "ja_JP" }
+      "University": { "name": "university", "in": "query", "description": "元データにある大学IDの完全一致。top と併用できません。", "schema": { "type": "string" }, "example": "shinshu-university" },
+      "Language": { "name": "language", "in": "query", "required": false, "description": "指定できる値は ja_JP（日本語）または en_US（英語）で、重複指定はできません。JSONでは明示した場合のみ、日英両方の name を維持したまま指定言語の display_name を追加します。PNGの既定は日本語です。", "schema": { "type": "string", "enum": ["ja_JP", "en_US"] }, "example": "ja_JP" }
     },
     "responses": {
-      "InvalidQuery": { "description": "無効な値、重複指定、または top と university の併用", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+      "InvalidQuery": { "description": "無効な値、重複指定、または top と university の併用", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" }, "examples": { "invalidLanguage": { "value": { "error": "language must be a single supported locale (ja_JP or en_US)" } } } } } },
       "UnknownUniversity": { "description": "大学IDが見つかりません", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
     },
     "schemas": {
-      "Error": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } },
+      "RawUniversity": {
+        "type": "object",
+        "required": ["id", "name", "headquarters_campus_id", "campuses"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "object", "required": ["ja", "en"], "properties": { "ja": { "type": "string" }, "en": { "type": "string" } } },
+          "headquarters_campus_id": { "type": "string" },
+          "campuses": { "type": "array", "items": { "type": "object" } }
+        }
+      },
       "RankingEntry": {
         "type": "object",
         "required": ["rank", "university_id", "name", "headquarters_campus_id", "location", "coordinates", "elevation_m", "t_score"],
@@ -98,7 +111,7 @@
           "coordinates": { "type": "object", "required": ["latitude", "longitude"], "properties": { "latitude": { "type": "number" }, "longitude": { "type": "number" } } },
           "elevation_m": { "type": "number" },
           "t_score": { "type": "number" },
-          "display_name": { "type": "string", "description": "language を明示した場合のみ返します。" }
+          "display_name": { "type": "string", "description": "language を明示した場合のみ返します。ja_JP なら name.ja、en_US なら name.en と同じ値です。" }
         }
       }
     }

@@ -70,8 +70,8 @@ fn parse_ranking_query<T: AsRef<str>>(
                     return Err(INVALID_LANGUAGE);
                 }
                 language = Some(match value.as_ref() {
-                    "en_US" | "en-US" | "en" => Language::English,
-                    "ja_JP" | "ja-JP" | "ja" => Language::Japanese,
+                    "en_US" => Language::English,
+                    "ja_JP" => Language::Japanese,
                     _ => return Err(INVALID_LANGUAGE),
                 });
             }
@@ -143,6 +143,39 @@ mod cloudflare {
     const RAW_DATA: &str = include_str!("../national-universities.json");
     static DATASET: LazyLock<std::result::Result<Dataset, serde_json::Error>> =
         LazyLock::new(|| Dataset::from_json(RAW_DATA));
+    #[derive(serde::Deserialize)]
+    struct RawDataset<'a> {
+        #[serde(borrow)]
+        universities: Vec<&'a serde_json::value::RawValue>,
+    }
+
+    #[derive(serde::Deserialize)]
+    struct RawUniversityId {
+        id: String,
+    }
+
+    fn parse_raw_university_query(
+        query: impl IntoIterator<Item = (impl AsRef<str>, impl AsRef<str>)>,
+    ) -> std::result::Result<Option<String>, &'static str> {
+        let mut university = None;
+        for (key, value) in query {
+            if key.as_ref() == "university" {
+                if university.is_some() {
+                    return Err("university must be specified once");
+                }
+                university = Some(value.as_ref().to_owned());
+            }
+        }
+        Ok(university)
+    }
+
+    fn raw_university(id: &str) -> Option<&'static str> {
+        let raw_dataset: RawDataset<'_> = serde_json::from_str(RAW_DATA).ok()?;
+        raw_dataset.universities.into_iter().find_map(|university| {
+            let record: RawUniversityId = serde_json::from_str(university.get()).ok()?;
+            (record.id == id).then_some(university.get())
+        })
+    }
 
     #[event(fetch)]
     pub async fn main(req: Request, _env: Env, _ctx: Context) -> Result<Response> {
@@ -168,9 +201,22 @@ mod cloudflare {
             ("/openapi.json", Method::Get) => Ok(Response::builder()
                 .with_header("Content-Type", "application/json")?
                 .fixed(include_bytes!("openapi.json").to_vec())),
-            ("/raw_data.json", Method::Get) => Ok(Response::builder()
-                .with_header("Content-Type", "application/json")?
-                .fixed(RAW_DATA.as_bytes().to_vec())),
+            ("/raw_data.json", Method::Get) => {
+                let university = match parse_raw_university_query(url.query_pairs()) {
+                    Ok(university) => university,
+                    Err(message) => return error_response(400, message),
+                };
+                let raw_data = match university {
+                    Some(id) => match raw_university(&id) {
+                        Some(raw_data) => raw_data,
+                        None => return error_response(404, "University not found"),
+                    },
+                    None => RAW_DATA,
+                };
+                Ok(Response::builder()
+                    .with_header("Content-Type", "application/json")?
+                    .fixed(raw_data.as_bytes().to_vec()))
+            }
             ("/stats", Method::Get) => Response::from_json(dataset()?.stats()),
             (path @ ("/t-score" | "/image/t-score"), Method::Get) => {
                 let query = match parse_ranking_query(url.query_pairs()) {
@@ -189,10 +235,10 @@ mod cloudflare {
                         None => Response::from_json(&ranking),
                     }
                 } else {
-                    let language = query.language.unwrap_or(Language::English);
+                    let language = query.language.unwrap_or(Language::Japanese);
                     let content_language = match language {
-                        Language::English => "en",
-                        Language::Japanese => "ja",
+                        Language::English => "en-US",
+                        Language::Japanese => "ja-JP",
                     };
                     let png = chart::render(ranking, language)
                         .map_err(|error| Error::RustError(error.to_string()))?;
@@ -237,7 +283,7 @@ mod tests {
         model::Dataset, parse_ranking_query, Language, LocalizedRanking, RankingSelection,
     };
 
-    const SCIENCE_TOKYO: &str = "institute-of-science-tokyo";
+    const SCIENCE_TOKYO: &str = "science-tokyo";
     const RAW_DATA: &str = include_str!("../national-universities.json");
 
     #[test]
@@ -270,19 +316,27 @@ mod tests {
     }
 
     #[test]
-    fn language_accepts_supported_spellings_and_rejects_invalid_or_duplicate_values() {
-        for alias in ["en_US", "en-US", "en"] {
-            let query = parse_ranking_query([("language", alias)]).unwrap();
-            assert_eq!(query.language, Some(Language::English));
+    fn language_accepts_only_exact_supported_locales_once() {
+        for (value, language) in [("ja_JP", Language::Japanese), ("en_US", Language::English)] {
+            let query = parse_ranking_query([("language", value)]).unwrap();
+            assert_eq!(query.language, Some(language));
         }
-        for alias in ["ja_JP", "ja-JP", "ja"] {
-            let query = parse_ranking_query([("language", alias)]).unwrap();
-            assert_eq!(query.language, Some(Language::Japanese));
+        let expected = "language must be a single supported locale (ja_JP or en_US)";
+        for value in [
+            "", "ja", "ja-JP", "ja_jp", "JA_JP", "ja_JP ", "en-US", "en", "en_us",
+        ] {
+            assert_eq!(
+                parse_ranking_query([("language", value)]).unwrap_err(),
+                expected,
+                "language={value:?}"
+            );
         }
-        for value in ["", "JA", "fr_FR", "ja_JP "] {
-            assert!(parse_ranking_query([("language", value)]).is_err());
+        for values in [
+            [("language", "ja_JP"), ("language", "ja_JP")],
+            [("language", "en_US"), ("language", "ja_JP")],
+        ] {
+            assert_eq!(parse_ranking_query(values).unwrap_err(), expected);
         }
-        assert!(parse_ranking_query([("language", "ja"), ("language", "ja")]).is_err());
     }
 
     #[test]
@@ -305,7 +359,7 @@ mod tests {
         assert!(row.rank > 1);
         assert!(std::ptr::eq(row, &dataset.ranking(None)[row.rank - 1]));
 
-        for id in ["", "science-tokyo", "Institute-of-science-tokyo"] {
+        for id in ["", "institute-of-science-tokyo", "Science-Tokyo"] {
             let query = parse_ranking_query([("university", id)]).unwrap();
             assert!(query.selection.rows(&dataset).is_none());
         }

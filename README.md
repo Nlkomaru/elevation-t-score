@@ -18,7 +18,7 @@ which loads [the OpenAPI document](https://nat.univ.nikomaru.dev/openapi.json).
 
 | Endpoint | Response | Purpose |
 | --- | --- | --- |
-| `GET /raw_data.json` | `application/json` | The bundled dataset, unchanged |
+| `GET /raw_data.json?university=ID` | `application/json` | One university record, including all campuses |
 | `GET /t-score` | `application/json` | Headquarters-campus elevation ranking |
 | `GET /t-score?top=N` | `application/json` | First `N` entries of the ranking |
 | `GET /t-score?university=ID` | `application/json` | One university's nationwide ranking record, in a one-element array |
@@ -33,11 +33,18 @@ The intended public base URL is:
 https://nat.univ.nikomaru.dev
 ```
 
-### `GET /raw_data.json`
+Returns the exact JSON snapshot compiled into the Worker at build time. Add
+`?university=ID` to return one university object directly, including all its
+campuses and their source data; without the parameter, the response shape is
+unchanged. For example:
 
-Returns the exact JSON snapshot compiled into the Worker at build time, with
-`Content-Type: application/json`. It is a static response; changing the dataset
-requires rebuilding and redeploying the Worker.
+```text
+https://nat.univ.nikomaru.dev/raw_data.json?university=shinshu-university
+```
+
+The response uses `Content-Type: application/json`. It is static; changing the
+dataset requires rebuilding and redeploying the Worker. An unknown or empty ID
+returns `404`; a repeated `university` parameter returns `400`.
 
 Top-level shape:
 
@@ -117,35 +124,27 @@ The example values above are from the bundled snapshot. Ranking rules:
 
 Without `top` or `university`, the response contains every university. Both
 ranking endpoints accept the same [query parameters](#query-parameters-and-errors).
-An explicit `language` adds a string `display_name` to each record: `name.ja`
-for Japanese or `name.en` for English. The bilingual `name` and all other
-fields are preserved. Without `language`, `display_name` is omitted.
+Explicitly passing `language` adds a string `display_name` to each record:
+`name.ja` for `ja_JP` or `name.en` for `en_US`. The bilingual `name` and all
+other fields are preserved. Without `language`, `display_name` is omitted.
 
 ### `GET /image/t-score`
 
 Returns the same ranking as `/t-score` as a PNG bar chart
 (`Content-Type: image/png`). Each row shows rank, university name, T-score,
-and headquarters elevation in metres. The bars represent T-scores. English
-is the default; `language=ja_JP` selects Japanese. The response sets
-`Content-Language: en` or `Content-Language: ja` accordingly.
+and headquarters elevation in metres. The bars represent T-scores. The chart
+defaults to Japanese; `language=ja_JP` selects Japanese explicitly and
+`language=en_US` selects English. The HTTP response uses the standard
+`Content-Language: ja-JP` or `Content-Language: en-US` language tag.
+The hyphenated tags are not accepted as query values.
 
-#### Example: Institute of Science Tokyo
+#### Example: Shinshu University
 
-[Science Tokyo](https://www.isct.ac.jp/en) is the public-facing name of
-**Institute of Science Tokyo** (東京科学大学). It was founded on October 1, 2024,
-by the [merger of Tokyo Institute of Technology and Tokyo Medical and Dental
-University](https://www.isct.ac.jp/en/news/6ztjq6t6ge63). It is distinct from
-Tokyo University of Science.
-
-The API keeps the stable ID `institute-of-science-tokyo` and uses the brand
-name `Science Tokyo` for `name.en` and English `display_name`. Japanese
-`display_name` is `東京科学大学`.
-
-- [Science Tokyo ranking record (JSON)](https://nat.univ.nikomaru.dev/t-score?university=institute-of-science-tokyo)
-- [Science Tokyo ranking record with Japanese `display_name` (JSON)](https://nat.univ.nikomaru.dev/t-score?university=institute-of-science-tokyo&language=ja_JP)
-- [Science Tokyo chart in English (PNG)](https://nat.univ.nikomaru.dev/image/t-score?university=institute-of-science-tokyo)
-- [Science Tokyo chart in Japanese (PNG)](https://nat.univ.nikomaru.dev/image/t-score?university=institute-of-science-tokyo&language=ja_JP)
-- [Top five universities in Japanese (PNG)](https://nat.univ.nikomaru.dev/image/t-score?top=5&language=ja_JP)
+- [Shinshu University ranking record (JSON)](https://nat.univ.nikomaru.dev/t-score?university=shinshu-university)
+- [Shinshu University ranking record with Japanese `display_name` (JSON)](https://nat.univ.nikomaru.dev/t-score?university=shinshu-university&language=ja_JP)
+- [Shinshu University chart in Japanese (PNG)](https://nat.univ.nikomaru.dev/image/t-score?university=shinshu-university)
+- [Shinshu University chart in English (PNG)](https://nat.univ.nikomaru.dev/image/t-score?university=shinshu-university&language=en_US)
+- [Top five universities (PNG)](https://nat.univ.nikomaru.dev/image/t-score?top=5)
 
 ### `GET /stats`
 
@@ -195,15 +194,15 @@ campuses, student population, or building height — enters the calculation.
 
 ## Query parameters and errors
 
-The following optional parameters apply only to `/t-score` and
-`/image/t-score`. `/raw_data.json` and `/stats` ignore them. Unrecognized
-query parameters are ignored.
+The following optional parameters apply to `/t-score` and `/image/t-score`.
+`/raw_data.json` accepts only `university`; `/stats` ignores query parameters.
+Unrecognized query parameters are ignored.
 
 | Parameter | Accepted values and behavior |
 | --- | --- |
 | `top` | A positive integer written with ASCII digits. Leading zeros are accepted (`top=002` means `2`). Returns the first `N` records, or the full ranking if `N` is larger than the ranking. Empty values, zero, signs, fractions, whitespace, and non-ASCII digits return `400`. |
-| `university` | An exact, case-sensitive `university_id` (the `id` in `/raw_data.json`), not a name or a campus ID. Keeps the university's nationwide rank and T-score; neither is recalculated for the single record. An unmatched or empty ID returns `404`. |
-| `language` | Japanese: `ja_JP`, `ja-JP`, or `ja`. English: `en_US`, `en-US`, or `en`. Values are case-sensitive. Empty or unsupported values return `400`. |
+| `university` | On ranking endpoints, an exact, case-sensitive `university_id` (the `id` in `/raw_data.json`) selects its nationwide ranking record. On `/raw_data.json`, returns the university object directly, including all campuses. Unknown or empty IDs return `404`. |
+| `language` | Ranking endpoints only: exact `ja_JP` (Japanese) or `en_US` (English). Empty or unsupported values return `400`. PNG defaults to Japanese. |
 
 Each parameter can appear at most once. Repeating one or combining `top` with
 `university` returns `400`. `language` can be combined with either filter.
