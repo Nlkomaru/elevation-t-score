@@ -79,10 +79,10 @@
   },
   "components": {
     "parameters": {
-      "RawUniversity": { "name": "university", "in": "query", "description": "指定すると大学IDに一致する大学オブジェクトのみ返します（全キャンパスを含む）。", "schema": { "type": "string" }, "example": "shinshu-university" },
-      "Top": { "name": "top", "in": "query", "description": "上位N校。university と併用できません。", "schema": { "type": "integer", "minimum": 1 }, "example": 5 },
-      "University": { "name": "university", "in": "query", "description": "元データにある大学IDの完全一致。top と併用できません。", "schema": { "type": "string" }, "example": "shinshu-university" },
-      "Language": { "name": "language", "in": "query", "required": false, "description": "指定できる値は ja_JP（日本語）または en_US（英語）で、重複指定はできません。JSONでは明示した場合のみ、日英両方の name を維持したまま指定言語の display_name を追加します。PNGの既定は日本語です。", "schema": { "type": "string", "enum": ["ja_JP", "en_US"] }, "example": "ja_JP" }
+      "RawUniversity": { "name": "university", "in": "query", "description": "指定すると大学IDに一致する大学オブジェクトのみ返します（全キャンパスを含む）。例: shinshu-university。", "schema": { "type": "string" } },
+      "Top": { "name": "top", "in": "query", "description": "上位N校を返します（例: 5）。university と併用できません。", "schema": { "type": "integer", "minimum": 1 } },
+      "University": { "name": "university", "in": "query", "description": "元データにある大学IDの完全一致（例: shinshu-university）。top と併用できません。", "schema": { "type": "string" } },
+      "Language": { "name": "language", "in": "query", "required": false, "description": "指定できる値は ja_JP（日本語）または en_US（英語）で、重複指定はできません。JSONでは明示した場合のみ、日英両方の name を維持したまま指定言語の display_name を追加します。PNGの既定は日本語です。", "schema": { "type": "string", "enum": ["ja_JP", "en_US"] } }
     },
     "responses": {
       "InvalidQuery": { "description": "無効な値、重複指定、または top と university の併用", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" }, "examples": { "invalidLanguage": { "value": { "error": "language must be a single supported locale (ja_JP or en_US)" } } } } } },
