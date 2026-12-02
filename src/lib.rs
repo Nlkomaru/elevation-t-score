@@ -158,6 +158,16 @@ mod cloudflare {
     fn route(req: &Request) -> Result<Response> {
         let url = req.url()?;
         match (url.path(), req.method()) {
+            ("/", Method::Get) => Ok(Response::builder()
+                .with_status(302)
+                .with_header("Location", "/scalar")?
+                .empty()),
+            ("/scalar", Method::Get) => Ok(Response::builder()
+                .with_header("Content-Type", "text/html; charset=utf-8")?
+                .fixed(include_bytes!("scalar.html").to_vec())),
+            ("/openapi.json", Method::Get) => Ok(Response::builder()
+                .with_header("Content-Type", "application/json")?
+                .fixed(include_bytes!("openapi.json").to_vec())),
             ("/raw_data.json", Method::Get) => Ok(Response::builder()
                 .with_header("Content-Type", "application/json")?
                 .fixed(RAW_DATA.as_bytes().to_vec())),
@@ -192,9 +202,11 @@ mod cloudflare {
                         .fixed(png))
                 }
             }
-            ("/raw_data.json" | "/stats" | "/t-score" | "/image/t-score", _) => {
-                error_response(405, "Method not allowed")
-            }
+            (
+                "/" | "/scalar" | "/openapi.json" | "/raw_data.json" | "/stats" | "/t-score"
+                | "/image/t-score",
+                _,
+            ) => error_response(405, "Method not allowed"),
             _ => error_response(404, "Not found"),
         }
     }

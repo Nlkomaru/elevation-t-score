@@ -1,0 +1,106 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "国立大学 標高偏差値 API",
+    "version": "1.0.0",
+    "description": "日本の国立大学の所在地・座標・標高を配信します。偏差値は各大学の本部標高を使い、全国の平均を50、標準偏差を10として計算します。"
+  },
+  "servers": [{ "url": "/" }],
+  "paths": {
+    "/raw_data.json": {
+      "get": {
+        "operationId": "getDataset",
+        "summary": "大学・キャンパスの元データ",
+        "description": "大学名、拠点の住所・座標・標高、データの出典を収録します。headquarters_campus_id が本部を示します。",
+        "responses": {
+          "200": { "description": "収録データ", "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["schema_version", "source", "universities"],
+            "properties": {
+              "schema_version": { "type": "string" },
+              "source": { "type": "object" },
+              "universities": { "type": "array", "items": { "type": "object" } }
+            }
+          } } } }
+        }
+      }
+    },
+    "/t-score": {
+      "get": {
+        "operationId": "getRanking",
+        "summary": "本部標高偏差値ランキング (JSON)",
+        "description": "指定なしで全校。university で1校を選んでも全国順位と偏差値は変わりません。",
+        "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
+        "responses": {
+          "200": { "description": "順位順の配列。個別指定時も配列です。", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/RankingEntry" } } } } },
+          "400": { "$ref": "#/components/responses/InvalidQuery" },
+          "404": { "$ref": "#/components/responses/UnknownUniversity" }
+        }
+      }
+    },
+    "/image/t-score": {
+      "get": {
+        "operationId": "getRankingImage",
+        "summary": "本部標高偏差値のグラフ (PNG)",
+        "description": "順位、大学名、偏差値、本部標高を表示します。日本語グラフは language=ja_JP を指定します。",
+        "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
+        "responses": {
+          "200": { "description": "棒グラフ", "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
+          "400": { "$ref": "#/components/responses/InvalidQuery" },
+          "404": { "$ref": "#/components/responses/UnknownUniversity" }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "operationId": "getStatistics",
+        "summary": "収録数・本部標高の統計",
+        "responses": {
+          "200": { "description": "収録校・拠点数、本部標高の統計と最高・最低の記録", "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["schema_version", "university_count", "campus_count", "headquarters_count", "mean_elevation_m", "population_stddev_m", "highest", "lowest"],
+            "properties": {
+              "schema_version": { "type": "string" },
+              "university_count": { "type": "integer" },
+              "campus_count": { "type": "integer" },
+              "headquarters_count": { "type": "integer" },
+              "mean_elevation_m": { "type": "number" },
+              "population_stddev_m": { "type": "number" },
+              "highest": { "$ref": "#/components/schemas/RankingEntry" },
+              "lowest": { "$ref": "#/components/schemas/RankingEntry" }
+            }
+          } } } }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Top": { "name": "top", "in": "query", "description": "上位N校。university と併用できません。", "schema": { "type": "integer", "minimum": 1 }, "example": 5 },
+      "University": { "name": "university", "in": "query", "description": "元データにある大学IDの完全一致。top と併用できません。", "schema": { "type": "string" }, "example": "institute-of-science-tokyo" },
+      "Language": { "name": "language", "in": "query", "description": "PNGの表示言語。JSONでは選択言語の display_name を追加します。省略時のPNGは英語です。", "schema": { "type": "string", "enum": ["ja_JP", "ja-JP", "ja", "en_US", "en-US", "en"] }, "example": "ja_JP" }
+    },
+    "responses": {
+      "InvalidQuery": { "description": "無効な値、重複指定、または top と university の併用", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+      "UnknownUniversity": { "description": "大学IDが見つかりません", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+    },
+    "schemas": {
+      "Error": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } },
+      "RankingEntry": {
+        "type": "object",
+        "required": ["rank", "university_id", "name", "headquarters_campus_id", "location", "coordinates", "elevation_m", "t_score"],
+        "properties": {
+          "rank": { "type": "integer" },
+          "university_id": { "type": "string" },
+          "name": { "type": "object", "required": ["ja", "en"], "properties": { "ja": { "type": "string" }, "en": { "type": "string" } } },
+          "headquarters_campus_id": { "type": "string" },
+          "location": { "type": "object", "required": ["prefecture", "city", "address"], "properties": { "prefecture": { "type": "string" }, "city": { "type": "string" }, "address": { "type": "string" } } },
+          "coordinates": { "type": "object", "required": ["latitude", "longitude"], "properties": { "latitude": { "type": "number" }, "longitude": { "type": "number" } } },
+          "elevation_m": { "type": "number" },
+          "t_score": { "type": "number" },
+          "display_name": { "type": "string", "description": "language を明示した場合のみ返します。" }
+        }
+      }
+    }
+  }
+}
