@@ -21,7 +21,7 @@ jobs:
     env:
       BUILD_CHECK: ${{ github.repository_owner != 'Nlkomaru' || github.ref != 'refs/heads/main' || github.event_name == 'pull_request' }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Set up Rust
@@ -64,7 +64,7 @@ jobs:
       group: cloudflare-national-universities-production
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Set up Rust
