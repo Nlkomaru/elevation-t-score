@@ -15,4 +15,4 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-worker = "0.9"
+worker = "0.10"
