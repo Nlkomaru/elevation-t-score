@@ -1,4 +1,7 @@
-use std::{borrow::Cow, collections::HashSet};
+use std::{
+    borrow::Cow,
+    collections::{HashMap, HashSet},
+};
 
 use serde::{de::Error as _, Deserialize, Serialize};
 use serde_json::Error;
@@ -6,6 +9,46 @@ use serde_json::Error;
 pub struct Dataset {
     ranked: Vec<RankedUniversity>,
     stats: Stats,
+}
+
+pub struct PrecipitationDataset {
+    ranked: Vec<PrecipitationRankedUniversity>,
+    stats: PrecipitationStats,
+}
+
+pub struct CampusCountDataset {
+    ranked: Vec<CampusCountRankedUniversity>,
+    stats: CampusCountStats,
+}
+
+pub struct AreaDataset {
+    ranked: Vec<AreaRankedUniversity>,
+    stats: AreaStats,
+}
+
+#[derive(Clone, Serialize)]
+pub struct AreaRankedUniversity {
+    pub rank: usize,
+    pub university_id: String,
+    pub name: Name,
+    pub headquarters_campus_id: String,
+    pub location: Location,
+    pub coordinates: Coordinates,
+    pub area_m2: u64,
+    pub data_year: u16,
+    pub t_score: f64,
+}
+
+#[derive(Clone, Serialize)]
+pub struct CampusCountRankedUniversity {
+    pub rank: usize,
+    pub university_id: String,
+    pub name: Name,
+    pub headquarters_campus_id: String,
+    pub location: Location,
+    pub coordinates: Coordinates,
+    pub campus_count: usize,
+    pub t_score: f64,
 }
 
 #[derive(Clone, Serialize)]
@@ -17,6 +60,18 @@ pub struct RankedUniversity {
     pub location: Location,
     pub coordinates: Coordinates,
     pub elevation_m: f64,
+    pub t_score: f64,
+}
+
+#[derive(Clone, Serialize)]
+pub struct PrecipitationRankedUniversity {
+    pub rank: usize,
+    pub university_id: String,
+    pub name: Name,
+    pub headquarters_campus_id: String,
+    pub location: Location,
+    pub coordinates: Coordinates,
+    pub precipitation_mm: f64,
     pub t_score: f64,
 }
 
@@ -49,6 +104,72 @@ pub struct Stats {
     pub population_stddev_m: f64,
     pub highest: RankedUniversity,
     pub lowest: RankedUniversity,
+}
+
+#[derive(Serialize)]
+pub struct PrecipitationStats {
+    pub schema_version: String,
+    pub year: u16,
+    pub university_count: usize,
+    pub campus_count: usize,
+    pub headquarters_count: usize,
+    pub mean_precipitation_mm: f64,
+    pub population_stddev_mm: f64,
+    pub highest: PrecipitationRankedUniversity,
+    pub lowest: PrecipitationRankedUniversity,
+}
+
+#[derive(Serialize)]
+pub struct CampusCountStats {
+    pub schema_version: String,
+    pub university_count: usize,
+    pub campus_count: usize,
+    pub headquarters_count: usize,
+    pub mean_campus_count: f64,
+    pub population_stddev_campuses: f64,
+    pub highest: CampusCountRankedUniversity,
+    pub lowest: CampusCountRankedUniversity,
+}
+
+#[derive(Serialize)]
+pub struct AreaStats {
+    pub schema_version: String,
+    pub year: u16,
+    pub university_count: usize,
+    pub campus_count: usize,
+    pub headquarters_count: usize,
+    pub mean_area_m2: f64,
+    pub population_stddev_m2: f64,
+    pub highest: AreaRankedUniversity,
+    pub lowest: AreaRankedUniversity,
+}
+
+#[derive(Deserialize)]
+struct SourceAreaDataset {
+    schema_version: String,
+    year: u16,
+    universities: Vec<SourceAreaRecord>,
+}
+
+#[derive(Deserialize)]
+struct SourceAreaRecord {
+    university_id: String,
+    area_m2: u64,
+    data_year: u16,
+}
+
+#[derive(Deserialize)]
+struct SourcePrecipitationDataset {
+    schema_version: String,
+    year: u16,
+    universities: Vec<SourcePrecipitationRecord>,
+}
+
+#[derive(Deserialize)]
+struct SourcePrecipitationRecord {
+    university_id: String,
+    headquarters_campus_id: String,
+    precipitation_mm: f64,
 }
 
 #[derive(Deserialize)]
@@ -231,6 +352,337 @@ impl Dataset {
     }
 }
 
+fn mean_and_population_stddev(values: &[f64], label: &str) -> Result<(f64, f64), Error> {
+    let first = values[0];
+    let last = values[values.len() - 1];
+    if first == last {
+        return Ok((first, 0.0));
+    }
+    let count = values.len() as f64;
+    let mean = values.iter().sum::<f64>() / count;
+    let variance = values
+        .iter()
+        .map(|&value| {
+            let delta = value - mean;
+            delta * delta
+        })
+        .sum::<f64>()
+        / count;
+    if !mean.is_finite() || !variance.is_finite() {
+        return Err(Error::custom(format!(
+            "headquarters {label} statistics must be finite"
+        )));
+    }
+    Ok((mean, variance.sqrt()))
+}
+
+impl PrecipitationDataset {
+    pub fn from_json(
+        base_json: &'static str,
+        precipitation_json: &'static str,
+    ) -> Result<Self, Error> {
+        let source: SourceDataset<'_> = serde_json::from_str(base_json)?;
+        let precip: SourcePrecipitationDataset = serde_json::from_str(precipitation_json)?;
+        let university_count = source.universities.len();
+        if university_count == 0 {
+            return Err(Error::custom("dataset contains no universities"));
+        }
+
+        let mut precip_by_id = HashMap::with_capacity(precip.universities.len());
+        for record in precip.universities {
+            if !record.precipitation_mm.is_finite() || record.precipitation_mm < 0.0 {
+                return Err(Error::custom(format!(
+                    "precipitation of university {} must be finite and non-negative",
+                    record.university_id
+                )));
+            }
+            let university_id = record.university_id.clone();
+            if precip_by_id.insert(university_id.clone(), record).is_some() {
+                return Err(Error::custom(format!(
+                    "duplicate precipitation university id {university_id}"
+                )));
+            }
+        }
+
+        let mut ids = HashSet::with_capacity(university_count);
+        let mut ranked = Vec::with_capacity(university_count);
+        let mut campus_count = 0;
+        for university in source.universities {
+            if !ids.insert(university.id.clone()) {
+                return Err(Error::custom(format!(
+                    "duplicate university id {}",
+                    university.id
+                )));
+            }
+            campus_count += university.campuses.len();
+            let base = university.into_ranked()?;
+            let record = precip_by_id.remove(&base.university_id).ok_or_else(|| {
+                Error::custom(format!(
+                    "missing precipitation record for university {}",
+                    base.university_id
+                ))
+            })?;
+            if record.headquarters_campus_id != base.headquarters_campus_id {
+                return Err(Error::custom(format!(
+                    "headquarters campus mismatch for university {}: expected {}, got {}",
+                    base.university_id, base.headquarters_campus_id, record.headquarters_campus_id
+                )));
+            }
+            ranked.push(PrecipitationRankedUniversity {
+                rank: 0,
+                university_id: base.university_id,
+                name: base.name,
+                headquarters_campus_id: base.headquarters_campus_id,
+                location: base.location,
+                coordinates: base.coordinates,
+                precipitation_mm: record.precipitation_mm,
+                t_score: 50.0,
+            });
+        }
+        if !precip_by_id.is_empty() {
+            return Err(Error::custom(
+                "precipitation dataset contains unknown university ids",
+            ));
+        }
+
+        ranked.sort_unstable_by(|a, b| {
+            b.precipitation_mm
+                .partial_cmp(&a.precipitation_mm)
+                .expect("headquarters precipitation values are finite")
+                .then_with(|| a.university_id.cmp(&b.university_id))
+        });
+
+        let values: Vec<f64> = ranked
+            .iter()
+            .map(|record| record.precipitation_mm)
+            .collect();
+        let (mean_precipitation_mm, population_stddev_mm) =
+            mean_and_population_stddev(&values, "precipitation")?;
+
+        for (index, record) in ranked.iter_mut().enumerate() {
+            record.rank = index + 1;
+            if population_stddev_mm != 0.0 {
+                record.t_score = 50.0
+                    + 10.0
+                        * ((record.precipitation_mm - mean_precipitation_mm)
+                            / population_stddev_mm);
+                if !record.t_score.is_finite() {
+                    return Err(Error::custom(format!(
+                        "precipitation T-score of university {} must be finite",
+                        record.university_id
+                    )));
+                }
+            }
+        }
+
+        let stats = PrecipitationStats {
+            schema_version: precip.schema_version,
+            year: precip.year,
+            university_count,
+            campus_count,
+            headquarters_count: university_count,
+            mean_precipitation_mm,
+            population_stddev_mm,
+            highest: ranked[0].clone(),
+            lowest: ranked[university_count - 1].clone(),
+        };
+        Ok(Self { ranked, stats })
+    }
+
+    pub fn ranking(&self, top: Option<usize>) -> &[PrecipitationRankedUniversity] {
+        &self.ranked[..top.unwrap_or(self.ranked.len()).min(self.ranked.len())]
+    }
+
+    pub fn stats(&self) -> &PrecipitationStats {
+        &self.stats
+    }
+}
+
+impl CampusCountDataset {
+    pub fn from_json(json: &'static str) -> Result<Self, Error> {
+        let source: SourceDataset<'_> = serde_json::from_str(json)?;
+        let university_count = source.universities.len();
+        if university_count == 0 {
+            return Err(Error::custom("dataset contains no universities"));
+        }
+
+        let mut ids = HashSet::with_capacity(university_count);
+        let mut ranked = Vec::with_capacity(university_count);
+        let mut total_campus_count = 0;
+        for university in source.universities {
+            if !ids.insert(university.id.clone()) {
+                return Err(Error::custom(format!(
+                    "duplicate university id {}",
+                    university.id
+                )));
+            }
+            let count = university.campuses.len();
+            total_campus_count += count;
+            let base = university.into_ranked()?;
+            ranked.push(CampusCountRankedUniversity {
+                rank: 0,
+                university_id: base.university_id,
+                name: base.name,
+                headquarters_campus_id: base.headquarters_campus_id,
+                location: base.location,
+                coordinates: base.coordinates,
+                campus_count: count,
+                t_score: 50.0,
+            });
+        }
+
+        ranked.sort_unstable_by(|a, b| {
+            b.campus_count
+                .cmp(&a.campus_count)
+                .then_with(|| a.university_id.cmp(&b.university_id))
+        });
+
+        let values: Vec<f64> = ranked
+            .iter()
+            .map(|record| record.campus_count as f64)
+            .collect();
+        let (mean_campus_count, population_stddev_campuses) =
+            mean_and_population_stddev(&values, "campus count")?;
+
+        for (index, record) in ranked.iter_mut().enumerate() {
+            record.rank = index + 1;
+            if population_stddev_campuses != 0.0 {
+                record.t_score = 50.0
+                    + 10.0
+                        * ((record.campus_count as f64 - mean_campus_count)
+                            / population_stddev_campuses);
+                if !record.t_score.is_finite() {
+                    return Err(Error::custom(format!(
+                        "campus count T-score of university {} must be finite",
+                        record.university_id
+                    )));
+                }
+            }
+        }
+
+        let stats = CampusCountStats {
+            schema_version: source.schema_version,
+            university_count,
+            campus_count: total_campus_count,
+            headquarters_count: university_count,
+            mean_campus_count,
+            population_stddev_campuses,
+            highest: ranked[0].clone(),
+            lowest: ranked[university_count - 1].clone(),
+        };
+        Ok(Self { ranked, stats })
+    }
+
+    pub fn ranking(&self, top: Option<usize>) -> &[CampusCountRankedUniversity] {
+        &self.ranked[..top.unwrap_or(self.ranked.len()).min(self.ranked.len())]
+    }
+
+    pub fn stats(&self) -> &CampusCountStats {
+        &self.stats
+    }
+}
+
+impl AreaDataset {
+    pub fn from_json(base_json: &'static str, area_json: &'static str) -> Result<Self, Error> {
+        let source: SourceDataset<'_> = serde_json::from_str(base_json)?;
+        let area: SourceAreaDataset = serde_json::from_str(area_json)?;
+        let university_count = source.universities.len();
+        if university_count == 0 {
+            return Err(Error::custom("dataset contains no universities"));
+        }
+
+        let mut area_by_id = HashMap::with_capacity(area.universities.len());
+        for record in area.universities {
+            let university_id = record.university_id.clone();
+            if area_by_id.insert(university_id.clone(), record).is_some() {
+                return Err(Error::custom(format!(
+                    "duplicate area university id {university_id}"
+                )));
+            }
+        }
+
+        let mut ids = HashSet::with_capacity(university_count);
+        let mut ranked = Vec::with_capacity(university_count);
+        let mut campus_count = 0;
+        for university in source.universities {
+            if !ids.insert(university.id.clone()) {
+                return Err(Error::custom(format!(
+                    "duplicate university id {}",
+                    university.id
+                )));
+            }
+            campus_count += university.campuses.len();
+            let base = university.into_ranked()?;
+            let record = area_by_id.remove(&base.university_id).ok_or_else(|| {
+                Error::custom(format!(
+                    "missing area record for university {}",
+                    base.university_id
+                ))
+            })?;
+            ranked.push(AreaRankedUniversity {
+                rank: 0,
+                university_id: base.university_id,
+                name: base.name,
+                headquarters_campus_id: base.headquarters_campus_id,
+                location: base.location,
+                coordinates: base.coordinates,
+                area_m2: record.area_m2,
+                data_year: record.data_year,
+                t_score: 50.0,
+            });
+        }
+        if !area_by_id.is_empty() {
+            return Err(Error::custom(
+                "area dataset contains unknown university ids",
+            ));
+        }
+
+        ranked.sort_unstable_by(|a, b| {
+            b.area_m2
+                .cmp(&a.area_m2)
+                .then_with(|| a.university_id.cmp(&b.university_id))
+        });
+
+        let values: Vec<f64> = ranked.iter().map(|record| record.area_m2 as f64).collect();
+        let (mean_area_m2, population_stddev_m2) = mean_and_population_stddev(&values, "area")?;
+
+        for (index, record) in ranked.iter_mut().enumerate() {
+            record.rank = index + 1;
+            if population_stddev_m2 != 0.0 {
+                record.t_score =
+                    50.0 + 10.0 * ((record.area_m2 as f64 - mean_area_m2) / population_stddev_m2);
+                if !record.t_score.is_finite() {
+                    return Err(Error::custom(format!(
+                        "area T-score of university {} must be finite",
+                        record.university_id
+                    )));
+                }
+            }
+        }
+
+        let stats = AreaStats {
+            schema_version: area.schema_version,
+            year: area.year,
+            university_count,
+            campus_count,
+            headquarters_count: university_count,
+            mean_area_m2,
+            population_stddev_m2,
+            highest: ranked[0].clone(),
+            lowest: ranked[university_count - 1].clone(),
+        };
+        Ok(Self { ranked, stats })
+    }
+
+    pub fn ranking(&self, top: Option<usize>) -> &[AreaRankedUniversity] {
+        &self.ranked[..top.unwrap_or(self.ranked.len()).min(self.ranked.len())]
+    }
+
+    pub fn stats(&self) -> &AreaStats {
+        &self.stats
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -342,5 +794,90 @@ mod tests {
         assert_eq!(top[1].rank, 2);
         assert!(dataset.ranking(Some(0)).is_empty());
         assert_eq!(dataset.ranking(Some(usize::MAX)).len(), ranked.len());
+    }
+
+    #[test]
+    fn precipitation_ranks_descending_with_id_tiebreaks_and_stats() {
+        let precip = r#"{
+            "schema_version": "1.0.0",
+            "year": 2026,
+            "universities": [
+                {"university_id": "b", "headquarters_campus_id": "main", "precipitation_mm": 1200.0},
+                {"university_id": "z", "headquarters_campus_id": "hq", "precipitation_mm": 1800.0},
+                {"university_id": "a", "headquarters_campus_id": "main", "precipitation_mm": 1200.0}
+            ]
+        }"#;
+        let dataset = PrecipitationDataset::from_json(DATA, precip).unwrap();
+        let ranked = dataset.ranking(None);
+        assert_eq!(
+            ranked
+                .iter()
+                .map(|record| (record.rank, record.university_id.as_str()))
+                .collect::<Vec<_>>(),
+            [(1, "z"), (2, "a"), (3, "b")]
+        );
+        assert_eq!(ranked[0].precipitation_mm, 1800.0);
+        assert_eq!(ranked[1].t_score, ranked[2].t_score);
+        let stats = dataset.stats();
+        assert_eq!(stats.year, 2026);
+        assert_eq!(stats.university_count, 3);
+        assert_eq!(stats.mean_precipitation_mm, 1400.0);
+        let expected_stddev = (240000.0_f64 / 3.0).sqrt();
+        assert!((stats.population_stddev_mm - expected_stddev).abs() < 1e-12);
+        assert_eq!(stats.highest.university_id, "z");
+        assert_eq!(stats.lowest.university_id, "b");
+    }
+
+    #[test]
+    fn campus_count_ranks_descending_with_id_tiebreaks_and_stats() {
+        let dataset = CampusCountDataset::from_json(DATA).unwrap();
+        let ranked = dataset.ranking(None);
+        assert_eq!(
+            ranked
+                .iter()
+                .map(|record| (
+                    record.rank,
+                    record.university_id.as_str(),
+                    record.campus_count
+                ))
+                .collect::<Vec<_>>(),
+            [(1, "b", 2), (2, "a", 1), (3, "z", 1)]
+        );
+        assert_eq!(ranked[1].t_score, ranked[2].t_score);
+        let stats = dataset.stats();
+        assert_eq!(stats.university_count, 3);
+        assert_eq!(stats.campus_count, 4);
+        assert!((stats.mean_campus_count - (4.0 / 3.0)).abs() < 1e-12);
+        let expected_stddev = (2.0_f64 / 9.0).sqrt();
+        assert!((stats.population_stddev_campuses - expected_stddev).abs() < 1e-12);
+        assert_eq!(stats.highest.university_id, "b");
+        assert_eq!(stats.lowest.university_id, "z");
+    }
+
+    #[test]
+    fn area_ranks_descending_with_id_tiebreaks_and_stats() {
+        let area = r#"{
+            "schema_version": "1.0.0",
+            "year": 2026,
+            "universities": [
+                {"university_id": "b", "area_m2": 1000, "data_year": 2026},
+                {"university_id": "z", "area_m2": 3000, "data_year": 2025},
+                {"university_id": "a", "area_m2": 1000, "data_year": 2026}
+            ]
+        }"#;
+        let dataset = AreaDataset::from_json(DATA, area).unwrap();
+        let ranked = dataset.ranking(None);
+        assert_eq!(
+            ranked
+                .iter()
+                .map(|record| (record.rank, record.university_id.as_str(), record.area_m2))
+                .collect::<Vec<_>>(),
+            [(1, "z", 3000), (2, "a", 1000), (3, "b", 1000)]
+        );
+        assert_eq!(ranked[0].data_year, 2025);
+        assert_eq!(ranked[1].t_score, ranked[2].t_score);
+        assert_eq!(dataset.stats().year, 2026);
+        assert_eq!(dataset.stats().highest.university_id, "z");
+        assert_eq!(dataset.stats().lowest.university_id, "b");
     }
 }

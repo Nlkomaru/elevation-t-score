@@ -1,0 +1,787 @@
+{
+  "schema_version": "1.0.0",
+  "year": 2026,
+  "period": {
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "timezone": "Asia/Tokyo"
+  },
+  "source": {
+    "title": "Open-Meteo Historical Weather API (daily precipitation_sum)",
+    "url": "https://open-meteo.com/en/docs/historical-weather-api",
+    "api_url": "https://archive-api.open-meteo.com/v1/archive",
+    "variable": "daily.precipitation_sum",
+    "unit": "mm",
+    "method": "本部キャンパスの緯度・経度を Open-Meteo Archive API に渡し、Asia/Tokyo 基準の 2026-01-01〜2026-12-31 の日別降水量を合算（小数第1位に丸め）。",
+    "attribution": "Weather data by Open-Meteo.com",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "universities": [
+    {
+      "university_id": "hokkaido-university",
+      "headquarters_campus_id": "sapporo",
+      "precipitation_mm": 1221.7,
+      "grid_coordinates": {
+        "latitude": 43.128292,
+        "longitude": 141.3711
+      }
+    },
+    {
+      "university_id": "hokkaido-university-of-education",
+      "headquarters_campus_id": "sapporo",
+      "precipitation_mm": 1221.7,
+      "grid_coordinates": {
+        "latitude": 43.128292,
+        "longitude": 141.3711
+      }
+    },
+    {
+      "university_id": "muroran-institute-of-technology",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 1602.1,
+      "grid_coordinates": {
+        "latitude": 42.425304,
+        "longitude": 141.01321
+      }
+    },
+    {
+      "university_id": "otaru-university-of-commerce",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 1372.9,
+      "grid_coordinates": {
+        "latitude": 43.198593,
+        "longitude": 140.91046
+      }
+    },
+    {
+      "university_id": "obihiro-university-of-agriculture-and-veterinary-medicine",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 1098.4,
+      "grid_coordinates": {
+        "latitude": 42.8471,
+        "longitude": 143.20001
+      }
+    },
+    {
+      "university_id": "asahikawa-medical-university",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 1447.9,
+      "grid_coordinates": {
+        "latitude": 43.690685,
+        "longitude": 142.3982
+      }
+    },
+    {
+      "university_id": "kitami-institute-of-technology",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 904.8,
+      "grid_coordinates": {
+        "latitude": 43.83128,
+        "longitude": 143.9183
+      }
+    },
+    {
+      "university_id": "hirosaki-university",
+      "headquarters_campus_id": "bunkyo-cho",
+      "precipitation_mm": 1477.6,
+      "grid_coordinates": {
+        "latitude": 40.597538,
+        "longitude": 140.53748
+      }
+    },
+    {
+      "university_id": "iwate-university",
+      "headquarters_campus_id": "ueda",
+      "precipitation_mm": 1644.4,
+      "grid_coordinates": {
+        "latitude": 39.683655,
+        "longitude": 141.125
+      }
+    },
+    {
+      "university_id": "tohoku-university",
+      "headquarters_campus_id": "katahira",
+      "precipitation_mm": 1666.4,
+      "grid_coordinates": {
+        "latitude": 38.27768,
+        "longitude": 140.83784
+      }
+    },
+    {
+      "university_id": "miyagi-university-of-education",
+      "headquarters_campus_id": "aobayama",
+      "precipitation_mm": 1666.4,
+      "grid_coordinates": {
+        "latitude": 38.27768,
+        "longitude": 140.83784
+      }
+    },
+    {
+      "university_id": "akita-university",
+      "headquarters_campus_id": "tegata",
+      "precipitation_mm": 2344.9,
+      "grid_coordinates": {
+        "latitude": 39.683655,
+        "longitude": 140.125
+      }
+    },
+    {
+      "university_id": "yamagata-university",
+      "headquarters_campus_id": "kojirakawa",
+      "precipitation_mm": 1719.2,
+      "grid_coordinates": {
+        "latitude": 38.27768,
+        "longitude": 140.35135
+      }
+    },
+    {
+      "university_id": "fukushima-university",
+      "headquarters_campus_id": "kanayagawa",
+      "precipitation_mm": 1748.8,
+      "grid_coordinates": {
+        "latitude": 37.64499,
+        "longitude": 140.46729
+      }
+    },
+    {
+      "university_id": "ibaraki-university",
+      "headquarters_campus_id": "mito",
+      "precipitation_mm": 1983.8,
+      "grid_coordinates": {
+        "latitude": 36.379612,
+        "longitude": 140.45633
+      }
+    },
+    {
+      "university_id": "university-of-tsukuba",
+      "headquarters_campus_id": "tsukuba",
+      "precipitation_mm": 1872.1,
+      "grid_coordinates": {
+        "latitude": 36.098415,
+        "longitude": 140.07782
+      }
+    },
+    {
+      "university_id": "tsukuba-university-of-technology",
+      "headquarters_campus_id": "amakubo",
+      "precipitation_mm": 1872.1,
+      "grid_coordinates": {
+        "latitude": 36.098415,
+        "longitude": 140.07782
+      }
+    },
+    {
+      "university_id": "utsunomiya-university",
+      "headquarters_campus_id": "mine",
+      "precipitation_mm": 1912.8,
+      "grid_coordinates": {
+        "latitude": 36.52021,
+        "longitude": 139.88235
+      }
+    },
+    {
+      "university_id": "gunma-university",
+      "headquarters_campus_id": "aramaki",
+      "precipitation_mm": 1504.4,
+      "grid_coordinates": {
+        "latitude": 36.379612,
+        "longitude": 139.04825
+      }
+    },
+    {
+      "university_id": "saitama-university",
+      "headquarters_campus_id": "okubo",
+      "precipitation_mm": 2102.4,
+      "grid_coordinates": {
+        "latitude": 35.817223,
+        "longitude": 139.5871
+      }
+    },
+    {
+      "university_id": "chiba-university",
+      "headquarters_campus_id": "nishi-chiba",
+      "precipitation_mm": 2352.7,
+      "grid_coordinates": {
+        "latitude": 35.606327,
+        "longitude": 140.08997
+      }
+    },
+    {
+      "university_id": "the-university-of-tokyo",
+      "headquarters_campus_id": "hongo",
+      "precipitation_mm": 2212.6,
+      "grid_coordinates": {
+        "latitude": 35.74692,
+        "longitude": 139.75516
+      }
+    },
+    {
+      "university_id": "science-tokyo",
+      "headquarters_campus_id": "ookayama",
+      "precipitation_mm": 2282.2,
+      "grid_coordinates": {
+        "latitude": 35.606327,
+        "longitude": 139.62724
+      }
+    },
+    {
+      "university_id": "tokyo-university-of-foreign-studies",
+      "headquarters_campus_id": "fuchu",
+      "precipitation_mm": 2283.3,
+      "grid_coordinates": {
+        "latitude": 35.676624,
+        "longitude": 139.57529
+      }
+    },
+    {
+      "university_id": "tokyo-gakugei-university",
+      "headquarters_campus_id": "koganei",
+      "precipitation_mm": 2244.3,
+      "grid_coordinates": {
+        "latitude": 35.676624,
+        "longitude": 139.45946
+      }
+    },
+    {
+      "university_id": "tokyo-university-of-agriculture-and-technology",
+      "headquarters_campus_id": "fuchu",
+      "precipitation_mm": 2244.3,
+      "grid_coordinates": {
+        "latitude": 35.676624,
+        "longitude": 139.45946
+      }
+    },
+    {
+      "university_id": "tokyo-university-of-the-arts",
+      "headquarters_campus_id": "ueno",
+      "precipitation_mm": 2212.6,
+      "grid_coordinates": {
+        "latitude": 35.74692,
+        "longitude": 139.75516
+      }
+    },
+    {
+      "university_id": "tokyo-university-of-marine-science-and-technology",
+      "headquarters_campus_id": "shinagawa",
+      "precipitation_mm": 2205.9,
+      "grid_coordinates": {
+        "latitude": 35.606327,
+        "longitude": 139.74292
+      }
+    },
+    {
+      "university_id": "ochanomizu-university",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 2212.6,
+      "grid_coordinates": {
+        "latitude": 35.74692,
+        "longitude": 139.75516
+      }
+    },
+    {
+      "university_id": "the-university-of-electro-communications",
+      "headquarters_campus_id": "chofu",
+      "precipitation_mm": 2283.3,
+      "grid_coordinates": {
+        "latitude": 35.676624,
+        "longitude": 139.57529
+      }
+    },
+    {
+      "university_id": "hitotsubashi-university",
+      "headquarters_campus_id": "kunitachi",
+      "precipitation_mm": 2244.3,
+      "grid_coordinates": {
+        "latitude": 35.676624,
+        "longitude": 139.45946
+      }
+    },
+    {
+      "university_id": "yokohama-national-university",
+      "headquarters_campus_id": "tokiwadai",
+      "precipitation_mm": 2338.2,
+      "grid_coordinates": {
+        "latitude": 35.46573,
+        "longitude": 139.61539
+      }
+    },
+    {
+      "university_id": "niigata-university",
+      "headquarters_campus_id": "ikarashi",
+      "precipitation_mm": 2205.2,
+      "grid_coordinates": {
+        "latitude": 37.855885,
+        "longitude": 138.98123
+      }
+    },
+    {
+      "university_id": "nagaoka-university-of-technology",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 2613.8,
+      "grid_coordinates": {
+        "latitude": 37.434093,
+        "longitude": 138.82979
+      }
+    },
+    {
+      "university_id": "joetsu-university-of-education",
+      "headquarters_campus_id": "yamayashiki",
+      "precipitation_mm": 2921.2,
+      "grid_coordinates": {
+        "latitude": 37.152897,
+        "longitude": 138.21428
+      }
+    },
+    {
+      "university_id": "university-of-toyama",
+      "headquarters_campus_id": "gofuku",
+      "precipitation_mm": 2719.1,
+      "grid_coordinates": {
+        "latitude": 36.66081,
+        "longitude": 137.18217
+      }
+    },
+    {
+      "university_id": "kanazawa-university",
+      "headquarters_campus_id": "kakuma",
+      "precipitation_mm": 3059.9,
+      "grid_coordinates": {
+        "latitude": 36.52021,
+        "longitude": 136.70589
+      }
+    },
+    {
+      "university_id": "university-of-fukui",
+      "headquarters_campus_id": "bunkyo",
+      "precipitation_mm": 2451.9,
+      "grid_coordinates": {
+        "latitude": 36.098415,
+        "longitude": 136.22568
+      }
+    },
+    {
+      "university_id": "university-of-yamanashi",
+      "headquarters_campus_id": "kofu",
+      "precipitation_mm": 1983.8,
+      "grid_coordinates": {
+        "latitude": 35.676624,
+        "longitude": 138.53282
+      }
+    },
+    {
+      "university_id": "shinshu-university",
+      "headquarters_campus_id": "matsumoto",
+      "precipitation_mm": 1625.7,
+      "grid_coordinates": {
+        "latitude": 36.239014,
+        "longitude": 137.9844
+      }
+    },
+    {
+      "university_id": "gifu-university",
+      "headquarters_campus_id": "yanagido",
+      "precipitation_mm": 2053.3,
+      "grid_coordinates": {
+        "latitude": 35.46573,
+        "longitude": 136.73077
+      }
+    },
+    {
+      "university_id": "shizuoka-university",
+      "headquarters_campus_id": "shizuoka",
+      "precipitation_mm": 2810.2,
+      "grid_coordinates": {
+        "latitude": 34.973637,
+        "longitude": 138.37357
+      }
+    },
+    {
+      "university_id": "hamamatsu-university-school-of-medicine",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 2560.8,
+      "grid_coordinates": {
+        "latitude": 34.76274,
+        "longitude": 137.73418
+      }
+    },
+    {
+      "university_id": "nagoya-university",
+      "headquarters_campus_id": "higashiyama",
+      "precipitation_mm": 1919.3,
+      "grid_coordinates": {
+        "latitude": 35.184532,
+        "longitude": 136.95152
+      }
+    },
+    {
+      "university_id": "aichi-university-of-education",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 1828.6,
+      "grid_coordinates": {
+        "latitude": 35.043934,
+        "longitude": 137.06107
+      }
+    },
+    {
+      "university_id": "nagoya-institute-of-technology",
+      "headquarters_campus_id": "gokiso",
+      "precipitation_mm": 1919.3,
+      "grid_coordinates": {
+        "latitude": 35.184532,
+        "longitude": 136.95152
+      }
+    },
+    {
+      "university_id": "toyohashi-university-of-technology",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 2312.2,
+      "grid_coordinates": {
+        "latitude": 34.69244,
+        "longitude": 137.44626
+      }
+    },
+    {
+      "university_id": "mie-university",
+      "headquarters_campus_id": "kamihama",
+      "precipitation_mm": 2033.6,
+      "grid_coordinates": {
+        "latitude": 34.76274,
+        "longitude": 136.48102
+      }
+    },
+    {
+      "university_id": "shiga-university",
+      "headquarters_campus_id": "hikone",
+      "precipitation_mm": 1816.7,
+      "grid_coordinates": {
+        "latitude": 35.254833,
+        "longitude": 136.2069
+      }
+    },
+    {
+      "university_id": "shiga-university-of-medical-science",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 2023.3,
+      "grid_coordinates": {
+        "latitude": 34.973637,
+        "longitude": 135.97205
+      }
+    },
+    {
+      "university_id": "kyoto-university",
+      "headquarters_campus_id": "yoshida",
+      "precipitation_mm": 1946.0,
+      "grid_coordinates": {
+        "latitude": 35.043934,
+        "longitude": 135.80153
+      }
+    },
+    {
+      "university_id": "kyoto-university-of-education",
+      "headquarters_campus_id": "fujinomori",
+      "precipitation_mm": 1960.4,
+      "grid_coordinates": {
+        "latitude": 34.973637,
+        "longitude": 135.74333
+      }
+    },
+    {
+      "university_id": "kyoto-institute-of-technology",
+      "headquarters_campus_id": "matsugasaki",
+      "precipitation_mm": 1946.0,
+      "grid_coordinates": {
+        "latitude": 35.043934,
+        "longitude": 135.80153
+      }
+    },
+    {
+      "university_id": "osaka-university",
+      "headquarters_campus_id": "suita",
+      "precipitation_mm": 1949.1,
+      "grid_coordinates": {
+        "latitude": 34.83304,
+        "longitude": 135.5133
+      }
+    },
+    {
+      "university_id": "osaka-kyoiku-university",
+      "headquarters_campus_id": "kashiwara",
+      "precipitation_mm": 2042.7,
+      "grid_coordinates": {
+        "latitude": 34.551846,
+        "longitude": 135.6242
+      }
+    },
+    {
+      "university_id": "hyogo-university-of-teacher-education",
+      "headquarters_campus_id": "kato",
+      "precipitation_mm": 1597.1,
+      "grid_coordinates": {
+        "latitude": 34.90334,
+        "longitude": 135.0
+      }
+    },
+    {
+      "university_id": "kobe-university",
+      "headquarters_campus_id": "rokkodai-2nd",
+      "precipitation_mm": 1951.8,
+      "grid_coordinates": {
+        "latitude": 34.76274,
+        "longitude": 135.22784
+      }
+    },
+    {
+      "university_id": "nara-university-of-education",
+      "headquarters_campus_id": "takahata",
+      "precipitation_mm": 1875.6,
+      "grid_coordinates": {
+        "latitude": 34.69244,
+        "longitude": 135.85335
+      }
+    },
+    {
+      "university_id": "nara-womens-university",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 1875.6,
+      "grid_coordinates": {
+        "latitude": 34.69244,
+        "longitude": 135.85335
+      }
+    },
+    {
+      "university_id": "wakayama-university",
+      "headquarters_campus_id": "sakaedani",
+      "precipitation_mm": 1742.1,
+      "grid_coordinates": {
+        "latitude": 34.27065,
+        "longitude": 135.16939
+      }
+    },
+    {
+      "university_id": "tottori-university",
+      "headquarters_campus_id": "tottori",
+      "precipitation_mm": 2205.1,
+      "grid_coordinates": {
+        "latitude": 35.536026,
+        "longitude": 134.1335
+      }
+    },
+    {
+      "university_id": "shimane-university",
+      "headquarters_campus_id": "matsue",
+      "precipitation_mm": 1935.7,
+      "grid_coordinates": {
+        "latitude": 35.46573,
+        "longitude": 133.03847
+      }
+    },
+    {
+      "university_id": "okayama-university",
+      "headquarters_campus_id": "tsushima",
+      "precipitation_mm": 1644.8,
+      "grid_coordinates": {
+        "latitude": 34.69244,
+        "longitude": 133.91908
+      }
+    },
+    {
+      "university_id": "hiroshima-university",
+      "headquarters_campus_id": "higashi-hiroshima",
+      "precipitation_mm": 1835.0,
+      "grid_coordinates": {
+        "latitude": 34.411247,
+        "longitude": 132.67924
+      }
+    },
+    {
+      "university_id": "yamaguchi-university",
+      "headquarters_campus_id": "yoshida",
+      "precipitation_mm": 1963.1,
+      "grid_coordinates": {
+        "latitude": 34.13005,
+        "longitude": 131.45181
+      }
+    },
+    {
+      "university_id": "tokushima-university",
+      "headquarters_campus_id": "shinkura",
+      "precipitation_mm": 1818.7,
+      "grid_coordinates": {
+        "latitude": 34.059753,
+        "longitude": 134.55
+      }
+    },
+    {
+      "university_id": "naruto-university-of-education",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 1577.2,
+      "grid_coordinates": {
+        "latitude": 34.20035,
+        "longitude": 134.54887
+      }
+    },
+    {
+      "university_id": "kagawa-university",
+      "headquarters_campus_id": "saiwai-cho",
+      "precipitation_mm": 1578.2,
+      "grid_coordinates": {
+        "latitude": 34.340946,
+        "longitude": 133.9824
+      }
+    },
+    {
+      "university_id": "ehime-university",
+      "headquarters_campus_id": "johoku",
+      "precipitation_mm": 1963.9,
+      "grid_coordinates": {
+        "latitude": 33.848858,
+        "longitude": 132.70236
+      }
+    },
+    {
+      "university_id": "kochi-university",
+      "headquarters_campus_id": "asakura",
+      "precipitation_mm": 2608.1,
+      "grid_coordinates": {
+        "latitude": 33.56766,
+        "longitude": 133.49443
+      }
+    },
+    {
+      "university_id": "university-of-teacher-education-fukuoka",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 2126.9,
+      "grid_coordinates": {
+        "latitude": 33.848858,
+        "longitude": 130.57286
+      }
+    },
+    {
+      "university_id": "kyushu-university",
+      "headquarters_campus_id": "ito",
+      "precipitation_mm": 2535.6,
+      "grid_coordinates": {
+        "latitude": 33.56766,
+        "longitude": 130.26022
+      }
+    },
+    {
+      "university_id": "kyushu-institute-of-technology",
+      "headquarters_campus_id": "tobata",
+      "precipitation_mm": 2131.0,
+      "grid_coordinates": {
+        "latitude": 33.919155,
+        "longitude": 130.84789
+      }
+    },
+    {
+      "university_id": "saga-university",
+      "headquarters_campus_id": "honjo",
+      "precipitation_mm": 2226.9,
+      "grid_coordinates": {
+        "latitude": 33.286465,
+        "longitude": 130.2836
+      }
+    },
+    {
+      "university_id": "nagasaki-university",
+      "headquarters_campus_id": "bunkyo",
+      "precipitation_mm": 2385.7,
+      "grid_coordinates": {
+        "latitude": 32.794376,
+        "longitude": 129.82886
+      }
+    },
+    {
+      "university_id": "kumamoto-university",
+      "headquarters_campus_id": "kurokami",
+      "precipitation_mm": 2294.1,
+      "grid_coordinates": {
+        "latitude": 32.794376,
+        "longitude": 130.70905
+      }
+    },
+    {
+      "university_id": "oita-university",
+      "headquarters_campus_id": "dannoharu",
+      "precipitation_mm": 1916.6,
+      "grid_coordinates": {
+        "latitude": 33.14587,
+        "longitude": 131.62361
+      }
+    },
+    {
+      "university_id": "university-of-miyazaki",
+      "headquarters_campus_id": "kibana",
+      "precipitation_mm": 3362.9,
+      "grid_coordinates": {
+        "latitude": 31.810192,
+        "longitude": 131.4303
+      }
+    },
+    {
+      "university_id": "kagoshima-university",
+      "headquarters_campus_id": "korimoto",
+      "precipitation_mm": 2519.6,
+      "grid_coordinates": {
+        "latitude": 31.599297,
+        "longitude": 130.52695
+      }
+    },
+    {
+      "university_id": "national-institute-of-fitness-and-sports-in-kanoya",
+      "headquarters_campus_id": "shiromizu",
+      "precipitation_mm": 2500.5,
+      "grid_coordinates": {
+        "latitude": 31.3884,
+        "longitude": 130.81146
+      }
+    },
+    {
+      "university_id": "university-of-the-ryukyus",
+      "headquarters_campus_id": "senbaru",
+      "precipitation_mm": 2105.1,
+      "grid_coordinates": {
+        "latitude": 26.25659,
+        "longitude": 127.738754
+      }
+    },
+    {
+      "university_id": "national-graduate-institute-for-policy-studies",
+      "headquarters_campus_id": "roppongi",
+      "precipitation_mm": 2255.8,
+      "grid_coordinates": {
+        "latitude": 35.676624,
+        "longitude": 139.69112
+      }
+    },
+    {
+      "university_id": "the-graduate-university-for-advanced-studies-sokendai",
+      "headquarters_campus_id": "hayama",
+      "precipitation_mm": 2506.8,
+      "grid_coordinates": {
+        "latitude": 35.32513,
+        "longitude": 139.60358
+      }
+    },
+    {
+      "university_id": "japan-advanced-institute-of-science-and-technology",
+      "headquarters_campus_id": "ishikawa",
+      "precipitation_mm": 2523.7,
+      "grid_coordinates": {
+        "latitude": 36.52021,
+        "longitude": 136.58824
+      }
+    },
+    {
+      "university_id": "nara-institute-of-science-and-technology",
+      "headquarters_campus_id": "headquarters",
+      "precipitation_mm": 1855.9,
+      "grid_coordinates": {
+        "latitude": 34.69244,
+        "longitude": 135.73956
+      }
+    }
+  ]
+}

@@ -3,7 +3,13 @@ use std::{fmt, fmt::Write as _};
 use ab_glyph::{point, Font, FontRef, PxScale, ScaleFont};
 use font8x8::{UnicodeFonts, BASIC_FONTS};
 
-use crate::{model::RankedUniversity, Language};
+use crate::{
+    model::{
+        AreaRankedUniversity, CampusCountRankedUniversity, PrecipitationRankedUniversity,
+        RankedUniversity,
+    },
+    Language,
+};
 
 type Color = [u8; 3];
 const INK: Color = [22, 35, 55];
@@ -35,6 +41,79 @@ const JAPANESE_SCALE: &str = "偏差値の目盛り";
 const JAPANESE_SCORE: &str = "偏差値";
 const JAPANESE_ELEVATION: &str = "標高 (m)";
 const JAPANESE_EMPTY: &str = "該当する大学なし";
+const JAPANESE_PRECIP_TITLE: &str = "大学の2026年年間降水量ランキング";
+const JAPANESE_PRECIP_SUBTITLE: &str = "2026年年間降水量の偏差値（平均50、標準偏差10）";
+const JAPANESE_PRECIP_VALUE: &str = "降水量 (mm)";
+const JAPANESE_CAMPUS_TITLE: &str = "大学のキャンパス数ランキング";
+const JAPANESE_CAMPUS_SUBTITLE: &str = "キャンパス数の偏差値（平均50、標準偏差10）";
+const JAPANESE_CAMPUS_VALUE: &str = "キャンパス数";
+const JAPANESE_AREA_TITLE: &str = "大学の総面積ランキング";
+const JAPANESE_AREA_SUBTITLE: &str = "保有土地総面積の偏差値（平均50、標準偏差10）";
+const JAPANESE_AREA_VALUE: &str = "面積 (km2)";
+
+enum ValueFormat {
+    Integer,
+    OneDecimal,
+    TwoDecimals,
+}
+
+struct ChartLabels {
+    title_ja: &'static str,
+    subtitle_ja: &'static str,
+    value_ja: &'static str,
+    title_en: &'static str,
+    subtitle_en: &'static str,
+    value_en: &'static str,
+    value_format: ValueFormat,
+}
+
+const ELEVATION_LABELS: ChartLabels = ChartLabels {
+    title_ja: JAPANESE_TITLE,
+    subtitle_ja: JAPANESE_SUBTITLE,
+    value_ja: JAPANESE_ELEVATION,
+    title_en: "University elevation rankings",
+    subtitle_en: "Elevation T-score (unitless) | Mean 50, SD 10",
+    value_en: "ELEV (M)",
+    value_format: ValueFormat::OneDecimal,
+};
+
+const PRECIPITATION_LABELS: ChartLabels = ChartLabels {
+    title_ja: JAPANESE_PRECIP_TITLE,
+    subtitle_ja: JAPANESE_PRECIP_SUBTITLE,
+    value_ja: JAPANESE_PRECIP_VALUE,
+    title_en: "University 2026 precipitation rankings",
+    subtitle_en: "2026 annual precipitation T-score | Mean 50, SD 10",
+    value_en: "RAIN (MM)",
+    value_format: ValueFormat::OneDecimal,
+};
+
+const CAMPUS_COUNT_LABELS: ChartLabels = ChartLabels {
+    title_ja: JAPANESE_CAMPUS_TITLE,
+    subtitle_ja: JAPANESE_CAMPUS_SUBTITLE,
+    value_ja: JAPANESE_CAMPUS_VALUE,
+    title_en: "University campus count rankings",
+    subtitle_en: "Campus count T-score | Mean 50, SD 10",
+    value_en: "CAMPUSES",
+    value_format: ValueFormat::Integer,
+};
+
+const AREA_LABELS: ChartLabels = ChartLabels {
+    title_ja: JAPANESE_AREA_TITLE,
+    subtitle_ja: JAPANESE_AREA_SUBTITLE,
+    value_ja: JAPANESE_AREA_VALUE,
+    title_en: "University total land area rankings",
+    subtitle_en: "Total land area T-score | Mean 50, SD 10",
+    value_en: "AREA(KM2)",
+    value_format: ValueFormat::TwoDecimals,
+};
+
+struct ChartRow<'a> {
+    rank: usize,
+    name_ja: &'a str,
+    name_en: &'a str,
+    t_score: f64,
+    value: f64,
+}
 
 fn japanese_font() -> Result<FontRef<'static>, png::EncodingError> {
     FontRef::try_from_slice(JAPANESE_FONT).map_err(|err| std::io::Error::other(err).into())
@@ -48,9 +127,9 @@ fn japanese_width(font: &FontRef<'_>, text: &str) -> usize {
         .ceil() as usize
 }
 
-fn name_column_width(rows: &[RankedUniversity]) -> usize {
+fn name_column_width(rows: &[ChartRow<'_>]) -> usize {
     rows.iter()
-        .map(|row| row.name.en.chars().count())
+        .map(|row| row.name_en.chars().count())
         .max()
         .unwrap_or_default()
         .max("UNIVERSITY".len())
@@ -61,13 +140,82 @@ pub(crate) fn render(
     rows: &[RankedUniversity],
     language: Language,
 ) -> Result<Vec<u8>, png::EncodingError> {
+    let chart_rows: Vec<ChartRow<'_>> = rows
+        .iter()
+        .map(|row| ChartRow {
+            rank: row.rank,
+            name_ja: &row.name.ja,
+            name_en: &row.name.en,
+            t_score: row.t_score,
+            value: row.elevation_m,
+        })
+        .collect();
+    render_rows(&chart_rows, language, &ELEVATION_LABELS)
+}
+
+pub(crate) fn render_precipitation(
+    rows: &[PrecipitationRankedUniversity],
+    language: Language,
+) -> Result<Vec<u8>, png::EncodingError> {
+    let chart_rows: Vec<ChartRow<'_>> = rows
+        .iter()
+        .map(|row| ChartRow {
+            rank: row.rank,
+            name_ja: &row.name.ja,
+            name_en: &row.name.en,
+            t_score: row.t_score,
+            value: row.precipitation_mm,
+        })
+        .collect();
+    render_rows(&chart_rows, language, &PRECIPITATION_LABELS)
+}
+
+pub(crate) fn render_campus_count(
+    rows: &[CampusCountRankedUniversity],
+    language: Language,
+) -> Result<Vec<u8>, png::EncodingError> {
+    let chart_rows: Vec<ChartRow<'_>> = rows
+        .iter()
+        .map(|row| ChartRow {
+            rank: row.rank,
+            name_ja: &row.name.ja,
+            name_en: &row.name.en,
+            t_score: row.t_score,
+            value: row.campus_count as f64,
+        })
+        .collect();
+    render_rows(&chart_rows, language, &CAMPUS_COUNT_LABELS)
+}
+
+pub(crate) fn render_area(
+    rows: &[AreaRankedUniversity],
+    language: Language,
+) -> Result<Vec<u8>, png::EncodingError> {
+    let chart_rows: Vec<ChartRow<'_>> = rows
+        .iter()
+        .map(|row| ChartRow {
+            rank: row.rank,
+            name_ja: &row.name.ja,
+            name_en: &row.name.en,
+            t_score: row.t_score,
+            value: row.area_m2 as f64 / 1_000_000.0,
+        })
+        .collect();
+    render_rows(&chart_rows, language, &AREA_LABELS)
+}
+
+fn render_rows(
+    rows: &[ChartRow<'_>],
+    language: Language,
+    labels: &ChartLabels,
+) -> Result<Vec<u8>, png::EncodingError> {
     let japanese = match language {
         Language::English => None,
         Language::Japanese => Some(japanese_font()?),
     };
     let name_width = if let Some(font) = &japanese {
         rows.iter()
-            .map(|row| japanese_width(font, &row.name.ja))
+            .map(|row| japanese_width(font, row.name_ja))
             .max()
             .unwrap_or_else(|| japanese_width(font, JAPANESE_EMPTY))
             .max(japanese_width(font, JAPANESE_NAME))
@@ -76,38 +224,32 @@ pub(crate) fn render(
     };
     let plot_x = NAME_X + name_width + PAD;
     let score_x = plot_x + PLOT_WIDTH + PAD;
-    let elev_x = score_x + SCORE_WIDTH + PAD;
+    let value_x = score_x + SCORE_WIDTH + PAD;
     let last_y = ROW_TOP + rows.len().max(1) * ROW_HEIGHT;
-    let mut image = Image::new(elev_x + ELEV_WIDTH + PAD, last_y + 30);
+    let mut image = Image::new(value_x + ELEV_WIDTH + PAD, last_y + 30);
     let scale = Scale::new(rows.iter().map(|row| row.t_score));
     let zero = plot_x + scale.offset(0.0);
 
     if let Some(font) = &japanese {
-        image.japanese_text(font, PAD, 33, 24.0, INK, JAPANESE_TITLE)?;
-        image.japanese_text(font, PAD, 50, 14.0, MUTED, JAPANESE_SUBTITLE)?;
+        image.japanese_text(font, PAD, 33, 24.0, INK, labels.title_ja)?;
+        image.japanese_text(font, PAD, 50, 14.0, MUTED, labels.subtitle_ja)?;
         for (x, label) in [
             (PAD, JAPANESE_RANK),
             (NAME_X, JAPANESE_NAME),
             (plot_x, JAPANESE_SCALE),
             (score_x, JAPANESE_SCORE),
-            (elev_x, JAPANESE_ELEVATION),
+            (value_x, labels.value_ja),
         ] {
             image.japanese_text(font, x, 85, JAPANESE_NAME_SIZE, MUTED, label)?;
         }
     } else {
-        image.text(PAD, 15, 2, INK, "University elevation rankings");
-        image.text(
-            PAD,
-            40,
-            1,
-            MUTED,
-            "Elevation T-score (unitless) | Mean 50, SD 10",
-        );
+        image.text(PAD, 15, 2, INK, labels.title_en);
+        image.text(PAD, 40, 1, MUTED, labels.subtitle_en);
         image.text(PAD, 76, 1, MUTED, "RANK");
         image.text(NAME_X, 76, 1, MUTED, "UNIVERSITY");
         image.text(plot_x, 76, 1, MUTED, "T-SCORE SCALE");
         image.text(score_x, 76, 1, MUTED, "T-SCORE");
-        image.text(elev_x, 76, 1, MUTED, "ELEV (M)");
+        image.text(value_x, 76, 1, MUTED, labels.value_en);
     }
     image.rect(PAD, ROW_TOP - 2, image.width - 2 * PAD, 1, RULE);
 
@@ -148,21 +290,27 @@ pub(crate) fn render(
                 y + JAPANESE_ROW_BASELINE,
                 JAPANESE_NAME_SIZE,
                 INK,
-                &row.name.ja,
+                row.name_ja,
             )?;
         } else {
-            image.text(NAME_X, y + ROW_TEXT, 1, INK, &row.name.en);
+            image.text(NAME_X, y + ROW_TEXT, 1, INK, row.name_en);
         }
         let _ = write!(
             image.pen(score_x, y + ROW_TEXT, 1, INK),
             "{:.2}",
             row.t_score
         );
-        let _ = write!(
-            image.pen(elev_x, y + ROW_TEXT, 1, INK),
-            "{:.1}",
-            row.elevation_m
-        );
+        match labels.value_format {
+            ValueFormat::Integer => {
+                let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.0}", row.value);
+            }
+            ValueFormat::OneDecimal => {
+                let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.1}", row.value);
+            }
+            ValueFormat::TwoDecimals => {
+                let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.2}", row.value);
+            }
+        }
     }
     image.rect(plot_x, last_y, PLOT_WIDTH + 1, 1, RULE);
     image.rect(plot_x, last_y, 1, 4, MUTED);
@@ -423,7 +571,18 @@ mod tests {
         assert_eq!(
             image.width,
             NAME_X
-                + name_column_width(rows)
+                + name_column_width(
+                    &rows
+                        .iter()
+                        .map(|row| ChartRow {
+                            rank: row.rank,
+                            name_ja: &row.name.ja,
+                            name_en: &row.name.en,
+                            t_score: row.t_score,
+                            value: row.elevation_m,
+                        })
+                        .collect::<Vec<_>>()
+                )
                 + PAD
                 + PLOT_WIDTH
                 + PAD

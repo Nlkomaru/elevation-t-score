@@ -22,7 +22,7 @@ jq -j '.. | objects | .name? | objects | .ja? | strings' \
   national-universities.json > "$work/names.txt"
 
 # Chart labels and other Japanese UI copy that is not in the data file.
-printf '%s' '国立大学本部標高偏差値順位学校名大学ランキング平均標準偏差全国件一覧東京科学統合メートル（）：−・なし該当全校グラフスケール。大学の標高ランキング標高の偏差値（平均50、標準偏差10）偏差値の目盛り該当する大学なし' \
+printf '%s' '国立大学本部標高偏差値順位学校名大学ランキング平均標準偏差全国件一覧東京科学統合メートル（）：−・なし該当全校グラフスケール。大学の標高ランキング標高の偏差値（平均50、標準偏差10）偏差値の目盛り該当する大学なし2026年間降水量キャンパス数保有土地総面積' \
   >> "$work/names.txt"
 
 uvx --from "fonttools==$fonttools_version" fonttools varLib.instancer \

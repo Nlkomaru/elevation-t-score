@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0.0",
+  "year": 2026,
+  "source": {
+    "title": "令和8年度（2026年度）大学基本情報（(20) 学校施設）",
+    "page_url": "https://portal.niad.ac.jp/ptrt/r08.html",
+    "workbook_url": "https://portal.niad.ac.jp/ptrt/xlsx2/R08/2026_20go.xlsx",
+    "fallback_workbook_url": "https://portal.niad.ac.jp/ptrt/xlsx2/R07/2025_20go.xlsx",
+    "fallback_note": "2026年度表に未掲載の愛媛大学のみ令和7年度（2025年度）同表の値を採用（data_year=2025）。",
+    "column": "3_土地_計（学校土地の用途別面積（㎡）計）",
+    "unit": "m2",
+    "method": "独立行政法人大学改革支援・学位授与機構「大学基本情報」2026年度 (20) 学校施設の「3_土地_計」（校舎・運動場・附属病院・附置研究所・附属研究施設・寄宿舎・その他を含む保有土地面積の合計、㎡）を抽出。",
+    "attribution": "大学改革支援・学位授与機構「大学基本情報」（令和8年度・一部令和7年度）を加工"
+  },
+  "universities": [
+    {
+      "university_id": "hokkaido-university",
+      "school_code": "F101110100010",
+      "area_m2": 659828850,
+      "data_year": 2026
+    },
+    {
+      "university_id": "hokkaido-university-of-education",
+      "school_code": "F101110100029",
+      "area_m2": 817655,
+      "data_year": 2026
+    },
+    {
+      "university_id": "muroran-institute-of-technology",
+      "school_code": "F101110100038",
+      "area_m2": 202540,
+      "data_year": 2026
+    },
+    {
+      "university_id": "otaru-university-of-commerce",
+      "school_code": "F101110100047",
+      "area_m2": 180516,
+      "data_year": 2026
+    },
+    {
+      "university_id": "obihiro-university-of-agriculture-and-veterinary-medicine",
+      "school_code": "F101110100056",
+      "area_m2": 1884475,
+      "data_year": 2026
+    },
+    {
+      "university_id": "asahikawa-medical-university",
+      "school_code": "F101110100074",
+      "area_m2": 222475,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kitami-institute-of-technology",
+      "school_code": "F101110100065",
+      "area_m2": 498708,
+      "data_year": 2026
+    },
+    {
+      "university_id": "hirosaki-university",
+      "school_code": "F102110100572",
+      "area_m2": 1045669,
+      "data_year": 2026
+    },
+    {
+      "university_id": "iwate-university",
+      "school_code": "F103110100731",
+      "area_m2": 14651216,
+      "data_year": 2026
+    },
+    {
+      "university_id": "tohoku-university",
+      "school_code": "F104110100856",
+      "area_m2": 22007766,
+      "data_year": 2026
+    },
+    {
+      "university_id": "miyagi-university-of-education",
+      "school_code": "F104110100865",
+      "area_m2": 187460,
+      "data_year": 2026
+    },
+    {
+      "university_id": "akita-university",
+      "school_code": "F105110101051",
+      "area_m2": 393130,
+      "data_year": 2026
+    },
+    {
+      "university_id": "yamagata-university",
+      "school_code": "F106110101176",
+      "area_m2": 8380368,
+      "data_year": 2026
+    },
+    {
+      "university_id": "fukushima-university",
+      "school_code": "F107110101273",
+      "area_m2": 456161,
+      "data_year": 2026
+    },
+    {
+      "university_id": "ibaraki-university",
+      "school_code": "F108110101414",
+      "area_m2": 671203,
+      "data_year": 2026
+    },
+    {
+      "university_id": "university-of-tsukuba",
+      "school_code": "F108110101423",
+      "area_m2": 12539396,
+      "data_year": 2026
+    },
+    {
+      "university_id": "tsukuba-university-of-technology",
+      "school_code": "F108110101432",
+      "area_m2": 83702,
+      "data_year": 2026
+    },
+    {
+      "university_id": "utsunomiya-university",
+      "school_code": "F109110101556",
+      "area_m2": 8898016,
+      "data_year": 2026
+    },
+    {
+      "university_id": "gunma-university",
+      "school_code": "F110110101713",
+      "area_m2": 559574,
+      "data_year": 2026
+    },
+    {
+      "university_id": "saitama-university",
+      "school_code": "F111110101945",
+      "area_m2": 314070,
+      "data_year": 2026
+    },
+    {
+      "university_id": "chiba-university",
+      "school_code": "F112110102337",
+      "area_m2": 1133299,
+      "data_year": 2026
+    },
+    {
+      "university_id": "the-university-of-tokyo",
+      "school_code": "F113110102700",
+      "area_m2": 326547549,
+      "data_year": 2026
+    },
+    {
+      "university_id": "science-tokyo",
+      "school_code": "F113110112030",
+      "area_m2": 649122,
+      "data_year": 2026
+    },
+    {
+      "university_id": "tokyo-university-of-foreign-studies",
+      "school_code": "F113110102728",
+      "area_m2": 133021,
+      "data_year": 2026
+    },
+    {
+      "university_id": "tokyo-gakugei-university",
+      "school_code": "F113110102764",
+      "area_m2": 268210,
+      "data_year": 2026
+    },
+    {
+      "university_id": "tokyo-university-of-agriculture-and-technology",
+      "school_code": "F113110102773",
+      "area_m2": 9731440,
+      "data_year": 2026
+    },
+    {
+      "university_id": "tokyo-university-of-the-arts",
+      "school_code": "F113110102737",
+      "area_m2": 249683,
+      "data_year": 2026
+    },
+    {
+      "university_id": "tokyo-university-of-marine-science-and-technology",
+      "school_code": "F113110102817",
+      "area_m2": 370511,
+      "data_year": 2026
+    },
+    {
+      "university_id": "ochanomizu-university",
+      "school_code": "F113110102755",
+      "area_m2": 98385,
+      "data_year": 2026
+    },
+    {
+      "university_id": "the-university-of-electro-communications",
+      "school_code": "F113110102782",
+      "area_m2": 186311,
+      "data_year": 2026
+    },
+    {
+      "university_id": "hitotsubashi-university",
+      "school_code": "F113110102791",
+      "area_m2": 418946,
+      "data_year": 2026
+    },
+    {
+      "university_id": "yokohama-national-university",
+      "school_code": "F114110104592",
+      "area_m2": 518638,
+      "data_year": 2026
+    },
+    {
+      "university_id": "niigata-university",
+      "school_code": "F115110105046",
+      "area_m2": 6084469,
+      "data_year": 2026
+    },
+    {
+      "university_id": "nagaoka-university-of-technology",
+      "school_code": "F115110105055",
+      "area_m2": 379379,
+      "data_year": 2026
+    },
+    {
+      "university_id": "joetsu-university-of-education",
+      "school_code": "F115110105064",
+      "area_m2": 351293,
+      "data_year": 2026
+    },
+    {
+      "university_id": "university-of-toyama",
+      "school_code": "F116110105312",
+      "area_m2": 775618,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kanazawa-university",
+      "school_code": "F117110105393",
+      "area_m2": 2309070,
+      "data_year": 2026
+    },
+    {
+      "university_id": "university-of-fukui",
+      "school_code": "F118110105597",
+      "area_m2": 446397,
+      "data_year": 2026
+    },
+    {
+      "university_id": "university-of-yamanashi",
+      "school_code": "F119110105676",
+      "area_m2": 493321,
+      "data_year": 2026
+    },
+    {
+      "university_id": "shinshu-university",
+      "school_code": "F120110105771",
+      "area_m2": 6484995,
+      "data_year": 2026
+    },
+    {
+      "university_id": "gifu-university",
+      "school_code": "F121110105976",
+      "area_m2": 6528171,
+      "data_year": 2026
+    },
+    {
+      "university_id": "shizuoka-university",
+      "school_code": "F122110106224",
+      "area_m2": 3929030,
+      "data_year": 2026
+    },
+    {
+      "university_id": "hamamatsu-university-school-of-medicine",
+      "school_code": "F122110106233",
+      "area_m2": 283119,
+      "data_year": 2026
+    },
+    {
+      "university_id": "nagoya-university",
+      "school_code": "F123110106429",
+      "area_m2": 3066181,
+      "data_year": 2026
+    },
+    {
+      "university_id": "aichi-university-of-education",
+      "school_code": "F123110106447",
+      "area_m2": 459868,
+      "data_year": 2026
+    },
+    {
+      "university_id": "nagoya-institute-of-technology",
+      "school_code": "F123110106438",
+      "area_m2": 213742,
+      "data_year": 2026
+    },
+    {
+      "university_id": "toyohashi-university-of-technology",
+      "school_code": "F123110106456",
+      "area_m2": 355698,
+      "data_year": 2026
+    },
+    {
+      "university_id": "mie-university",
+      "school_code": "F124110107141",
+      "area_m2": 5585531,
+      "data_year": 2026
+    },
+    {
+      "university_id": "shiga-university",
+      "school_code": "F125110107284",
+      "area_m2": 292302,
+      "data_year": 2026
+    },
+    {
+      "university_id": "shiga-university-of-medical-science",
+      "school_code": "F125110107293",
+      "area_m2": 225111,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kyoto-university",
+      "school_code": "F126110107407",
+      "area_m2": 49796516,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kyoto-university-of-education",
+      "school_code": "F126110107416",
+      "area_m2": 174386,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kyoto-institute-of-technology",
+      "school_code": "F126110107425",
+      "area_m2": 209139,
+      "data_year": 2026
+    },
+    {
+      "university_id": "osaka-university",
+      "school_code": "F127110107852",
+      "area_m2": 1503120,
+      "data_year": 2026
+    },
+    {
+      "university_id": "osaka-kyoiku-university",
+      "school_code": "F127110107861",
+      "area_m2": 751641,
+      "data_year": 2026
+    },
+    {
+      "university_id": "hyogo-university-of-teacher-education",
+      "school_code": "F128110108663",
+      "area_m2": 408630,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kobe-university",
+      "school_code": "F128110108654",
+      "area_m2": 1081004,
+      "data_year": 2026
+    },
+    {
+      "university_id": "nara-university-of-education",
+      "school_code": "F129110109206",
+      "area_m2": 1739485,
+      "data_year": 2026
+    },
+    {
+      "university_id": "nara-womens-university",
+      "school_code": "F129110109215",
+      "area_m2": 89957,
+      "data_year": 2026
+    },
+    {
+      "university_id": "wakayama-university",
+      "school_code": "F130110109356",
+      "area_m2": 420146,
+      "data_year": 2026
+    },
+    {
+      "university_id": "tottori-university",
+      "school_code": "F131110109417",
+      "area_m2": 9609516,
+      "data_year": 2026
+    },
+    {
+      "university_id": "shimane-university",
+      "school_code": "F132110109461",
+      "area_m2": 6430287,
+      "data_year": 2026
+    },
+    {
+      "university_id": "okayama-university",
+      "school_code": "F133110109503",
+      "area_m2": 1967766,
+      "data_year": 2026
+    },
+    {
+      "university_id": "hiroshima-university",
+      "school_code": "F134110109780",
+      "area_m2": 3062758,
+      "data_year": 2026
+    },
+    {
+      "university_id": "yamaguchi-university",
+      "school_code": "F135110110054",
+      "area_m2": 1091469,
+      "data_year": 2026
+    },
+    {
+      "university_id": "tokushima-university",
+      "school_code": "F136110110231",
+      "area_m2": 454208,
+      "data_year": 2026
+    },
+    {
+      "university_id": "naruto-university-of-education",
+      "school_code": "F136110110240",
+      "area_m2": 265490,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kagawa-university",
+      "school_code": "F137110110310",
+      "area_m2": 910051,
+      "data_year": 2026
+    },
+    {
+      "university_id": "ehime-university",
+      "school_code": "F138110110382",
+      "area_m2": 4658160,
+      "data_year": 2025
+    },
+    {
+      "university_id": "kochi-university",
+      "school_code": "F139110110504",
+      "area_m2": 2028785,
+      "data_year": 2026
+    },
+    {
+      "university_id": "university-of-teacher-education-fukuoka",
+      "school_code": "F140110110583",
+      "area_m2": 385963,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kyushu-university",
+      "school_code": "F140110110592",
+      "area_m2": 75578504,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kyushu-institute-of-technology",
+      "school_code": "F140110110574",
+      "area_m2": 564501,
+      "data_year": 2026
+    },
+    {
+      "university_id": "saga-university",
+      "school_code": "F141110111135",
+      "area_m2": 728254,
+      "data_year": 2026
+    },
+    {
+      "university_id": "nagasaki-university",
+      "school_code": "F142110111189",
+      "area_m2": 649583,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kumamoto-university",
+      "school_code": "F143110111295",
+      "area_m2": 640598,
+      "data_year": 2026
+    },
+    {
+      "university_id": "oita-university",
+      "school_code": "F144110111418",
+      "area_m2": 949169,
+      "data_year": 2026
+    },
+    {
+      "university_id": "university-of-miyazaki",
+      "school_code": "F145110111523",
+      "area_m2": 7774024,
+      "data_year": 2026
+    },
+    {
+      "university_id": "kagoshima-university",
+      "school_code": "F146110111620",
+      "area_m2": 36519022,
+      "data_year": 2026
+    },
+    {
+      "university_id": "national-institute-of-fitness-and-sports-in-kanoya",
+      "school_code": "F146110111639",
+      "area_m2": 370685,
+      "data_year": 2026
+    },
+    {
+      "university_id": "university-of-the-ryukyus",
+      "school_code": "F147110111736",
+      "area_m2": 6252983,
+      "data_year": 2026
+    },
+    {
+      "university_id": "national-graduate-institute-for-policy-studies",
+      "school_code": "F113110102808",
+      "area_m2": 18848,
+      "data_year": 2026
+    },
+    {
+      "university_id": "the-graduate-university-for-advanced-studies-sokendai",
+      "school_code": "F114110104609",
+      "area_m2": 27000,
+      "data_year": 2026
+    },
+    {
+      "university_id": "japan-advanced-institute-of-science-and-technology",
+      "school_code": "F117110105400",
+      "area_m2": 112759,
+      "data_year": 2026
+    },
+    {
+      "university_id": "nara-institute-of-science-and-technology",
+      "school_code": "F129110109224",
+      "area_m2": 122160,
+      "data_year": 2026
+    }
+  ]
+}

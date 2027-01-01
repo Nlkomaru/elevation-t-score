@@ -25,16 +25,64 @@ enum RankingSelection<T> {
 }
 
 #[cfg(any(test, target_arch = "wasm32"))]
+trait HasRankingIdentity {
+    fn university_id(&self) -> &str;
+    fn name(&self) -> &model::Name;
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+impl HasRankingIdentity for model::RankedUniversity {
+    fn university_id(&self) -> &str {
+        &self.university_id
+    }
+
+    fn name(&self) -> &model::Name {
+        &self.name
+    }
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+impl HasRankingIdentity for model::PrecipitationRankedUniversity {
+    fn university_id(&self) -> &str {
+        &self.university_id
+    }
+
+    fn name(&self) -> &model::Name {
+        &self.name
+    }
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+impl HasRankingIdentity for model::CampusCountRankedUniversity {
+    fn university_id(&self) -> &str {
+        &self.university_id
+    }
+
+    fn name(&self) -> &model::Name {
+        &self.name
+    }
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
+impl HasRankingIdentity for model::AreaRankedUniversity {
+    fn university_id(&self) -> &str {
+        &self.university_id
+    }
+
+    fn name(&self) -> &model::Name {
+        &self.name
+    }
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
 impl<T: AsRef<str>> RankingSelection<T> {
-    fn rows<'a>(&self, dataset: &'a model::Dataset) -> Option<&'a [model::RankedUniversity]> {
+    fn rows<'a, R: HasRankingIdentity>(&self, all: &'a [R]) -> Option<&'a [R]> {
         match self {
-            Self::Top(top) => Some(dataset.ranking(*top)),
+            Self::Top(top) => Some(&all[..top.unwrap_or(all.len()).min(all.len())]),
             Self::University(id) => {
                 let id = id.as_ref();
-                dataset
-                    .ranking(None)
-                    .iter()
-                    .find(|row| row.university_id == id)
+                all.iter()
+                    .find(|row| row.university_id() == id)
                     .map(std::slice::from_ref)
             }
         }
@@ -107,26 +155,26 @@ fn parse_top(value: &str) -> Option<usize> {
 }
 
 #[cfg(any(test, target_arch = "wasm32"))]
-struct LocalizedRanking<'a> {
-    rows: &'a [model::RankedUniversity],
+struct LocalizedRanking<'a, R> {
+    rows: &'a [R],
     language: Language,
 }
 
 #[cfg(any(test, target_arch = "wasm32"))]
-impl serde::Serialize for LocalizedRanking<'_> {
+impl<R: HasRankingIdentity + serde::Serialize> serde::Serialize for LocalizedRanking<'_, R> {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         #[derive(serde::Serialize)]
-        struct LocalizedRow<'a> {
+        struct LocalizedRow<'a, R: serde::Serialize> {
             #[serde(flatten)]
-            row: &'a model::RankedUniversity,
+            row: &'a R,
             display_name: &'a str,
         }
 
         serializer.collect_seq(self.rows.iter().map(|row| LocalizedRow {
             row,
             display_name: match self.language {
-                Language::English => &row.name.en,
-                Language::Japanese => &row.name.ja,
+                Language::English => &row.name().en,
+                Language::Japanese => &row.name().ja,
             },
         }))
     }
@@ -138,11 +186,25 @@ mod cloudflare {
 
     use worker::{event, Context, Env, Error, Method, Request, Response, Result};
 
-    use super::{chart, model::Dataset, parse_ranking_query, Language, LocalizedRanking};
+    use super::{
+        chart,
+        model::{AreaDataset, CampusCountDataset, Dataset, PrecipitationDataset},
+        parse_ranking_query, Language, LocalizedRanking,
+    };
 
     const RAW_DATA: &str = include_str!("../national-universities.json");
+    const PRECIPITATION_DATA: &str = include_str!("../precipitation-2026.json");
+    const AREA_DATA: &str = include_str!("../land-area-2026.json");
     static DATASET: LazyLock<std::result::Result<Dataset, serde_json::Error>> =
         LazyLock::new(|| Dataset::from_json(RAW_DATA));
+    static PRECIPITATION_DATASET: LazyLock<
+        std::result::Result<PrecipitationDataset, serde_json::Error>,
+    > = LazyLock::new(|| PrecipitationDataset::from_json(RAW_DATA, PRECIPITATION_DATA));
+    static CAMPUS_COUNT_DATASET: LazyLock<
+        std::result::Result<CampusCountDataset, serde_json::Error>,
+    > = LazyLock::new(|| CampusCountDataset::from_json(RAW_DATA));
+    static AREA_DATASET: LazyLock<std::result::Result<AreaDataset, serde_json::Error>> =
+        LazyLock::new(|| AreaDataset::from_json(RAW_DATA, AREA_DATA));
     #[derive(serde::Deserialize)]
     struct RawDataset<'a> {
         #[serde(borrow)]
@@ -218,12 +280,19 @@ mod cloudflare {
                     .fixed(raw_data.as_bytes().to_vec()))
             }
             ("/stats", Method::Get) => Response::from_json(dataset()?.stats()),
+            ("/precipitation/stats", Method::Get) => {
+                Response::from_json(precipitation_dataset()?.stats())
+            }
+            ("/campus-count/stats", Method::Get) => {
+                Response::from_json(campus_count_dataset()?.stats())
+            }
+            ("/area/stats", Method::Get) => Response::from_json(area_dataset()?.stats()),
             (path @ ("/t-score" | "/image/t-score"), Method::Get) => {
                 let query = match parse_ranking_query(url.query_pairs()) {
                     Ok(query) => query,
                     Err(message) => return error_response(400, message),
                 };
-                let Some(ranking) = query.selection.rows(dataset()?) else {
+                let Some(ranking) = query.selection.rows(dataset()?.ranking(None)) else {
                     return error_response(404, "University not found");
                 };
                 if path == "/t-score" {
@@ -248,9 +317,115 @@ mod cloudflare {
                         .fixed(png))
                 }
             }
+            (path @ ("/precipitation" | "/image/precipitation"), Method::Get) => {
+                let query = match parse_ranking_query(url.query_pairs()) {
+                    Ok(query) => query,
+                    Err(message) => return error_response(400, message),
+                };
+                let Some(ranking) = query.selection.rows(precipitation_dataset()?.ranking(None))
+                else {
+                    return error_response(404, "University not found");
+                };
+                if path == "/precipitation" {
+                    match query.language {
+                        Some(language) => Response::from_json(&LocalizedRanking {
+                            rows: ranking,
+                            language,
+                        }),
+                        None => Response::from_json(&ranking),
+                    }
+                } else {
+                    let language = query.language.unwrap_or(Language::Japanese);
+                    let content_language = match language {
+                        Language::English => "en-US",
+                        Language::Japanese => "ja-JP",
+                    };
+                    let png = chart::render_precipitation(ranking, language)
+                        .map_err(|error| Error::RustError(error.to_string()))?;
+                    Ok(Response::builder()
+                        .with_header("Content-Type", "image/png")?
+                        .with_header("Content-Language", content_language)?
+                        .fixed(png))
+                }
+            }
+            (path @ ("/campus-count" | "/image/campus-count"), Method::Get) => {
+                let query = match parse_ranking_query(url.query_pairs()) {
+                    Ok(query) => query,
+                    Err(message) => return error_response(400, message),
+                };
+                let Some(ranking) = query.selection.rows(campus_count_dataset()?.ranking(None))
+                else {
+                    return error_response(404, "University not found");
+                };
+                if path == "/campus-count" {
+                    match query.language {
+                        Some(language) => Response::from_json(&LocalizedRanking {
+                            rows: ranking,
+                            language,
+                        }),
+                        None => Response::from_json(&ranking),
+                    }
+                } else {
+                    let language = query.language.unwrap_or(Language::Japanese);
+                    let content_language = match language {
+                        Language::English => "en-US",
+                        Language::Japanese => "ja-JP",
+                    };
+                    let png = chart::render_campus_count(ranking, language)
+                        .map_err(|error| Error::RustError(error.to_string()))?;
+                    Ok(Response::builder()
+                        .with_header("Content-Type", "image/png")?
+                        .with_header("Content-Language", content_language)?
+                        .fixed(png))
+                }
+            }
+            (path @ ("/area" | "/image/area"), Method::Get) => {
+                let query = match parse_ranking_query(url.query_pairs()) {
+                    Ok(query) => query,
+                    Err(message) => return error_response(400, message),
+                };
+                let Some(ranking) = query.selection.rows(area_dataset()?.ranking(None)) else {
+                    return error_response(404, "University not found");
+                };
+                if path == "/area" {
+                    match query.language {
+                        Some(language) => Response::from_json(&LocalizedRanking {
+                            rows: ranking,
+                            language,
+                        }),
+                        None => Response::from_json(&ranking),
+                    }
+                } else {
+                    let language = query.language.unwrap_or(Language::Japanese);
+                    let content_language = match language {
+                        Language::English => "en-US",
+                        Language::Japanese => "ja-JP",
+                    };
+                    let png = chart::render_area(ranking, language)
+                        .map_err(|error| Error::RustError(error.to_string()))?;
+                    Ok(Response::builder()
+                        .with_header("Content-Type", "image/png")?
+                        .with_header("Content-Language", content_language)?
+                        .fixed(png))
+                }
+            }
             (
-                "/" | "/scalar" | "/openapi.json" | "/raw_data.json" | "/stats" | "/t-score"
-                | "/image/t-score",
+                "/"
+                | "/scalar"
+                | "/openapi.json"
+                | "/raw_data.json"
+                | "/stats"
+                | "/t-score"
+                | "/image/t-score"
+                | "/precipitation"
+                | "/image/precipitation"
+                | "/precipitation/stats"
+                | "/campus-count"
+                | "/image/campus-count"
+                | "/campus-count/stats"
+                | "/area"
+                | "/image/area"
+                | "/area/stats",
                 _,
             ) => error_response(405, "Method not allowed"),
             _ => error_response(404, "Not found"),
@@ -259,6 +434,24 @@ mod cloudflare {
 
     fn dataset() -> Result<&'static Dataset> {
         DATASET
+            .as_ref()
+            .map_err(|error| Error::RustError(error.to_string()))
+    }
+
+    fn precipitation_dataset() -> Result<&'static PrecipitationDataset> {
+        PRECIPITATION_DATASET
+            .as_ref()
+            .map_err(|error| Error::RustError(error.to_string()))
+    }
+
+    fn campus_count_dataset() -> Result<&'static CampusCountDataset> {
+        CAMPUS_COUNT_DATASET
+            .as_ref()
+            .map_err(|error| Error::RustError(error.to_string()))
+    }
+
+    fn area_dataset() -> Result<&'static AreaDataset> {
+        AREA_DATASET
             .as_ref()
             .map_err(|error| Error::RustError(error.to_string()))
     }
@@ -352,7 +545,7 @@ mod tests {
     fn university_selection_borrows_the_original_nationwide_record() {
         let dataset = Dataset::from_json(RAW_DATA).unwrap();
         let query = parse_ranking_query([("university", SCIENCE_TOKYO)]).unwrap();
-        let selected = query.selection.rows(&dataset).unwrap();
+        let selected = query.selection.rows(dataset.ranking(None)).unwrap();
         assert_eq!(selected.len(), 1);
         let row = &selected[0];
         assert_eq!(row.university_id, SCIENCE_TOKYO);
@@ -361,7 +554,7 @@ mod tests {
 
         for id in ["", "institute-of-science-tokyo", "Science-Tokyo"] {
             let query = parse_ranking_query([("university", id)]).unwrap();
-            assert!(query.selection.rows(&dataset).is_none());
+            assert!(query.selection.rows(dataset.ranking(None)).is_none());
         }
     }
 
@@ -369,7 +562,7 @@ mod tests {
     fn localized_ranking_adds_only_the_selected_display_name() {
         let dataset = Dataset::from_json(RAW_DATA).unwrap();
         let selection = RankingSelection::University(SCIENCE_TOKYO);
-        let rows = selection.rows(&dataset).unwrap();
+        let rows = selection.rows(dataset.ranking(None)).unwrap();
         let default = serde_json::to_value(rows).unwrap();
         for (language, name) in [
             (Language::English, "Science Tokyo"),
@@ -383,6 +576,55 @@ mod tests {
                 .unwrap();
             assert_eq!(display_name, name);
             assert_eq!(localized, default);
+        }
+    }
+
+    #[test]
+    fn bundled_precipitation_dataset_matches_and_renders_charts() {
+        let precip_raw = include_str!("../precipitation-2026.json");
+        let dataset = super::model::PrecipitationDataset::from_json(RAW_DATA, precip_raw).unwrap();
+        assert_eq!(dataset.ranking(None).len(), 85);
+        assert_eq!(dataset.stats().year, 2026);
+        assert_eq!(
+            dataset.ranking(None)[0].university_id,
+            "university-of-miyazaki"
+        );
+        for language in [Language::Japanese, Language::English] {
+            let png =
+                super::chart::render_precipitation(dataset.ranking(Some(5)), language).unwrap();
+            assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
+        }
+    }
+
+    #[test]
+    fn bundled_campus_count_dataset_matches_and_renders_charts() {
+        let dataset = super::model::CampusCountDataset::from_json(RAW_DATA).unwrap();
+        assert_eq!(dataset.ranking(None).len(), 85);
+        assert_eq!(dataset.stats().campus_count, 205);
+        assert_eq!(
+            dataset.ranking(None)[0].university_id,
+            "the-university-of-tokyo"
+        );
+        for language in [Language::Japanese, Language::English] {
+            let png =
+                super::chart::render_campus_count(dataset.ranking(Some(5)), language).unwrap();
+            assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
+        }
+    }
+
+    #[test]
+    fn bundled_area_dataset_matches_and_renders_charts() {
+        let area_raw = include_str!("../land-area-2026.json");
+        let dataset = super::model::AreaDataset::from_json(RAW_DATA, area_raw).unwrap();
+        assert_eq!(dataset.ranking(None).len(), 85);
+        assert_eq!(dataset.stats().year, 2026);
+        assert_eq!(
+            dataset.ranking(None)[0].university_id,
+            "hokkaido-university"
+        );
+        for language in [Language::Japanese, Language::English] {
+            let png = super::chart::render_area(dataset.ranking(Some(5)), language).unwrap();
+            assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
         }
     }
 }
