@@ -129,7 +129,7 @@
       "get": {
         "operationId": "getCampusCountRanking",
         "summary": "キャンパス数偏差値ランキング (JSON)",
-        "description": "指定なしで全校。university で1校を選んでも全国順位と偏差値は変わりません。",
+        "description": "サテライトキャンパスを含めた合計キャンパス数でランキングします。base_campus_count（既存収録分）と satellite_campus_count（サテライト追加分）の内訳も含みます。指定なしで全校。",
         "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
         "responses": {
           "200": { "description": "順位順の配列。個別指定時も配列です。", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/CampusCountRankingEntry" } } } } },
@@ -158,11 +158,13 @@
         "responses": {
           "200": { "description": "収録校・拠点数、キャンパス数の統計と最多・最少の記録", "content": { "application/json": { "schema": {
             "type": "object",
-            "required": ["schema_version", "university_count", "campus_count", "headquarters_count", "mean_campus_count", "population_stddev_campuses", "highest", "lowest"],
+            "required": ["schema_version", "university_count", "campus_count", "base_campus_count", "satellite_campus_count", "headquarters_count", "mean_campus_count", "population_stddev_campuses", "highest", "lowest"],
             "properties": {
               "schema_version": { "type": "string" },
               "university_count": { "type": "integer" },
               "campus_count": { "type": "integer" },
+              "base_campus_count": { "type": "integer" },
+              "satellite_campus_count": { "type": "integer" },
               "headquarters_count": { "type": "integer" },
               "mean_campus_count": { "type": "number" },
               "population_stddev_campuses": { "type": "number" },
@@ -332,7 +334,7 @@
       },
       "CampusCountRankingEntry": {
         "type": "object",
-        "required": ["rank", "university_id", "name", "headquarters_campus_id", "location", "coordinates", "campus_count", "t_score"],
+        "required": ["rank", "university_id", "name", "headquarters_campus_id", "location", "coordinates", "campus_count", "base_campus_count", "satellite_campus_count", "t_score"],
         "properties": {
           "rank": { "type": "integer" },
           "university_id": { "type": "string" },
@@ -341,6 +343,8 @@
           "location": { "type": "object", "required": ["prefecture", "city", "address"], "properties": { "prefecture": { "type": "string" }, "city": { "type": "string" }, "address": { "type": "string" } } },
           "coordinates": { "type": "object", "required": ["latitude", "longitude"], "properties": { "latitude": { "type": "number" }, "longitude": { "type": "number" } } },
           "campus_count": { "type": "integer" },
+          "base_campus_count": { "type": "integer" },
+          "satellite_campus_count": { "type": "integer" },
           "t_score": { "type": "number" },
           "display_name": { "type": "string", "description": "language を明示した場合のみ返します。ja_JP なら name.ja、en_US なら name.en と同じ値です。" }
         }

@@ -29,9 +29,9 @@ which loads [the OpenAPI document](https://nat.univ.nikomaru.dev/openapi.json).
 | `GET /precipitation` | `application/json` | 2026 annual precipitation ranking (supports `top`, `university`, `language`) |
 | `GET /image/precipitation` | `image/png` | Bar chart of the 2026 annual precipitation ranking (supports `top`, `university`, `language`) |
 | `GET /precipitation/stats` | `application/json` | Dataset counts and 2026 annual precipitation statistics |
-| `GET /campus-count` | `application/json` | Campus count ranking (supports `top`, `university`, `language`) |
-| `GET /image/campus-count` | `image/png` | Bar chart of the campus count ranking (supports `top`, `university`, `language`) |
-| `GET /campus-count/stats` | `application/json` | Dataset counts and campus count statistics |
+| `GET /campus-count` | `application/json` | Campus count ranking including domestic satellite campuses (supports `top`, `university`, `language`) |
+| `GET /image/campus-count` | `image/png` | Bar chart of the campus count ranking including domestic satellite campuses (supports `top`, `university`, `language`) |
+| `GET /campus-count/stats` | `application/json` | Dataset counts and campus count statistics including base/satellite breakdown |
 | `GET /area` | `application/json` | Total land area ranking (supports `top`, `university`, `language`) |
 | `GET /image/area` | `image/png` | Bar chart of the total land area ranking (supports `top`, `university`, `language`) |
 | `GET /area/stats` | `application/json` | Dataset counts and total land area statistics |
