@@ -262,17 +262,9 @@ fn render_rows(
             row.t_score
         );
         if labels.integer_value {
-            let _ = write!(
-                image.pen(value_x, y + ROW_TEXT, 1, INK),
-                "{:.0}",
-                row.value
-            );
+            let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.0}", row.value);
         } else {
-            let _ = write!(
-                image.pen(value_x, y + ROW_TEXT, 1, INK),
-                "{:.1}",
-                row.value
-            );
+            let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.1}", row.value);
         }
     }
     image.rect(plot_x, last_y, PLOT_WIDTH + 1, 1, RULE);

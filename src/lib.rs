@@ -307,9 +307,7 @@ mod cloudflare {
                     Ok(query) => query,
                     Err(message) => return error_response(400, message),
                 };
-                let Some(ranking) = query
-                    .selection
-                    .rows(precipitation_dataset()?.ranking(None))
+                let Some(ranking) = query.selection.rows(precipitation_dataset()?.ranking(None))
                 else {
                     return error_response(404, "University not found");
                 };
@@ -340,9 +338,7 @@ mod cloudflare {
                     Ok(query) => query,
                     Err(message) => return error_response(400, message),
                 };
-                let Some(ranking) = query
-                    .selection
-                    .rows(campus_count_dataset()?.ranking(None))
+                let Some(ranking) = query.selection.rows(campus_count_dataset()?.ranking(None))
                 else {
                     return error_response(404, "University not found");
                 };
@@ -369,9 +365,18 @@ mod cloudflare {
                 }
             }
             (
-                "/" | "/scalar" | "/openapi.json" | "/raw_data.json" | "/stats" | "/t-score"
-                | "/image/t-score" | "/precipitation" | "/image/precipitation"
-                | "/precipitation/stats" | "/campus-count" | "/image/campus-count"
+                "/"
+                | "/scalar"
+                | "/openapi.json"
+                | "/raw_data.json"
+                | "/stats"
+                | "/t-score"
+                | "/image/t-score"
+                | "/precipitation"
+                | "/image/precipitation"
+                | "/precipitation/stats"
+                | "/campus-count"
+                | "/image/campus-count"
                 | "/campus-count/stats",
                 _,
             ) => error_response(405, "Method not allowed"),
@@ -523,14 +528,16 @@ mod tests {
     #[test]
     fn bundled_precipitation_dataset_matches_and_renders_charts() {
         let precip_raw = include_str!("../precipitation-2026.json");
-        let dataset =
-            super::model::PrecipitationDataset::from_json(RAW_DATA, precip_raw).unwrap();
+        let dataset = super::model::PrecipitationDataset::from_json(RAW_DATA, precip_raw).unwrap();
         assert_eq!(dataset.ranking(None).len(), 85);
         assert_eq!(dataset.stats().year, 2026);
-        assert_eq!(dataset.ranking(None)[0].university_id, "university-of-miyazaki");
+        assert_eq!(
+            dataset.ranking(None)[0].university_id,
+            "university-of-miyazaki"
+        );
         for language in [Language::Japanese, Language::English] {
-            let png = super::chart::render_precipitation(dataset.ranking(Some(5)), language)
-                .unwrap();
+            let png =
+                super::chart::render_precipitation(dataset.ranking(Some(5)), language).unwrap();
             assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
         }
     }
@@ -540,10 +547,13 @@ mod tests {
         let dataset = super::model::CampusCountDataset::from_json(RAW_DATA).unwrap();
         assert_eq!(dataset.ranking(None).len(), 85);
         assert_eq!(dataset.stats().campus_count, 205);
-        assert_eq!(dataset.ranking(None)[0].university_id, "the-university-of-tokyo");
+        assert_eq!(
+            dataset.ranking(None)[0].university_id,
+            "the-university-of-tokyo"
+        );
         for language in [Language::Japanese, Language::English] {
-            let png = super::chart::render_campus_count(dataset.ranking(Some(5)), language)
-                .unwrap();
+            let png =
+                super::chart::render_campus_count(dataset.ranking(Some(5)), language).unwrap();
             assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
         }
     }

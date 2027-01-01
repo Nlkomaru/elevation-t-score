@@ -332,7 +332,10 @@ fn mean_and_population_stddev(values: &[f64], label: &str) -> Result<(f64, f64),
 }
 
 impl PrecipitationDataset {
-    pub fn from_json(base_json: &'static str, precipitation_json: &'static str) -> Result<Self, Error> {
+    pub fn from_json(
+        base_json: &'static str,
+        precipitation_json: &'static str,
+    ) -> Result<Self, Error> {
         let source: SourceDataset<'_> = serde_json::from_str(base_json)?;
         let precip: SourcePrecipitationDataset = serde_json::from_str(precipitation_json)?;
         let university_count = source.universities.len();
@@ -377,9 +380,7 @@ impl PrecipitationDataset {
             if record.headquarters_campus_id != base.headquarters_campus_id {
                 return Err(Error::custom(format!(
                     "headquarters campus mismatch for university {}: expected {}, got {}",
-                    base.university_id,
-                    base.headquarters_campus_id,
-                    record.headquarters_campus_id
+                    base.university_id, base.headquarters_campus_id, record.headquarters_campus_id
                 )));
             }
             ranked.push(PrecipitationRankedUniversity {
@@ -406,7 +407,10 @@ impl PrecipitationDataset {
                 .then_with(|| a.university_id.cmp(&b.university_id))
         });
 
-        let values: Vec<f64> = ranked.iter().map(|record| record.precipitation_mm).collect();
+        let values: Vec<f64> = ranked
+            .iter()
+            .map(|record| record.precipitation_mm)
+            .collect();
         let (mean_precipitation_mm, population_stddev_mm) =
             mean_and_population_stddev(&values, "precipitation")?;
 
