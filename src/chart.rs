@@ -5,8 +5,8 @@ use font8x8::{UnicodeFonts, BASIC_FONTS};
 
 use crate::{
     model::{
-        AreaRankedUniversity, CampusCountRankedUniversity, PrecipitationRankedUniversity,
-        RankedUniversity,
+        AreaRankedUniversity, CampusCountRankedUniversity, CoastlineDistanceRankedUniversity,
+        PrecipitationRankedUniversity, RankedUniversity,
     },
     Language,
 };
@@ -50,6 +50,9 @@ const JAPANESE_CAMPUS_VALUE: &str = "キャンパス数";
 const JAPANESE_AREA_TITLE: &str = "大学の総面積ランキング";
 const JAPANESE_AREA_SUBTITLE: &str = "保有土地総面積の偏差値（平均50、標準偏差10）";
 const JAPANESE_AREA_VALUE: &str = "面積 (km2)";
+const JAPANESE_COAST_TITLE: &str = "大学の海岸線距離ランキング";
+const JAPANESE_COAST_SUBTITLE: &str = "海岸線からの距離の偏差値（平均50、標準偏差10）";
+const JAPANESE_COAST_VALUE: &str = "距離 (km)";
 
 enum ValueFormat {
     Integer,
@@ -104,6 +107,16 @@ const AREA_LABELS: ChartLabels = ChartLabels {
     title_en: "University total land area rankings",
     subtitle_en: "Total land area T-score | Mean 50, SD 10",
     value_en: "AREA(KM2)",
+    value_format: ValueFormat::TwoDecimals,
+};
+
+const COASTLINE_LABELS: ChartLabels = ChartLabels {
+    title_ja: JAPANESE_COAST_TITLE,
+    subtitle_ja: JAPANESE_COAST_SUBTITLE,
+    value_ja: JAPANESE_COAST_VALUE,
+    title_en: "University coastline distance rankings",
+    subtitle_en: "Coastline distance T-score | Mean 50, SD 10",
+    value_en: "DIST (KM)",
     value_format: ValueFormat::TwoDecimals,
 };
 
@@ -202,6 +215,23 @@ pub(crate) fn render_area(
         })
         .collect();
     render_rows(&chart_rows, language, &AREA_LABELS)
+}
+
+pub(crate) fn render_coastline_distance(
+    rows: &[CoastlineDistanceRankedUniversity],
+    language: Language,
+) -> Result<Vec<u8>, png::EncodingError> {
+    let chart_rows: Vec<ChartRow<'_>> = rows
+        .iter()
+        .map(|row| ChartRow {
+            rank: row.rank,
+            name_ja: &row.name.ja,
+            name_en: &row.name.en,
+            t_score: row.t_score,
+            value: row.coastline_distance_km,
+        })
+        .collect();
+    render_rows(&chart_rows, language, &COASTLINE_LABELS)
 }
 
 fn render_rows(

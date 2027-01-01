@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "国立大学 標高・降水量・キャンパス数・総面積偏差値 API",
+    "title": "国立大学 標高・降水量・キャンパス数・総面積・海岸線距離偏差値 API",
     "version": "1.0.0",
-    "description": "日本の国立大学の所在地・座標・標高、2026年の年間降水量、キャンパス数、保有土地総面積を配信します。偏差値は各大学のデータを使い、全国の平均を50、標準偏差を10として計算します。"
+    "description": "日本の国立大学の所在地・座標・標高、2026年の年間降水量、キャンパス数、保有土地総面積、海岸線からの距離を配信します。偏差値は各大学のデータを使い、全国の平均を50、標準偏差を10として計算します。"
   },
   "servers": [{ "url": "/" }],
   "paths": {
@@ -221,6 +221,54 @@
           } } } }
         }
       }
+    },
+    "/coastline-distance": {
+      "get": {
+        "operationId": "getCoastlineDistanceRanking",
+        "summary": "海岸線からの距離偏差値ランキング (JSON)",
+        "description": "指定なしで全校。海岸線から遠い順（内陸順）に並びます。university で1校を選んでも全国順位と偏差値は変わりません。出典: Natural Earth 10m Coastline (Public Domain)。",
+        "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
+        "responses": {
+          "200": { "description": "順位順の配列。個別指定時も配列です。", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/CoastlineDistanceRankingEntry" } } } } },
+          "400": { "$ref": "#/components/responses/InvalidQuery" },
+          "404": { "$ref": "#/components/responses/UnknownUniversity" }
+        }
+      }
+    },
+    "/image/coastline-distance": {
+      "get": {
+        "operationId": "getCoastlineDistanceRankingImage",
+        "summary": "海岸線からの距離偏差値のグラフ (PNG)",
+        "description": "順位、大学名、偏差値、海岸線からの距離 (km) を表示します。既定は日本語で、language=en_US を指定すると英語で表示します。",
+        "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
+        "responses": {
+          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
+          "400": { "$ref": "#/components/responses/InvalidQuery" },
+          "404": { "$ref": "#/components/responses/UnknownUniversity" }
+        }
+      }
+    },
+    "/coastline-distance/stats": {
+      "get": {
+        "operationId": "getCoastlineDistanceStatistics",
+        "summary": "収録数・海岸線からの距離の統計",
+        "responses": {
+          "200": { "description": "収録校・拠点数、海岸線からの距離の統計と最遠・最近の記録", "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["schema_version", "university_count", "campus_count", "headquarters_count", "mean_coastline_distance_km", "population_stddev_km", "farthest", "closest"],
+            "properties": {
+              "schema_version": { "type": "string" },
+              "university_count": { "type": "integer" },
+              "campus_count": { "type": "integer" },
+              "headquarters_count": { "type": "integer" },
+              "mean_coastline_distance_km": { "type": "number" },
+              "population_stddev_km": { "type": "number" },
+              "farthest": { "$ref": "#/components/schemas/CoastlineDistanceRankingEntry" },
+              "closest": { "$ref": "#/components/schemas/CoastlineDistanceRankingEntry" }
+            }
+          } } } }
+        }
+      }
     }
   },
   "components": {
@@ -309,6 +357,21 @@
           "coordinates": { "type": "object", "required": ["latitude", "longitude"], "properties": { "latitude": { "type": "number" }, "longitude": { "type": "number" } } },
           "area_m2": { "type": "integer" },
           "data_year": { "type": "integer" },
+          "t_score": { "type": "number" },
+          "display_name": { "type": "string", "description": "language を明示した場合のみ返します。ja_JP なら name.ja、en_US なら name.en と同じ値です。" }
+        }
+      },
+      "CoastlineDistanceRankingEntry": {
+        "type": "object",
+        "required": ["rank", "university_id", "name", "headquarters_campus_id", "location", "coordinates", "coastline_distance_km", "t_score"],
+        "properties": {
+          "rank": { "type": "integer" },
+          "university_id": { "type": "string" },
+          "name": { "type": "object", "required": ["ja", "en"], "properties": { "ja": { "type": "string" }, "en": { "type": "string" } } },
+          "headquarters_campus_id": { "type": "string" },
+          "location": { "type": "object", "required": ["prefecture", "city", "address"], "properties": { "prefecture": { "type": "string" }, "city": { "type": "string" }, "address": { "type": "string" } } },
+          "coordinates": { "type": "object", "required": ["latitude", "longitude"], "properties": { "latitude": { "type": "number" }, "longitude": { "type": "number" } } },
+          "coastline_distance_km": { "type": "number" },
           "t_score": { "type": "number" },
           "display_name": { "type": "string", "description": "language を明示した場合のみ返します。ja_JP なら name.ja、en_US なら name.en と同じ値です。" }
         }

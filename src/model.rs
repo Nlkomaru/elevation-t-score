@@ -26,6 +26,23 @@ pub struct AreaDataset {
     stats: AreaStats,
 }
 
+pub struct CoastlineDistanceDataset {
+    ranked: Vec<CoastlineDistanceRankedUniversity>,
+    stats: CoastlineDistanceStats,
+}
+
+#[derive(Clone, Serialize)]
+pub struct CoastlineDistanceRankedUniversity {
+    pub rank: usize,
+    pub university_id: String,
+    pub name: Name,
+    pub headquarters_campus_id: String,
+    pub location: Location,
+    pub coordinates: Coordinates,
+    pub coastline_distance_km: f64,
+    pub t_score: f64,
+}
+
 #[derive(Clone, Serialize)]
 pub struct AreaRankedUniversity {
     pub rank: usize,
@@ -142,6 +159,31 @@ pub struct AreaStats {
     pub population_stddev_m2: f64,
     pub highest: AreaRankedUniversity,
     pub lowest: AreaRankedUniversity,
+}
+
+#[derive(Serialize)]
+pub struct CoastlineDistanceStats {
+    pub schema_version: String,
+    pub university_count: usize,
+    pub campus_count: usize,
+    pub headquarters_count: usize,
+    pub mean_coastline_distance_km: f64,
+    pub population_stddev_km: f64,
+    pub farthest: CoastlineDistanceRankedUniversity,
+    pub closest: CoastlineDistanceRankedUniversity,
+}
+
+#[derive(Deserialize)]
+struct SourceCoastlineDistanceDataset {
+    schema_version: String,
+    universities: Vec<SourceCoastlineDistanceRecord>,
+}
+
+#[derive(Deserialize)]
+struct SourceCoastlineDistanceRecord {
+    university_id: String,
+    headquarters_campus_id: String,
+    coastline_distance_km: f64,
 }
 
 #[derive(Deserialize)]
@@ -683,6 +725,127 @@ impl AreaDataset {
     }
 }
 
+impl CoastlineDistanceDataset {
+    pub fn from_json(base_json: &'static str, distance_json: &'static str) -> Result<Self, Error> {
+        let source: SourceDataset<'_> = serde_json::from_str(base_json)?;
+        let distance: SourceCoastlineDistanceDataset = serde_json::from_str(distance_json)?;
+        let university_count = source.universities.len();
+        if university_count == 0 {
+            return Err(Error::custom("dataset contains no universities"));
+        }
+
+        let mut distance_by_id = HashMap::with_capacity(distance.universities.len());
+        for record in distance.universities {
+            if !record.coastline_distance_km.is_finite() || record.coastline_distance_km < 0.0 {
+                return Err(Error::custom(format!(
+                    "coastline distance of university {} must be finite and non-negative",
+                    record.university_id
+                )));
+            }
+            let university_id = record.university_id.clone();
+            if distance_by_id
+                .insert(university_id.clone(), record)
+                .is_some()
+            {
+                return Err(Error::custom(format!(
+                    "duplicate coastline distance university id {university_id}"
+                )));
+            }
+        }
+
+        let mut ids = HashSet::with_capacity(university_count);
+        let mut ranked = Vec::with_capacity(university_count);
+        let mut campus_count = 0;
+        for university in source.universities {
+            if !ids.insert(university.id.clone()) {
+                return Err(Error::custom(format!(
+                    "duplicate university id {}",
+                    university.id
+                )));
+            }
+            campus_count += university.campuses.len();
+            let base = university.into_ranked()?;
+            let record = distance_by_id.remove(&base.university_id).ok_or_else(|| {
+                Error::custom(format!(
+                    "missing coastline distance record for university {}",
+                    base.university_id
+                ))
+            })?;
+            if record.headquarters_campus_id != base.headquarters_campus_id {
+                return Err(Error::custom(format!(
+                    "headquarters campus mismatch for university {}: expected {}, got {}",
+                    base.university_id, base.headquarters_campus_id, record.headquarters_campus_id
+                )));
+            }
+            ranked.push(CoastlineDistanceRankedUniversity {
+                rank: 0,
+                university_id: base.university_id,
+                name: base.name,
+                headquarters_campus_id: base.headquarters_campus_id,
+                location: base.location,
+                coordinates: base.coordinates,
+                coastline_distance_km: record.coastline_distance_km,
+                t_score: 50.0,
+            });
+        }
+        if !distance_by_id.is_empty() {
+            return Err(Error::custom(
+                "coastline distance dataset contains unknown university ids",
+            ));
+        }
+
+        ranked.sort_unstable_by(|a, b| {
+            b.coastline_distance_km
+                .partial_cmp(&a.coastline_distance_km)
+                .expect("headquarters coastline distances are finite")
+                .then_with(|| a.university_id.cmp(&b.university_id))
+        });
+
+        let values: Vec<f64> = ranked
+            .iter()
+            .map(|record| record.coastline_distance_km)
+            .collect();
+        let (mean_coastline_distance_km, population_stddev_km) =
+            mean_and_population_stddev(&values, "coastline distance")?;
+
+        for (index, record) in ranked.iter_mut().enumerate() {
+            record.rank = index + 1;
+            if population_stddev_km != 0.0 {
+                record.t_score = 50.0
+                    + 10.0
+                        * ((record.coastline_distance_km - mean_coastline_distance_km)
+                            / population_stddev_km);
+                if !record.t_score.is_finite() {
+                    return Err(Error::custom(format!(
+                        "coastline distance T-score of university {} must be finite",
+                        record.university_id
+                    )));
+                }
+            }
+        }
+
+        let stats = CoastlineDistanceStats {
+            schema_version: distance.schema_version,
+            university_count,
+            campus_count,
+            headquarters_count: university_count,
+            mean_coastline_distance_km,
+            population_stddev_km,
+            farthest: ranked[0].clone(),
+            closest: ranked[university_count - 1].clone(),
+        };
+        Ok(Self { ranked, stats })
+    }
+
+    pub fn ranking(&self, top: Option<usize>) -> &[CoastlineDistanceRankedUniversity] {
+        &self.ranked[..top.unwrap_or(self.ranked.len()).min(self.ranked.len())]
+    }
+
+    pub fn stats(&self) -> &CoastlineDistanceStats {
+        &self.stats
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -879,5 +1042,33 @@ mod tests {
         assert_eq!(dataset.stats().year, 2026);
         assert_eq!(dataset.stats().highest.university_id, "z");
         assert_eq!(dataset.stats().lowest.university_id, "b");
+    }
+
+    #[test]
+    fn coastline_distance_ranks_descending_with_id_tiebreaks_and_stats() {
+        let distance = r#"{
+            "schema_version": "1.0.0",
+            "universities": [
+                {"university_id": "b", "headquarters_campus_id": "main", "coastline_distance_km": 10.0},
+                {"university_id": "z", "headquarters_campus_id": "hq", "coastline_distance_km": 40.0},
+                {"university_id": "a", "headquarters_campus_id": "main", "coastline_distance_km": 10.0}
+            ]
+        }"#;
+        let dataset = CoastlineDistanceDataset::from_json(DATA, distance).unwrap();
+        let ranked = dataset.ranking(None);
+        assert_eq!(
+            ranked
+                .iter()
+                .map(|record| (
+                    record.rank,
+                    record.university_id.as_str(),
+                    record.coastline_distance_km
+                ))
+                .collect::<Vec<_>>(),
+            [(1, "z", 40.0), (2, "a", 10.0), (3, "b", 10.0)]
+        );
+        assert_eq!(ranked[1].t_score, ranked[2].t_score);
+        assert_eq!(dataset.stats().farthest.university_id, "z");
+        assert_eq!(dataset.stats().closest.university_id, "b");
     }
 }
