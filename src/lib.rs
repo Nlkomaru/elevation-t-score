@@ -210,6 +210,7 @@ mod cloudflare {
     const PRECIPITATION_DATA: &str = include_str!("../precipitation-2026.json");
     const AREA_DATA: &str = include_str!("../land-area-2026.json");
     const COASTLINE_DATA: &str = include_str!("../coastline-distance.json");
+    const SATELLITE_DATA: &str = include_str!("../satellite-campuses.json");
     static DATASET: LazyLock<std::result::Result<Dataset, serde_json::Error>> =
         LazyLock::new(|| Dataset::from_json(RAW_DATA));
     static PRECIPITATION_DATASET: LazyLock<
@@ -217,7 +218,7 @@ mod cloudflare {
     > = LazyLock::new(|| PrecipitationDataset::from_json(RAW_DATA, PRECIPITATION_DATA));
     static CAMPUS_COUNT_DATASET: LazyLock<
         std::result::Result<CampusCountDataset, serde_json::Error>,
-    > = LazyLock::new(|| CampusCountDataset::from_json(RAW_DATA));
+    > = LazyLock::new(|| CampusCountDataset::from_json(RAW_DATA, SATELLITE_DATA));
     static AREA_DATASET: LazyLock<std::result::Result<AreaDataset, serde_json::Error>> =
         LazyLock::new(|| AreaDataset::from_json(RAW_DATA, AREA_DATA));
     static COASTLINE_DATASET: LazyLock<
@@ -658,13 +659,13 @@ mod tests {
 
     #[test]
     fn bundled_campus_count_dataset_matches_and_renders_charts() {
-        let dataset = super::model::CampusCountDataset::from_json(RAW_DATA).unwrap();
+        let sat_raw = include_str!("../satellite-campuses.json");
+        let dataset = super::model::CampusCountDataset::from_json(RAW_DATA, sat_raw).unwrap();
         assert_eq!(dataset.ranking(None).len(), 85);
-        assert_eq!(dataset.stats().campus_count, 205);
-        assert_eq!(
-            dataset.ranking(None)[0].university_id,
-            "the-university-of-tokyo"
-        );
+        assert_eq!(dataset.stats().base_campus_count, 205);
+        assert_eq!(dataset.stats().satellite_campus_count, 123);
+        assert_eq!(dataset.stats().campus_count, 328);
+        assert_eq!(dataset.ranking(None)[0].university_id, "kochi-university");
         for language in [Language::Japanese, Language::English] {
             let png =
                 super::chart::render_campus_count(dataset.ranking(Some(5)), language).unwrap();

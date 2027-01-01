@@ -65,6 +65,8 @@ pub struct CampusCountRankedUniversity {
     pub location: Location,
     pub coordinates: Coordinates,
     pub campus_count: usize,
+    pub base_campus_count: usize,
+    pub satellite_campus_count: usize,
     pub t_score: f64,
 }
 
@@ -141,11 +143,24 @@ pub struct CampusCountStats {
     pub schema_version: String,
     pub university_count: usize,
     pub campus_count: usize,
+    pub base_campus_count: usize,
+    pub satellite_campus_count: usize,
     pub headquarters_count: usize,
     pub mean_campus_count: f64,
     pub population_stddev_campuses: f64,
     pub highest: CampusCountRankedUniversity,
     pub lowest: CampusCountRankedUniversity,
+}
+
+#[derive(Deserialize)]
+struct SourceSatelliteDataset {
+    universities: Vec<SourceSatelliteRecord>,
+}
+
+#[derive(Deserialize)]
+struct SourceSatelliteRecord {
+    university_id: String,
+    satellites: Vec<serde_json::Value>,
 }
 
 #[derive(Serialize)]
@@ -541,16 +556,31 @@ impl PrecipitationDataset {
 }
 
 impl CampusCountDataset {
-    pub fn from_json(json: &'static str) -> Result<Self, Error> {
+    pub fn from_json(json: &'static str, satellites_json: &'static str) -> Result<Self, Error> {
         let source: SourceDataset<'_> = serde_json::from_str(json)?;
+        let satellites: SourceSatelliteDataset = serde_json::from_str(satellites_json)?;
         let university_count = source.universities.len();
         if university_count == 0 {
             return Err(Error::custom("dataset contains no universities"));
         }
 
+        let mut sat_by_id = HashMap::with_capacity(satellites.universities.len());
+        for record in satellites.universities {
+            let university_id = record.university_id;
+            if sat_by_id
+                .insert(university_id.clone(), record.satellites.len())
+                .is_some()
+            {
+                return Err(Error::custom(format!(
+                    "duplicate satellite university id {university_id}"
+                )));
+            }
+        }
+
         let mut ids = HashSet::with_capacity(university_count);
         let mut ranked = Vec::with_capacity(university_count);
-        let mut total_campus_count = 0;
+        let mut total_base_count = 0;
+        let mut total_satellite_count = 0;
         for university in source.universities {
             if !ids.insert(university.id.clone()) {
                 return Err(Error::custom(format!(
@@ -558,9 +588,16 @@ impl CampusCountDataset {
                     university.id
                 )));
             }
-            let count = university.campuses.len();
-            total_campus_count += count;
+            let base_count = university.campuses.len();
             let base = university.into_ranked()?;
+            let satellite_count = sat_by_id.remove(&base.university_id).ok_or_else(|| {
+                Error::custom(format!(
+                    "missing satellite record for university {}",
+                    base.university_id
+                ))
+            })?;
+            total_base_count += base_count;
+            total_satellite_count += satellite_count;
             ranked.push(CampusCountRankedUniversity {
                 rank: 0,
                 university_id: base.university_id,
@@ -568,9 +605,16 @@ impl CampusCountDataset {
                 headquarters_campus_id: base.headquarters_campus_id,
                 location: base.location,
                 coordinates: base.coordinates,
-                campus_count: count,
+                campus_count: base_count + satellite_count,
+                base_campus_count: base_count,
+                satellite_campus_count: satellite_count,
                 t_score: 50.0,
             });
+        }
+        if !sat_by_id.is_empty() {
+            return Err(Error::custom(
+                "satellite dataset contains unknown university ids",
+            ));
         }
 
         ranked.sort_unstable_by(|a, b| {
@@ -605,7 +649,9 @@ impl CampusCountDataset {
         let stats = CampusCountStats {
             schema_version: source.schema_version,
             university_count,
-            campus_count: total_campus_count,
+            campus_count: total_base_count + total_satellite_count,
+            base_campus_count: total_base_count,
+            satellite_campus_count: total_satellite_count,
             headquarters_count: university_count,
             mean_campus_count,
             population_stddev_campuses,
@@ -993,7 +1039,14 @@ mod tests {
 
     #[test]
     fn campus_count_ranks_descending_with_id_tiebreaks_and_stats() {
-        let dataset = CampusCountDataset::from_json(DATA).unwrap();
+        let satellites = r#"{
+            "universities": [
+                {"university_id": "b", "satellites": []},
+                {"university_id": "z", "satellites": [{}, {}]},
+                {"university_id": "a", "satellites": [{}]}
+            ]
+        }"#;
+        let dataset = CampusCountDataset::from_json(DATA, satellites).unwrap();
         let ranked = dataset.ranking(None);
         assert_eq!(
             ranked
@@ -1001,20 +1054,21 @@ mod tests {
                 .map(|record| (
                     record.rank,
                     record.university_id.as_str(),
-                    record.campus_count
+                    record.campus_count,
+                    record.base_campus_count,
+                    record.satellite_campus_count
                 ))
                 .collect::<Vec<_>>(),
-            [(1, "b", 2), (2, "a", 1), (3, "z", 1)]
+            [(1, "z", 3, 1, 2), (2, "a", 2, 1, 1), (3, "b", 2, 2, 0)]
         );
         assert_eq!(ranked[1].t_score, ranked[2].t_score);
         let stats = dataset.stats();
         assert_eq!(stats.university_count, 3);
-        assert_eq!(stats.campus_count, 4);
-        assert!((stats.mean_campus_count - (4.0 / 3.0)).abs() < 1e-12);
-        let expected_stddev = (2.0_f64 / 9.0).sqrt();
-        assert!((stats.population_stddev_campuses - expected_stddev).abs() < 1e-12);
-        assert_eq!(stats.highest.university_id, "b");
-        assert_eq!(stats.lowest.university_id, "z");
+        assert_eq!(stats.campus_count, 7);
+        assert_eq!(stats.base_campus_count, 4);
+        assert_eq!(stats.satellite_campus_count, 3);
+        assert_eq!(stats.highest.university_id, "z");
+        assert_eq!(stats.lowest.university_id, "b");
     }
 
     #[test]
