@@ -64,6 +64,17 @@ impl HasRankingIdentity for model::CampusCountRankedUniversity {
 }
 
 #[cfg(any(test, target_arch = "wasm32"))]
+impl HasRankingIdentity for model::AreaRankedUniversity {
+    fn university_id(&self) -> &str {
+        &self.university_id
+    }
+
+    fn name(&self) -> &model::Name {
+        &self.name
+    }
+}
+
+#[cfg(any(test, target_arch = "wasm32"))]
 impl<T: AsRef<str>> RankingSelection<T> {
     fn rows<'a, R: HasRankingIdentity>(&self, all: &'a [R]) -> Option<&'a [R]> {
         match self {
@@ -177,12 +188,13 @@ mod cloudflare {
 
     use super::{
         chart,
-        model::{CampusCountDataset, Dataset, PrecipitationDataset},
+        model::{AreaDataset, CampusCountDataset, Dataset, PrecipitationDataset},
         parse_ranking_query, Language, LocalizedRanking,
     };
 
     const RAW_DATA: &str = include_str!("../national-universities.json");
     const PRECIPITATION_DATA: &str = include_str!("../precipitation-2026.json");
+    const AREA_DATA: &str = include_str!("../land-area-2026.json");
     static DATASET: LazyLock<std::result::Result<Dataset, serde_json::Error>> =
         LazyLock::new(|| Dataset::from_json(RAW_DATA));
     static PRECIPITATION_DATASET: LazyLock<
@@ -191,6 +203,8 @@ mod cloudflare {
     static CAMPUS_COUNT_DATASET: LazyLock<
         std::result::Result<CampusCountDataset, serde_json::Error>,
     > = LazyLock::new(|| CampusCountDataset::from_json(RAW_DATA));
+    static AREA_DATASET: LazyLock<std::result::Result<AreaDataset, serde_json::Error>> =
+        LazyLock::new(|| AreaDataset::from_json(RAW_DATA, AREA_DATA));
     #[derive(serde::Deserialize)]
     struct RawDataset<'a> {
         #[serde(borrow)]
@@ -272,6 +286,7 @@ mod cloudflare {
             ("/campus-count/stats", Method::Get) => {
                 Response::from_json(campus_count_dataset()?.stats())
             }
+            ("/area/stats", Method::Get) => Response::from_json(area_dataset()?.stats()),
             (path @ ("/t-score" | "/image/t-score"), Method::Get) => {
                 let query = match parse_ranking_query(url.query_pairs()) {
                     Ok(query) => query,
@@ -364,6 +379,36 @@ mod cloudflare {
                         .fixed(png))
                 }
             }
+            (path @ ("/area" | "/image/area"), Method::Get) => {
+                let query = match parse_ranking_query(url.query_pairs()) {
+                    Ok(query) => query,
+                    Err(message) => return error_response(400, message),
+                };
+                let Some(ranking) = query.selection.rows(area_dataset()?.ranking(None)) else {
+                    return error_response(404, "University not found");
+                };
+                if path == "/area" {
+                    match query.language {
+                        Some(language) => Response::from_json(&LocalizedRanking {
+                            rows: ranking,
+                            language,
+                        }),
+                        None => Response::from_json(&ranking),
+                    }
+                } else {
+                    let language = query.language.unwrap_or(Language::Japanese);
+                    let content_language = match language {
+                        Language::English => "en-US",
+                        Language::Japanese => "ja-JP",
+                    };
+                    let png = chart::render_area(ranking, language)
+                        .map_err(|error| Error::RustError(error.to_string()))?;
+                    Ok(Response::builder()
+                        .with_header("Content-Type", "image/png")?
+                        .with_header("Content-Language", content_language)?
+                        .fixed(png))
+                }
+            }
             (
                 "/"
                 | "/scalar"
@@ -377,7 +422,10 @@ mod cloudflare {
                 | "/precipitation/stats"
                 | "/campus-count"
                 | "/image/campus-count"
-                | "/campus-count/stats",
+                | "/campus-count/stats"
+                | "/area"
+                | "/image/area"
+                | "/area/stats",
                 _,
             ) => error_response(405, "Method not allowed"),
             _ => error_response(404, "Not found"),
@@ -398,6 +446,12 @@ mod cloudflare {
 
     fn campus_count_dataset() -> Result<&'static CampusCountDataset> {
         CAMPUS_COUNT_DATASET
+            .as_ref()
+            .map_err(|error| Error::RustError(error.to_string()))
+    }
+
+    fn area_dataset() -> Result<&'static AreaDataset> {
+        AREA_DATASET
             .as_ref()
             .map_err(|error| Error::RustError(error.to_string()))
     }
@@ -554,6 +608,22 @@ mod tests {
         for language in [Language::Japanese, Language::English] {
             let png =
                 super::chart::render_campus_count(dataset.ranking(Some(5)), language).unwrap();
+            assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
+        }
+    }
+
+    #[test]
+    fn bundled_area_dataset_matches_and_renders_charts() {
+        let area_raw = include_str!("../land-area-2026.json");
+        let dataset = super::model::AreaDataset::from_json(RAW_DATA, area_raw).unwrap();
+        assert_eq!(dataset.ranking(None).len(), 85);
+        assert_eq!(dataset.stats().year, 2026);
+        assert_eq!(
+            dataset.ranking(None)[0].university_id,
+            "hokkaido-university"
+        );
+        for language in [Language::Japanese, Language::English] {
+            let png = super::chart::render_area(dataset.ranking(Some(5)), language).unwrap();
             assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
         }
     }

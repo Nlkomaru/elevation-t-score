@@ -4,7 +4,10 @@ use ab_glyph::{point, Font, FontRef, PxScale, ScaleFont};
 use font8x8::{UnicodeFonts, BASIC_FONTS};
 
 use crate::{
-    model::{CampusCountRankedUniversity, PrecipitationRankedUniversity, RankedUniversity},
+    model::{
+        AreaRankedUniversity, CampusCountRankedUniversity, PrecipitationRankedUniversity,
+        RankedUniversity,
+    },
     Language,
 };
 
@@ -44,6 +47,15 @@ const JAPANESE_PRECIP_VALUE: &str = "降水量 (mm)";
 const JAPANESE_CAMPUS_TITLE: &str = "大学のキャンパス数ランキング";
 const JAPANESE_CAMPUS_SUBTITLE: &str = "キャンパス数の偏差値（平均50、標準偏差10）";
 const JAPANESE_CAMPUS_VALUE: &str = "キャンパス数";
+const JAPANESE_AREA_TITLE: &str = "大学の総面積ランキング";
+const JAPANESE_AREA_SUBTITLE: &str = "保有土地総面積の偏差値（平均50、標準偏差10）";
+const JAPANESE_AREA_VALUE: &str = "面積 (km2)";
+
+enum ValueFormat {
+    Integer,
+    OneDecimal,
+    TwoDecimals,
+}
 
 struct ChartLabels {
     title_ja: &'static str,
@@ -52,7 +64,7 @@ struct ChartLabels {
     title_en: &'static str,
     subtitle_en: &'static str,
     value_en: &'static str,
-    integer_value: bool,
+    value_format: ValueFormat,
 }
 
 const ELEVATION_LABELS: ChartLabels = ChartLabels {
@@ -62,7 +74,7 @@ const ELEVATION_LABELS: ChartLabels = ChartLabels {
     title_en: "University elevation rankings",
     subtitle_en: "Elevation T-score (unitless) | Mean 50, SD 10",
     value_en: "ELEV (M)",
-    integer_value: false,
+    value_format: ValueFormat::OneDecimal,
 };
 
 const PRECIPITATION_LABELS: ChartLabels = ChartLabels {
@@ -72,7 +84,7 @@ const PRECIPITATION_LABELS: ChartLabels = ChartLabels {
     title_en: "University 2026 precipitation rankings",
     subtitle_en: "2026 annual precipitation T-score | Mean 50, SD 10",
     value_en: "RAIN (MM)",
-    integer_value: false,
+    value_format: ValueFormat::OneDecimal,
 };
 
 const CAMPUS_COUNT_LABELS: ChartLabels = ChartLabels {
@@ -82,7 +94,17 @@ const CAMPUS_COUNT_LABELS: ChartLabels = ChartLabels {
     title_en: "University campus count rankings",
     subtitle_en: "Campus count T-score | Mean 50, SD 10",
     value_en: "CAMPUSES",
-    integer_value: true,
+    value_format: ValueFormat::Integer,
+};
+
+const AREA_LABELS: ChartLabels = ChartLabels {
+    title_ja: JAPANESE_AREA_TITLE,
+    subtitle_ja: JAPANESE_AREA_SUBTITLE,
+    value_ja: JAPANESE_AREA_VALUE,
+    title_en: "University total land area rankings",
+    subtitle_en: "Total land area T-score | Mean 50, SD 10",
+    value_en: "AREA(KM2)",
+    value_format: ValueFormat::TwoDecimals,
 };
 
 struct ChartRow<'a> {
@@ -163,6 +185,23 @@ pub(crate) fn render_campus_count(
         })
         .collect();
     render_rows(&chart_rows, language, &CAMPUS_COUNT_LABELS)
+}
+
+pub(crate) fn render_area(
+    rows: &[AreaRankedUniversity],
+    language: Language,
+) -> Result<Vec<u8>, png::EncodingError> {
+    let chart_rows: Vec<ChartRow<'_>> = rows
+        .iter()
+        .map(|row| ChartRow {
+            rank: row.rank,
+            name_ja: &row.name.ja,
+            name_en: &row.name.en,
+            t_score: row.t_score,
+            value: row.area_m2 as f64 / 1_000_000.0,
+        })
+        .collect();
+    render_rows(&chart_rows, language, &AREA_LABELS)
 }
 
 fn render_rows(
@@ -261,10 +300,16 @@ fn render_rows(
             "{:.2}",
             row.t_score
         );
-        if labels.integer_value {
-            let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.0}", row.value);
-        } else {
-            let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.1}", row.value);
+        match labels.value_format {
+            ValueFormat::Integer => {
+                let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.0}", row.value);
+            }
+            ValueFormat::OneDecimal => {
+                let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.1}", row.value);
+            }
+            ValueFormat::TwoDecimals => {
+                let _ = write!(image.pen(value_x, y + ROW_TEXT, 1, INK), "{:.2}", row.value);
+            }
         }
     }
     image.rect(plot_x, last_y, PLOT_WIDTH + 1, 1, RULE);

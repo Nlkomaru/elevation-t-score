@@ -21,6 +21,24 @@ pub struct CampusCountDataset {
     stats: CampusCountStats,
 }
 
+pub struct AreaDataset {
+    ranked: Vec<AreaRankedUniversity>,
+    stats: AreaStats,
+}
+
+#[derive(Clone, Serialize)]
+pub struct AreaRankedUniversity {
+    pub rank: usize,
+    pub university_id: String,
+    pub name: Name,
+    pub headquarters_campus_id: String,
+    pub location: Location,
+    pub coordinates: Coordinates,
+    pub area_m2: u64,
+    pub data_year: u16,
+    pub t_score: f64,
+}
+
 #[derive(Clone, Serialize)]
 pub struct CampusCountRankedUniversity {
     pub rank: usize,
@@ -111,6 +129,33 @@ pub struct CampusCountStats {
     pub population_stddev_campuses: f64,
     pub highest: CampusCountRankedUniversity,
     pub lowest: CampusCountRankedUniversity,
+}
+
+#[derive(Serialize)]
+pub struct AreaStats {
+    pub schema_version: String,
+    pub year: u16,
+    pub university_count: usize,
+    pub campus_count: usize,
+    pub headquarters_count: usize,
+    pub mean_area_m2: f64,
+    pub population_stddev_m2: f64,
+    pub highest: AreaRankedUniversity,
+    pub lowest: AreaRankedUniversity,
+}
+
+#[derive(Deserialize)]
+struct SourceAreaDataset {
+    schema_version: String,
+    year: u16,
+    universities: Vec<SourceAreaRecord>,
+}
+
+#[derive(Deserialize)]
+struct SourceAreaRecord {
+    university_id: String,
+    area_m2: u64,
+    data_year: u16,
 }
 
 #[derive(Deserialize)]
@@ -537,6 +582,107 @@ impl CampusCountDataset {
     }
 }
 
+impl AreaDataset {
+    pub fn from_json(base_json: &'static str, area_json: &'static str) -> Result<Self, Error> {
+        let source: SourceDataset<'_> = serde_json::from_str(base_json)?;
+        let area: SourceAreaDataset = serde_json::from_str(area_json)?;
+        let university_count = source.universities.len();
+        if university_count == 0 {
+            return Err(Error::custom("dataset contains no universities"));
+        }
+
+        let mut area_by_id = HashMap::with_capacity(area.universities.len());
+        for record in area.universities {
+            let university_id = record.university_id.clone();
+            if area_by_id.insert(university_id.clone(), record).is_some() {
+                return Err(Error::custom(format!(
+                    "duplicate area university id {university_id}"
+                )));
+            }
+        }
+
+        let mut ids = HashSet::with_capacity(university_count);
+        let mut ranked = Vec::with_capacity(university_count);
+        let mut campus_count = 0;
+        for university in source.universities {
+            if !ids.insert(university.id.clone()) {
+                return Err(Error::custom(format!(
+                    "duplicate university id {}",
+                    university.id
+                )));
+            }
+            campus_count += university.campuses.len();
+            let base = university.into_ranked()?;
+            let record = area_by_id.remove(&base.university_id).ok_or_else(|| {
+                Error::custom(format!(
+                    "missing area record for university {}",
+                    base.university_id
+                ))
+            })?;
+            ranked.push(AreaRankedUniversity {
+                rank: 0,
+                university_id: base.university_id,
+                name: base.name,
+                headquarters_campus_id: base.headquarters_campus_id,
+                location: base.location,
+                coordinates: base.coordinates,
+                area_m2: record.area_m2,
+                data_year: record.data_year,
+                t_score: 50.0,
+            });
+        }
+        if !area_by_id.is_empty() {
+            return Err(Error::custom(
+                "area dataset contains unknown university ids",
+            ));
+        }
+
+        ranked.sort_unstable_by(|a, b| {
+            b.area_m2
+                .cmp(&a.area_m2)
+                .then_with(|| a.university_id.cmp(&b.university_id))
+        });
+
+        let values: Vec<f64> = ranked.iter().map(|record| record.area_m2 as f64).collect();
+        let (mean_area_m2, population_stddev_m2) = mean_and_population_stddev(&values, "area")?;
+
+        for (index, record) in ranked.iter_mut().enumerate() {
+            record.rank = index + 1;
+            if population_stddev_m2 != 0.0 {
+                record.t_score =
+                    50.0 + 10.0 * ((record.area_m2 as f64 - mean_area_m2) / population_stddev_m2);
+                if !record.t_score.is_finite() {
+                    return Err(Error::custom(format!(
+                        "area T-score of university {} must be finite",
+                        record.university_id
+                    )));
+                }
+            }
+        }
+
+        let stats = AreaStats {
+            schema_version: area.schema_version,
+            year: area.year,
+            university_count,
+            campus_count,
+            headquarters_count: university_count,
+            mean_area_m2,
+            population_stddev_m2,
+            highest: ranked[0].clone(),
+            lowest: ranked[university_count - 1].clone(),
+        };
+        Ok(Self { ranked, stats })
+    }
+
+    pub fn ranking(&self, top: Option<usize>) -> &[AreaRankedUniversity] {
+        &self.ranked[..top.unwrap_or(self.ranked.len()).min(self.ranked.len())]
+    }
+
+    pub fn stats(&self) -> &AreaStats {
+        &self.stats
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -706,5 +852,32 @@ mod tests {
         assert!((stats.population_stddev_campuses - expected_stddev).abs() < 1e-12);
         assert_eq!(stats.highest.university_id, "b");
         assert_eq!(stats.lowest.university_id, "z");
+    }
+
+    #[test]
+    fn area_ranks_descending_with_id_tiebreaks_and_stats() {
+        let area = r#"{
+            "schema_version": "1.0.0",
+            "year": 2026,
+            "universities": [
+                {"university_id": "b", "area_m2": 1000, "data_year": 2026},
+                {"university_id": "z", "area_m2": 3000, "data_year": 2025},
+                {"university_id": "a", "area_m2": 1000, "data_year": 2026}
+            ]
+        }"#;
+        let dataset = AreaDataset::from_json(DATA, area).unwrap();
+        let ranked = dataset.ranking(None);
+        assert_eq!(
+            ranked
+                .iter()
+                .map(|record| (record.rank, record.university_id.as_str(), record.area_m2))
+                .collect::<Vec<_>>(),
+            [(1, "z", 3000), (2, "a", 1000), (3, "b", 1000)]
+        );
+        assert_eq!(ranked[0].data_year, 2025);
+        assert_eq!(ranked[1].t_score, ranked[2].t_score);
+        assert_eq!(dataset.stats().year, 2026);
+        assert_eq!(dataset.stats().highest.university_id, "z");
+        assert_eq!(dataset.stats().lowest.university_id, "b");
     }
 }

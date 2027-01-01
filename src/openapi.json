@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "国立大学 標高・降水量・キャンパス数偏差値 API",
+    "title": "国立大学 標高・降水量・キャンパス数・総面積偏差値 API",
     "version": "1.0.0",
-    "description": "日本の国立大学の所在地・座標・標高、2026年の年間降水量、キャンパス数を配信します。偏差値は各大学のデータを使い、全国の平均を50、標準偏差を10として計算します。"
+    "description": "日本の国立大学の所在地・座標・標高、2026年の年間降水量、キャンパス数、保有土地総面積を配信します。偏差値は各大学のデータを使い、全国の平均を50、標準偏差を10として計算します。"
   },
   "servers": [{ "url": "/" }],
   "paths": {
@@ -172,6 +172,55 @@
           } } } }
         }
       }
+    },
+    "/area": {
+      "get": {
+        "operationId": "getAreaRanking",
+        "summary": "総面積（保有土地面積）偏差値ランキング (JSON)",
+        "description": "指定なしで全校。university で1校を選んでも全国順位と偏差値は変わりません。出典: 大学改革支援・学位授与機構「大学基本情報」（令和8年度、愛媛大学のみ令和7年度）。",
+        "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
+        "responses": {
+          "200": { "description": "順位順の配列。個別指定時も配列です。", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/AreaRankingEntry" } } } } },
+          "400": { "$ref": "#/components/responses/InvalidQuery" },
+          "404": { "$ref": "#/components/responses/UnknownUniversity" }
+        }
+      }
+    },
+    "/image/area": {
+      "get": {
+        "operationId": "getAreaRankingImage",
+        "summary": "総面積偏差値のグラフ (PNG)",
+        "description": "順位、大学名、偏差値、保有土地総面積 (km2) を表示します。既定は日本語で、language=en_US を指定すると英語で表示します。",
+        "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
+        "responses": {
+          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
+          "400": { "$ref": "#/components/responses/InvalidQuery" },
+          "404": { "$ref": "#/components/responses/UnknownUniversity" }
+        }
+      }
+    },
+    "/area/stats": {
+      "get": {
+        "operationId": "getAreaStatistics",
+        "summary": "収録数・総面積の統計",
+        "responses": {
+          "200": { "description": "収録校・拠点数、総面積の統計と最大・最小の記録", "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["schema_version", "year", "university_count", "campus_count", "headquarters_count", "mean_area_m2", "population_stddev_m2", "highest", "lowest"],
+            "properties": {
+              "schema_version": { "type": "string" },
+              "year": { "type": "integer" },
+              "university_count": { "type": "integer" },
+              "campus_count": { "type": "integer" },
+              "headquarters_count": { "type": "integer" },
+              "mean_area_m2": { "type": "number" },
+              "population_stddev_m2": { "type": "number" },
+              "highest": { "$ref": "#/components/schemas/AreaRankingEntry" },
+              "lowest": { "$ref": "#/components/schemas/AreaRankingEntry" }
+            }
+          } } } }
+        }
+      }
     }
   },
   "components": {
@@ -244,6 +293,22 @@
           "location": { "type": "object", "required": ["prefecture", "city", "address"], "properties": { "prefecture": { "type": "string" }, "city": { "type": "string" }, "address": { "type": "string" } } },
           "coordinates": { "type": "object", "required": ["latitude", "longitude"], "properties": { "latitude": { "type": "number" }, "longitude": { "type": "number" } } },
           "campus_count": { "type": "integer" },
+          "t_score": { "type": "number" },
+          "display_name": { "type": "string", "description": "language を明示した場合のみ返します。ja_JP なら name.ja、en_US なら name.en と同じ値です。" }
+        }
+      },
+      "AreaRankingEntry": {
+        "type": "object",
+        "required": ["rank", "university_id", "name", "headquarters_campus_id", "location", "coordinates", "area_m2", "data_year", "t_score"],
+        "properties": {
+          "rank": { "type": "integer" },
+          "university_id": { "type": "string" },
+          "name": { "type": "object", "required": ["ja", "en"], "properties": { "ja": { "type": "string" }, "en": { "type": "string" } } },
+          "headquarters_campus_id": { "type": "string" },
+          "location": { "type": "object", "required": ["prefecture", "city", "address"], "properties": { "prefecture": { "type": "string" }, "city": { "type": "string" }, "address": { "type": "string" } } },
+          "coordinates": { "type": "object", "required": ["latitude", "longitude"], "properties": { "latitude": { "type": "number" }, "longitude": { "type": "number" } } },
+          "area_m2": { "type": "integer" },
+          "data_year": { "type": "integer" },
           "t_score": { "type": "number" },
           "display_name": { "type": "string", "description": "language を明示した場合のみ返します。ja_JP なら name.ja、en_US なら name.en と同じ値です。" }
         }
