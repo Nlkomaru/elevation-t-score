@@ -4,8 +4,9 @@
   "private": true,
   "description": "HTTP API for Japanese national university locations and elevation-based values",
   "license": "UNLICENSED",
+  "type": "module",
   "engines": {
-    "node": ">=24.22.0"
+    "node": ">=26.0.0"
   },
   "scripts": {
     "build": "node scripts/build-worker.mjs",

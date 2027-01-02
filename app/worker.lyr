@@ -1,0 +1,22 @@
+let env.core.num.(f64)
+
+let {pub} z_score :=
+  | (value : f64, mean : f64, std_dev : f64) ->
+    match std_dev with
+    | 0.0 -> 0.0
+    | _ -> (value - mean) / std_dev
+
+let {pub} t_score :=
+  | (value : f64, mean : f64, std_dev : f64) ->
+    50.0 + 10.0 * z_score (value, mean, std_dev)
+
+let {pub} clamp :=
+  | (value : f64, min_val : f64, max_val : f64) ->
+    match value with
+    | _ when value < min_val -> min_val
+    | _ when value > max_val -> max_val
+    | _ -> value
+
+let {pub} lerp :=
+  | (a : f64, b : f64, t : f64) ->
+    a + (b - a) * t
