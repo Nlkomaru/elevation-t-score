@@ -1,13 +1,207 @@
 // Dataset loaders and ranking/statistics builders powered by Lyren Wasm.
 
-function ensureFiniteNumber(value, message) {
+export interface LyrenMath {
+  readonly z_score: (arg0: [number, number, number]) => number;
+  readonly t_score: (arg0: [number, number, number]) => number;
+  readonly clamp: (arg0: [number, number, number]) => number;
+  readonly lerp: (arg0: [number, number, number]) => number;
+  readonly sq_diff: (arg0: [number, number]) => number;
+  readonly mean_add: (arg0: [number, number]) => number;
+  readonly variance_add: (arg0: [number, number, number]) => number;
+}
+
+export interface Name {
+  ja: string;
+  en: string;
+}
+
+export interface Location {
+  prefecture: string;
+  city: string;
+  address: string;
+}
+
+export interface Coordinates {
+  latitude: number;
+  longitude: number;
+}
+
+export interface SourceCampus {
+  id: string;
+  location?: Location | null;
+  coordinates?: Coordinates | null;
+  elevation_m?: number | null;
+}
+
+export interface SourceUniversity {
+  id: string;
+  name: Name;
+  headquarters_campus_id: string;
+  campuses: SourceCampus[];
+}
+
+export interface SourceDataset {
+  schema_version: string;
+  universities: SourceUniversity[];
+}
+
+export interface SourcePrecipitationRecord {
+  university_id: string;
+  headquarters_campus_id: string;
+  precipitation_mm: number;
+}
+
+export interface SourcePrecipitationDataset {
+  schema_version: string;
+  year: number;
+  universities: SourcePrecipitationRecord[];
+}
+
+export interface SourceSatelliteRecord {
+  university_id: string;
+  satellites: unknown[];
+}
+
+export interface SourceSatelliteDataset {
+  universities: SourceSatelliteRecord[];
+}
+
+export interface SourceAreaRecord {
+  university_id: string;
+  area_m2: number;
+  data_year: number;
+}
+
+export interface SourceAreaDataset {
+  schema_version: string;
+  year: number;
+  universities: SourceAreaRecord[];
+}
+
+export interface SourceCoastlineDistanceRecord {
+  university_id: string;
+  headquarters_campus_id: string;
+  coastline_distance_km: number;
+}
+
+export interface SourceCoastlineDistanceDataset {
+  schema_version: string;
+  universities: SourceCoastlineDistanceRecord[];
+}
+
+export interface BaseRankedUniversity {
+  rank: number;
+  university_id: string;
+  name: Name;
+  headquarters_campus_id: string;
+  location: Location;
+  coordinates: Coordinates;
+  t_score: number;
+}
+
+export interface ElevationRankedUniversity extends BaseRankedUniversity {
+  elevation_m: number;
+}
+
+export interface PrecipitationRankedUniversity extends BaseRankedUniversity {
+  precipitation_mm: number;
+}
+
+export interface CampusCountRankedUniversity extends BaseRankedUniversity {
+  campus_count: number;
+  base_campus_count: number;
+  satellite_campus_count: number;
+}
+
+export interface AreaRankedUniversity extends BaseRankedUniversity {
+  area_m2: number;
+  data_year: number;
+}
+
+export interface CoastlineDistanceRankedUniversity extends BaseRankedUniversity {
+  coastline_distance_km: number;
+}
+
+export interface DatasetResult<Row extends BaseRankedUniversity, Stats> {
+  ranked: Row[];
+  stats: Stats;
+}
+
+export interface ElevationStats {
+  schema_version: string;
+  university_count: number;
+  campus_count: number;
+  headquarters_count: number;
+  mean_elevation_m: number;
+  population_stddev_m: number;
+  highest: ElevationRankedUniversity;
+  lowest: ElevationRankedUniversity;
+}
+
+export interface PrecipitationStats {
+  schema_version: string;
+  year: number;
+  university_count: number;
+  campus_count: number;
+  headquarters_count: number;
+  mean_precipitation_mm: number;
+  population_stddev_mm: number;
+  highest: PrecipitationRankedUniversity;
+  lowest: PrecipitationRankedUniversity;
+}
+
+export interface CampusCountStats {
+  schema_version: string;
+  university_count: number;
+  campus_count: number;
+  base_campus_count: number;
+  satellite_campus_count: number;
+  headquarters_count: number;
+  mean_campus_count: number;
+  population_stddev_campuses: number;
+  highest: CampusCountRankedUniversity;
+  lowest: CampusCountRankedUniversity;
+}
+
+export interface AreaStats {
+  schema_version: string;
+  year: number;
+  university_count: number;
+  campus_count: number;
+  headquarters_count: number;
+  mean_area_m2: number;
+  population_stddev_m2: number;
+  highest: AreaRankedUniversity;
+  lowest: AreaRankedUniversity;
+}
+
+export interface CoastlineDistanceStats {
+  schema_version: string;
+  university_count: number;
+  campus_count: number;
+  headquarters_count: number;
+  mean_coastline_distance_km: number;
+  population_stddev_km: number;
+  farthest: CoastlineDistanceRankedUniversity;
+  closest: CoastlineDistanceRankedUniversity;
+}
+
+export interface AllDatasets {
+  elevation: DatasetResult<ElevationRankedUniversity, ElevationStats>;
+  precipitation: DatasetResult<PrecipitationRankedUniversity, PrecipitationStats>;
+  campusCount: DatasetResult<CampusCountRankedUniversity, CampusCountStats>;
+  area: DatasetResult<AreaRankedUniversity, AreaStats>;
+  coastlineDistance: DatasetResult<CoastlineDistanceRankedUniversity, CoastlineDistanceStats>;
+}
+
+function ensureFiniteNumber(value: unknown, message: string): number {
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new Error(message);
   }
   return value;
 }
 
-function intoBaseRanked(university) {
+function intoBaseRanked(university: SourceUniversity): ElevationRankedUniversity {
   const matches = university.campuses.filter(
     (campus) => campus.id === university.headquarters_campus_id,
   );
@@ -32,7 +226,7 @@ function intoBaseRanked(university) {
       `headquarters campus ${university.headquarters_campus_id} of university ${university.id} is missing coordinates`,
     );
   }
-  ensureFiniteNumber(
+  const elevation_m = ensureFiniteNumber(
     campus.elevation_m,
     `headquarters elevation of university ${university.id} must be finite`,
   );
@@ -51,12 +245,16 @@ function intoBaseRanked(university) {
       latitude: campus.coordinates.latitude,
       longitude: campus.coordinates.longitude,
     },
-    elevation_m: campus.elevation_m,
+    elevation_m,
     t_score: 50.0,
   };
 }
 
-function meanAndPopulationStddev(values, label, math) {
+function meanAndPopulationStddev(
+  values: number[],
+  label: string,
+  math: LyrenMath,
+): { mean: number; stddev: number } {
   const first = values[0];
   const last = values[values.length - 1];
   if (first === last) {
@@ -72,7 +270,9 @@ function meanAndPopulationStddev(values, label, math) {
   return { mean, stddev: Math.sqrt(variance) };
 }
 
-function compareDescThenId(getValue) {
+function compareDescThenId<T extends { university_id: string }>(
+  getValue: (row: T) => number,
+): (a: T, b: T) => number {
   return (a, b) => {
     const diff = getValue(b) - getValue(a);
     if (diff !== 0) return diff;
@@ -84,7 +284,12 @@ function compareDescThenId(getValue) {
   };
 }
 
-function assignRanksAndTScores(ranked, getValue, label, math) {
+function assignRanksAndTScores<T extends BaseRankedUniversity>(
+  ranked: T[],
+  getValue: (row: T) => number,
+  label: string,
+  math: LyrenMath,
+): { mean: number; stddev: number } {
   const values = ranked.map(getValue);
   const { mean, stddev } = meanAndPopulationStddev(values, label, math);
   for (let i = 0; i < ranked.length; i++) {
@@ -99,8 +304,12 @@ function assignRanksAndTScores(ranked, getValue, label, math) {
   return { mean, stddev };
 }
 
-function createByIdMap(records, label, validate) {
-  const map = new Map();
+function createByIdMap<T extends { university_id: string }>(
+  records: T[],
+  label: string,
+  validate?: (record: T) => void,
+): Map<string, T> {
+  const map = new Map<string, T>();
   for (const record of records) {
     if (validate) validate(record);
     if (map.has(record.university_id)) {
@@ -111,12 +320,15 @@ function createByIdMap(records, label, validate) {
   return map;
 }
 
-export function buildElevationDataset(source, math) {
+export function buildElevationDataset(
+  source: SourceDataset,
+  math: LyrenMath,
+): DatasetResult<ElevationRankedUniversity, ElevationStats> {
   const universityCount = source.universities.length;
   if (universityCount === 0) throw new Error("dataset contains no universities");
 
-  const ids = new Set();
-  const ranked = [];
+  const ids = new Set<string>();
+  const ranked: ElevationRankedUniversity[] = [];
   let campusCount = 0;
   for (const university of source.universities) {
     if (ids.has(university.id)) throw new Error(`duplicate university id ${university.id}`);
@@ -126,12 +338,7 @@ export function buildElevationDataset(source, math) {
   }
 
   ranked.sort(compareDescThenId((r) => r.elevation_m));
-  const { mean, stddev } = assignRanksAndTScores(
-    ranked,
-    (r) => r.elevation_m,
-    "elevation",
-    math,
-  );
+  const { mean, stddev } = assignRanksAndTScores(ranked, (r) => r.elevation_m, "elevation", math);
 
   return {
     ranked,
@@ -148,7 +355,11 @@ export function buildElevationDataset(source, math) {
   };
 }
 
-export function buildPrecipitationDataset(source, precip, math) {
+export function buildPrecipitationDataset(
+  source: SourceDataset,
+  precip: SourcePrecipitationDataset,
+  math: LyrenMath,
+): DatasetResult<PrecipitationRankedUniversity, PrecipitationStats> {
   const universityCount = source.universities.length;
   if (universityCount === 0) throw new Error("dataset contains no universities");
 
@@ -164,8 +375,8 @@ export function buildPrecipitationDataset(source, precip, math) {
     }
   });
 
-  const ids = new Set();
-  const ranked = [];
+  const ids = new Set<string>();
+  const ranked: PrecipitationRankedUniversity[] = [];
   let campusCount = 0;
   for (const university of source.universities) {
     if (ids.has(university.id)) throw new Error(`duplicate university id ${university.id}`);
@@ -221,11 +432,15 @@ export function buildPrecipitationDataset(source, precip, math) {
   };
 }
 
-export function buildCampusCountDataset(source, satellites, math) {
+export function buildCampusCountDataset(
+  source: SourceDataset,
+  satellites: SourceSatelliteDataset,
+  math: LyrenMath,
+): DatasetResult<CampusCountRankedUniversity, CampusCountStats> {
   const universityCount = source.universities.length;
   if (universityCount === 0) throw new Error("dataset contains no universities");
 
-  const satById = new Map();
+  const satById = new Map<string, number>();
   for (const record of satellites.universities) {
     if (satById.has(record.university_id)) {
       throw new Error(`duplicate satellite university id ${record.university_id}`);
@@ -233,8 +448,8 @@ export function buildCampusCountDataset(source, satellites, math) {
     satById.set(record.university_id, record.satellites.length);
   }
 
-  const ids = new Set();
-  const ranked = [];
+  const ids = new Set<string>();
+  const ranked: CampusCountRankedUniversity[] = [];
   let totalBaseCount = 0;
   let totalSatelliteCount = 0;
   for (const university of source.universities) {
@@ -242,10 +457,10 @@ export function buildCampusCountDataset(source, satellites, math) {
     ids.add(university.id);
     const baseCount = university.campuses.length;
     const base = intoBaseRanked(university);
-    if (!satById.has(base.university_id)) {
+    const satelliteCount = satById.get(base.university_id);
+    if (satelliteCount === undefined) {
       throw new Error(`missing satellite record for university ${base.university_id}`);
     }
-    const satelliteCount = satById.get(base.university_id);
     satById.delete(base.university_id);
     totalBaseCount += baseCount;
     totalSatelliteCount += satelliteCount;
@@ -291,7 +506,11 @@ export function buildCampusCountDataset(source, satellites, math) {
   };
 }
 
-export function buildAreaDataset(source, area, math) {
+export function buildAreaDataset(
+  source: SourceDataset,
+  area: SourceAreaDataset,
+  math: LyrenMath,
+): DatasetResult<AreaRankedUniversity, AreaStats> {
   const universityCount = source.universities.length;
   if (universityCount === 0) throw new Error("dataset contains no universities");
 
@@ -303,8 +522,9 @@ export function buildAreaDataset(source, area, math) {
       throw new Error(`data_year of university ${r.university_id} must be a valid u16 integer`);
     }
   });
-  const ids = new Set();
-  const ranked = [];
+
+  const ids = new Set<string>();
+  const ranked: AreaRankedUniversity[] = [];
   let campusCount = 0;
   for (const university of source.universities) {
     if (ids.has(university.id)) throw new Error(`duplicate university id ${university.id}`);
@@ -347,7 +567,11 @@ export function buildAreaDataset(source, area, math) {
   };
 }
 
-export function buildCoastlineDistanceDataset(source, distance, math) {
+export function buildCoastlineDistanceDataset(
+  source: SourceDataset,
+  distance: SourceCoastlineDistanceDataset,
+  math: LyrenMath,
+): DatasetResult<CoastlineDistanceRankedUniversity, CoastlineDistanceStats> {
   const universityCount = source.universities.length;
   if (universityCount === 0) throw new Error("dataset contains no universities");
 
@@ -363,8 +587,8 @@ export function buildCoastlineDistanceDataset(source, distance, math) {
     }
   });
 
-  const ids = new Set();
-  const ranked = [];
+  const ids = new Set<string>();
+  const ranked: CoastlineDistanceRankedUniversity[] = [];
   let campusCount = 0;
   for (const university of source.universities) {
     if (ids.has(university.id)) throw new Error(`duplicate university id ${university.id}`);
