@@ -10,17 +10,14 @@ export default defineConfig({
       formats: ["es"],
       fileName: () => "index.js",
     },
-    rolldownOptions: {
-      external: ["./lyren_worker.wasm"],
-    },
   },
   test: {
-    include: ["app/**/*.test.{ts,tsx,mjs}"],
+    include: ["app/**/*.test.{ts,tsx}"],
   },
   lint: {
-    ignorePatterns: ["build/**", ".cloudflare/**", "dist/**"],
+    ignorePatterns: [".cloudflare/**", "dist/**"],
   },
   fmt: {
-    ignorePatterns: ["build/**", ".cloudflare/**", "dist/**"],
+    ignorePatterns: [".cloudflare/**", "dist/**"],
   },
 });

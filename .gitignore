@@ -1,9 +1,6 @@
 /node_modules/
-/build/
 /dist/
-/src/lyren_worker.js
 /.cloudflare/
-/.work/
 /.env
 /.env.*
 /.dev.vars

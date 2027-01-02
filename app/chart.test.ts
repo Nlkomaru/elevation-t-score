@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { readFile } from "node:fs/promises";
-import { instantiate } from "../build/lyren_worker.js";
 import { renderChart } from "../src/chart.tsx";
+import { mathHelpers } from "../src/math.ts";
 import {
   type AllDatasets,
   type SourceDataset,
@@ -16,27 +16,23 @@ const loadJson = async <T>(rel: string): Promise<T> =>
 
 describe("Hono JSX chart and worker handler", () => {
   it("renderChart generates valid Japanese and English SVG charts", async () => {
-    const wasm = await readFile(new URL("../build/lyren_worker.wasm", import.meta.url));
-    const math = await instantiate({ wasm });
     const base = await loadJson<SourceDataset>("../national-universities.json");
     const precip = await loadJson<SourcePrecipitationDataset>("../precipitation-2026.json");
 
-    const elevation = buildElevationDataset(base, math);
+    const elevation = buildElevationDataset(base, mathHelpers);
     const ja = renderChart("elevation", elevation.ranked.slice(0, 5), "ja_JP");
     expect(ja.contentType).toBe("image/svg+xml; charset=utf-8");
     expect(ja.body.startsWith("<svg")).toBe(true);
     expect(ja.body).toContain("大学の標高ランキング");
 
-    const precipitation = buildPrecipitationDataset(base, precip, math);
+    const precipitation = buildPrecipitationDataset(base, precip, mathHelpers);
     const en = renderChart("precipitation", precipitation.ranked.slice(0, 3), "en_US");
     expect(en.body).toContain("University 2026 precipitation rankings");
   });
 
   it("createWorkerHandler serves stats, rankings, charts, and errors", async () => {
-    const wasm = await readFile(new URL("../build/lyren_worker.wasm", import.meta.url));
-    const math = await instantiate({ wasm });
     const base = await loadJson<SourceDataset>("../national-universities.json");
-    const elevation = buildElevationDataset(base, math);
+    const elevation = buildElevationDataset(base, mathHelpers);
 
     const fetch = createWorkerHandler({
       datasets: { elevation } as AllDatasets,

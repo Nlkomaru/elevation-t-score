@@ -1,3 +1,0 @@
-let env.std.build.(binary, package)
-
-let {pub} app := package (targets := [binary (name := "worker")],)

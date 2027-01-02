@@ -11,8 +11,7 @@
   },
   "scripts": {
     "build": "node scripts/build-worker.mjs",
-    "build:lyren": "node scripts/build-lyren.mjs",
-    "test:lyren": "vp test run",
+    "test": "vp test run",
     "check": "vp check",
     "deploy:dry-run": "cf deploy --prebuilt --dry-run",
     "deploy": "cf deploy --prebuilt"
