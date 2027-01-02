@@ -11,7 +11,7 @@ const entry = path.join(root, "app", "worker.lyr");
 const outWasm = path.join(buildDir, "lyren_worker.wasm");
 
 const LYREN_FLAKE =
-  "tarball+https://github.com/lyren-lang/lyren/archive/main.tar.gz?narHash=sha256-oywC8G2jkr26/9gw3AE4Ms6pSHeQDUpcoE28So/nRNM%3D";
+  "tarball+https://github.com/lyren-lang/lyren/archive/0ee7771fb36850621df5bd172aa5eddbec4fb0a596dfc5bc2e07aa5c89254d56.tar.gz?narHash=sha256-OuFsnjvJXX99nhpWx4RaxvzZfEX2qipYxbmnFef%2BD1E%3D";
 
 await mkdir(buildDir, { recursive: true });
 

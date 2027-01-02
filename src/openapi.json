@@ -48,7 +48,7 @@
         "description": "順位、大学名、偏差値、本部標高を表示します。既定は日本語で、language=en_US を指定すると英語で表示します。",
         "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
         "responses": {
-          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja", "en"] } } }, "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
+          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja", "en"] } } }, "content": { "image/svg+xml": { "schema": { "type": "string", "format": "binary" } } } },
           "400": { "$ref": "#/components/responses/InvalidQuery" },
           "404": { "$ref": "#/components/responses/UnknownUniversity" }
         }
@@ -96,7 +96,7 @@
         "description": "順位、大学名、偏差値、2026年年間降水量 (mm) を表示します。既定は日本語で、language=en_US を指定すると英語で表示します。",
         "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
         "responses": {
-          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
+          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/svg+xml": { "schema": { "type": "string", "format": "binary" } } } },
           "400": { "$ref": "#/components/responses/InvalidQuery" },
           "404": { "$ref": "#/components/responses/UnknownUniversity" }
         }
@@ -145,7 +145,7 @@
         "description": "順位、大学名、偏差値、キャンパス数を表示します。既定は日本語で、language=en_US を指定すると英語で表示します。",
         "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
         "responses": {
-          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
+          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/svg+xml": { "schema": { "type": "string", "format": "binary" } } } },
           "400": { "$ref": "#/components/responses/InvalidQuery" },
           "404": { "$ref": "#/components/responses/UnknownUniversity" }
         }
@@ -195,7 +195,7 @@
         "description": "順位、大学名、偏差値、保有土地総面積 (km2) を表示します。既定は日本語で、language=en_US を指定すると英語で表示します。",
         "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
         "responses": {
-          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
+          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/svg+xml": { "schema": { "type": "string", "format": "binary" } } } },
           "400": { "$ref": "#/components/responses/InvalidQuery" },
           "404": { "$ref": "#/components/responses/UnknownUniversity" }
         }
@@ -244,7 +244,7 @@
         "description": "順位、大学名、偏差値、海岸線からの距離 (km) を表示します。既定は日本語で、language=en_US を指定すると英語で表示します。",
         "parameters": [{ "$ref": "#/components/parameters/Top" }, { "$ref": "#/components/parameters/University" }, { "$ref": "#/components/parameters/Language" }],
         "responses": {
-          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } },
+          "200": { "description": "棒グラフ", "headers": { "Content-Language": { "schema": { "type": "string", "enum": ["ja-JP", "en-US"] } } }, "content": { "image/svg+xml": { "schema": { "type": "string", "format": "binary" } } } },
           "400": { "$ref": "#/components/responses/InvalidQuery" },
           "404": { "$ref": "#/components/responses/UnknownUniversity" }
         }
