@@ -10,6 +10,8 @@
   },
   "scripts": {
     "build": "node scripts/build-worker.mjs",
+    "build:lyren": "node scripts/build-lyren.mjs",
+    "test:lyren": "node --test app/worker.test.mjs",
     "deploy:dry-run": "cf deploy --prebuilt --dry-run",
     "deploy": "cf deploy --prebuilt"
   },

@@ -20,3 +20,18 @@ let {pub} clamp :=
 let {pub} lerp :=
   | (a : f64, b : f64, t : f64) ->
     a + (b - a) * t
+
+let {pub} sq_diff :=
+  | (value : f64, mean : f64) ->
+    let d := value - mean
+    d * d
+
+let {pub} mean_add :=
+  | (sum : f64, count : f64) ->
+    match count with
+    | 0.0 -> 0.0
+    | _ -> sum / count
+
+let {pub} variance_add :=
+  | (acc : f64, value : f64, mean : f64) ->
+    acc + sq_diff (value, mean)
