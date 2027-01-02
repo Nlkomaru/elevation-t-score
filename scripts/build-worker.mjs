@@ -2,7 +2,7 @@
 // Build the Lyren Wasm module and package the ES Module Worker into a
 // Cloudflare Build Output tree (`.cloudflare/output/v1`) for `cf deploy --prebuilt`.
 import { spawnSync } from "node:child_process";
-import { copyFile, mkdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,8 +27,7 @@ const lyrenBuild = spawnSync(process.execPath, [path.join(root, "scripts", "buil
 if (lyrenBuild.status !== 0) process.exit(lyrenBuild.status ?? 1);
 
 // 2. Assemble bundle directory.
-await mkdir(bundleDir, { recursive: true });
-await mkdir(path.join(bundleDir, "src"), { recursive: true });
+await mkdir(path.join(bundleDir, "src", "data"), { recursive: true });
 
 const esmFiles = [
   ["src/index.mjs", "src/index.mjs"],
@@ -38,13 +37,15 @@ const esmFiles = [
   ["build/lyren_worker.js", "src/lyren_worker.js"],
 ];
 
-const jsonFiles = [
-  ["national-universities.json", "national-universities.json"],
-  ["precipitation-2026.json", "precipitation-2026.json"],
-  ["land-area-2026.json", "land-area-2026.json"],
-  ["coastline-distance.json", "coastline-distance.json"],
-  ["satellite-campuses.json", "satellite-campuses.json"],
-  ["src/openapi.json", "src/openapi.json"],
+// Wrap JSON datasets as ESM modules so Workers never depend on `type: "data"`
+// ArrayBuffer bindings or `with { type: "json" }` import attributes.
+const jsonDataModules = [
+  ["national-universities.json", "src/data/national-universities.mjs"],
+  ["precipitation-2026.json", "src/data/precipitation-2026.mjs"],
+  ["land-area-2026.json", "src/data/land-area-2026.mjs"],
+  ["coastline-distance.json", "src/data/coastline-distance.mjs"],
+  ["satellite-campuses.json", "src/data/satellite-campuses.mjs"],
+  ["src/openapi.json", "src/data/openapi.mjs"],
 ];
 
 const modules = {};
@@ -53,9 +54,10 @@ for (const [src, dest] of esmFiles) {
   await copyFile(path.join(root, src), path.join(bundleDir, dest));
   modules[dest] = { type: "esm" };
 }
-for (const [src, dest] of jsonFiles) {
-  await copyFile(path.join(root, src), path.join(bundleDir, dest));
-  modules[dest] = { type: "data" };
+for (const [src, dest] of jsonDataModules) {
+  const raw = await readFile(path.join(root, src), "utf8");
+  await writeFile(path.join(bundleDir, dest), `export default ${raw.trim()};\n`);
+  modules[dest] = { type: "esm" };
 }
 
 await copyFile(

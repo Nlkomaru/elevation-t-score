@@ -295,7 +295,14 @@ export function buildAreaDataset(source, area, math) {
   const universityCount = source.universities.length;
   if (universityCount === 0) throw new Error("dataset contains no universities");
 
-  const byId = createByIdMap(area.universities, "area");
+  const byId = createByIdMap(area.universities, "area", (r) => {
+    if (!Number.isInteger(r.area_m2) || r.area_m2 < 0) {
+      throw new Error(`area_m2 of university ${r.university_id} must be a non-negative integer`);
+    }
+    if (!Number.isInteger(r.data_year) || r.data_year < 0 || r.data_year > 65535) {
+      throw new Error(`data_year of university ${r.university_id} must be a valid u16 integer`);
+    }
+  });
   const ids = new Set();
   const ranked = [];
   let campusCount = 0;
