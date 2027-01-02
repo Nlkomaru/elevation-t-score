@@ -20,19 +20,19 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v7
         with:
           node-version: '26'
-          cache: npm
-      - name: Install npm dependencies
-        run: npm ci
-      - name: Build the Worker (Lyren + ESM)
-        run: npm run build
-      - name: Run Lyren and Worker tests
-        run: npm run test:lyren
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build the Worker (Hono + vp)
+        run: pnpm run build
+      - name: Run tests
+        run: pnpm run test
       - name: Validate the prebuilt Worker without credentials
-        run: npm run deploy:dry-run
+        run: pnpm run deploy:dry-run
 
   deploy:
     needs: validate
@@ -48,17 +48,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v7
         with:
           node-version: '26'
-          cache: npm
-      - name: Install npm dependencies
-        run: npm ci
-      - name: Build the Worker (Lyren + ESM)
-        run: npm run build
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build the Worker (Hono + vp)
+        run: pnpm run build
       - name: Validate the prebuilt Worker before authenticating
-        run: npm run deploy:dry-run
+        run: pnpm run deploy:dry-run
       - name: Load Cloudflare credentials
         uses: nlkomaru/secret-manager@v2
         with:
@@ -67,4 +67,4 @@ jobs:
             CLOUDFLARE_ACCOUNT_ID
             CLOUDFLARE_API_TOKEN
       - name: Deploy the prebuilt Worker
-        run: npm run deploy
+        run: pnpm run deploy

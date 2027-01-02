@@ -1,9 +1,40 @@
 // HTTP query parsing and routing logic migrated from src/lib.rs.
+import type { AllDatasets, BaseRankedUniversity } from "./model.ts";
+
+export type Language = "ja_JP" | "en_US";
+
+export type RankingSelection =
+  | { type: "top"; top: number | null }
+  | { type: "university"; id: string };
+
+export type RankingQueryResult =
+  | { error: string }
+  | { selection: RankingSelection; language: Language | null; error?: undefined };
+
+export type ChartKey = keyof AllDatasets;
+
+export interface ChartPayload {
+  contentType: string;
+  body: string;
+}
+
+export interface WorkerHandlerOptions {
+  datasets: AllDatasets;
+  rawDataJson: string;
+  rawUniversitiesById: Map<string, string>;
+  scalarHtml: string;
+  openapiJson: string;
+  renderChart: (
+    key: ChartKey,
+    rows: BaseRankedUniversity[],
+    language: Language,
+  ) => ChartPayload | Promise<ChartPayload>;
+}
 
 const INVALID_TOP = "top must be a single positive integer";
 const INVALID_LANGUAGE = "language must be a single supported locale (ja_JP or en_US)";
 
-export function parseTop(value) {
+export function parseTop(value: string): number | null {
   if (value.length === 0) return null;
   let count = 0;
   for (let i = 0; i < value.length; i++) {
@@ -14,10 +45,10 @@ export function parseTop(value) {
   return count > 0 ? count : null;
 }
 
-export function parseRankingQuery(searchParams) {
-  let top = null;
-  let university = null;
-  let language = null;
+export function parseRankingQuery(searchParams: URLSearchParams): RankingQueryResult {
+  let top: number | null = null;
+  let university: string | null = null;
+  let language: Language | null = null;
 
   for (const [key, value] of searchParams.entries()) {
     if (key === "top") {
@@ -46,7 +77,10 @@ export function parseRankingQuery(searchParams) {
   };
 }
 
-export function selectRows(selection, allRows) {
+export function selectRows<T extends { university_id: string }>(
+  selection: RankingSelection,
+  allRows: T[],
+): T[] | null {
   if (selection.type === "top") {
     const limit = selection.top === null ? allRows.length : Math.min(selection.top, allRows.length);
     return allRows.slice(0, limit);
@@ -55,14 +89,19 @@ export function selectRows(selection, allRows) {
   return found ? [found] : null;
 }
 
-export function localizeRows(rows, language) {
+export function localizeRows<T extends { name: { ja: string; en: string } }>(
+  rows: T[],
+  language: Language | null,
+): Array<T & { display_name?: string }> {
   if (!language) return rows;
   const field = language === "en_US" ? "en" : "ja";
   return rows.map((row) => ({ ...row, display_name: row.name[field] }));
 }
 
-export function parseRawUniversityQuery(searchParams) {
-  let university = null;
+export function parseRawUniversityQuery(
+  searchParams: URLSearchParams,
+): { university: string | null; error?: undefined } | { error: string } {
+  let university: string | null = null;
   for (const [key, value] of searchParams.entries()) {
     if (key === "university") {
       if (university !== null) return { error: "university must be specified once" };
@@ -72,7 +111,11 @@ export function parseRawUniversityQuery(searchParams) {
   return { university };
 }
 
-export function jsonResponse(body, status = 200, extraHeaders = {}) {
+export function jsonResponse(
+  body: unknown,
+  status = 200,
+  extraHeaders: Record<string, string> = {},
+): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -82,12 +125,12 @@ export function jsonResponse(body, status = 200, extraHeaders = {}) {
   });
 }
 
-export function errorResponse(status, message) {
-  const headers = status === 405 ? { Allow: "GET" } : {};
+export function errorResponse(status: number, message: string): Response {
+  const headers: Record<string, string> = status === 405 ? { Allow: "GET" } : {};
   return jsonResponse({ error: message }, status, headers);
 }
 
-const KNOWN_PATHS = new Set([
+const KNOWN_PATHS = new Set<string>([
   "/",
   "/scalar",
   "/openapi.json",
@@ -116,8 +159,8 @@ export function createWorkerHandler({
   scalarHtml,
   openapiJson,
   renderChart,
-}) {
-  const rankingRoutes = new Map([
+}: WorkerHandlerOptions): (request: Request) => Promise<Response> {
+  const rankingRoutes = new Map<string, { key: ChartKey; image: boolean }>([
     ["/t-score", { key: "elevation", image: false }],
     ["/image/t-score", { key: "elevation", image: true }],
     ["/precipitation", { key: "precipitation", image: false }],
@@ -130,7 +173,7 @@ export function createWorkerHandler({
     ["/image/coastline-distance", { key: "coastlineDistance", image: true }],
   ]);
 
-  const statsRoutes = new Map([
+  const statsRoutes = new Map<string, ChartKey>([
     ["/stats", "elevation"],
     ["/precipitation/stats", "precipitation"],
     ["/campus-count/stats", "campusCount"],
@@ -138,7 +181,7 @@ export function createWorkerHandler({
     ["/coastline-distance/stats", "coastlineDistance"],
   ]);
 
-  return async function fetch(request) {
+  return async function fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     const { pathname, searchParams } = url;
 
@@ -166,7 +209,7 @@ export function createWorkerHandler({
     }
     if (pathname === "/raw_data.json") {
       const parsed = parseRawUniversityQuery(searchParams);
-      if (parsed.error) return errorResponse(400, parsed.error);
+      if (parsed.error !== undefined) return errorResponse(400, parsed.error);
       if (parsed.university === null) {
         return new Response(rawDataJson, {
           status: 200,
@@ -189,13 +232,13 @@ export function createWorkerHandler({
     const rankingRoute = rankingRoutes.get(pathname);
     if (rankingRoute) {
       const query = parseRankingQuery(searchParams);
-      if (query.error) return errorResponse(400, query.error);
+      if (query.error !== undefined) return errorResponse(400, query.error);
       const rows = selectRows(query.selection, datasets[rankingRoute.key].ranked);
       if (!rows) return errorResponse(404, "University not found");
       if (!rankingRoute.image) {
         return jsonResponse(localizeRows(rows, query.language));
       }
-      const language = query.language ?? "ja_JP";
+      const language: Language = query.language ?? "ja_JP";
       const contentLanguage = language === "en_US" ? "en-US" : "ja-JP";
       const image = await renderChart(rankingRoute.key, rows, language);
       return new Response(image.body, {
